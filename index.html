@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souk Khyata</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:20px;background:#faf7f2;color:#222}
+h1{color:#8a3b12;text-align:center;margin-bottom:0}
+.slogan{text-align:center;margin-top:4px}
+.carte{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;margin-top:18px;font-size:17px;border:0;border-radius:8px;background:#8a3b12;color:#fff;cursor:pointer}
+button.secondaire{background:#777}
+.message{margin-top:12px;color:#b00020}
+.cache{display:none}
+</style>
+</head>
+<body>
+<h1>Souk Khyata</h1>
+<p class="slogan">Du fil à l'outfit</p>
+
+<div id="ecran-connexion" class="carte cache">
+  <p>Connectez-vous pour publier et contacter les professionnels de la couture.</p>
+  <button id="btn-google">Se connecter avec Google</button>
+</div>
+
+<div id="ecran-profil" class="carte cache">
+  <h2>Mon profil</h2>
+  <label for="nom">Nom ou nom de l'atelier</label>
+  <input id="nom" type="text">
+  <label for="wilaya">Wilaya</label>
+  <select id="wilaya">
+    <option>Alger</option><option>Blida</option><option>Boumerdès</option>
+    <option>Médéa</option><option>Constantine</option><option>Sétif</option>
+    <option>Batna</option><option>Oran</option><option>Tlemcen</option>
+    <option>Autre</option>
+  </select>
+  <label for="activite">Activité</label>
+  <select id="activite">
+    <option>Vendeur de tissus</option><option>Mercerie</option>
+    <option>Vendeur de machines</option><option>Atelier de confection</option>
+    <option>Couturière</option><option>Services</option><option>Acheteur</option>
+  </select>
+  <label for="telephone">Téléphone</label>
+  <input id="telephone" type="tel" placeholder="0550 00 00 00">
+  <label for="whatsapp">WhatsApp (facultatif)</label>
+  <input id="whatsapp" type="tel">
+  <button id="btn-profil">Enregistrer mon profil</button>
+  <p id="message-profil" class="message"></p>
+</div>
+
+<div id="ecran-accueil" class="carte cache">
+  <h2 id="bonjour"></h2>
+  <p>Votre profil est enregistré. La publication d'annonces arrive à l'étape suivante.</p>
+  <button id="btn-deconnexion" class="secondaire">Se déconnecter</button>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://xadcrukhhlizyyxkvgdh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_cC2YH0s-iHXDkoSL6ItAUw_xHOkXMMX';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const ecrans = ['ecran-connexion', 'ecran-profil', 'ecran-accueil'];
+function montrer(id) {
+  ecrans.forEach(e => document.getElementById(e).classList.toggle('cache', e !== id));
+}
+
+async function afficher(session) {
+  if (!session) { montrer('ecran-connexion'); return; }
+  const { data, error } = await sb.from('profiles').select('nom').eq('id', session.user.id).maybeSingle();
+  if (error) { alert('Erreur : ' + error.message); return; }
+  if (!data) {
+    document.getElementById('nom').value = session.user.user_metadata.full_name || '';
+    montrer('ecran-profil');
+    return;
+  }
+  document.getElementById('bonjour').textContent = 'Bonjour ' + data.nom;
+  montrer('ecran-accueil');
+}
+
+document.getElementById('btn-google').onclick = () =>
+  sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+
+document.getElementById('btn-profil').onclick = async () => {
+  const msg = document.getElementById('message-profil');
+  const nom = document.getElementById('nom').value.trim();
+  const telephone = document.getElementById('telephone').value.trim();
+  if (!nom || !telephone) { msg.textContent = 'Le nom et le téléphone sont obligatoires.'; return; }
+  const { data: { user } } = await sb.auth.getUser();
+  const { error } = await sb.from('profiles').insert({
+    id: user.id,
+    nom: nom,
+    wilaya: document.getElementById('wilaya').value,
+    activite: document.getElementById('activite').value,
+    telephone: telephone,
+    whatsapp: document.getElementById('whatsapp').value.trim() || null
+  });
+  if (error) { msg.textContent = 'Erreur : ' + error.message; return; }
+  const { data: { session } } = await sb.auth.getSession();
+  afficher(session);
+};
+
+document.getElementById('btn-deconnexion').onclick = async () => {
+  await sb.auth.signOut();
+  montrer('ecran-connexion');
+};
+
+sb.auth.onAuthStateChange((evenement, session) => { setTimeout(() => afficher(session), 0); });
+</script>
+</body>
+</html>
