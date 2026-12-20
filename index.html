@@ -5,21 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Souk Khyata</title>
 <style>
-body{font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:20px;background:#faf7f2;color:#222}
-h1{color:#8a3b12;text-align:center;margin-bottom:0}
-.slogan{text-align:center;margin-top:4px}
-.carte{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+:root{--teal:#0F4C4A;--nuit:#002624;--or:#D2A05A;--terra:#B5532F;--ivoire:#FAF6EE;--ivoire2:#F3EADA;--encre:#1C2321}
+body{font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:0 20px 20px;background:var(--ivoire);color:var(--encre)}
+.entete{background:#00231F;border-bottom:3px solid var(--or);margin:0 -20px 20px;padding:12px 20px 14px;text-align:center}
+.entete img{display:block;margin:0 auto;width:230px;max-width:70%;height:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
+.slogan{margin:2px 0 0;color:var(--or);font-weight:bold;letter-spacing:.3px}
+.carte{background:#fff;border-radius:12px;padding:20px;border-top:4px solid var(--or);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:var(--teal)}
 label{display:block;margin-top:12px;font-weight:bold}
-input,select{width:100%;padding:12px;margin-top:6px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:14px;margin-top:18px;font-size:17px;border:0;border-radius:8px;background:#8a3b12;color:#fff;cursor:pointer}
-button.secondaire{background:#777}
+input,select{width:100%;padding:12px;margin-top:6px;font-size:16px;border:1px solid #e4dccb;border-radius:8px;box-sizing:border-box}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+button{width:100%;padding:14px;margin-top:18px;font-size:17px;border:0;border-radius:8px;background:var(--terra);color:#fff;cursor:pointer}
+button.secondaire{background:var(--teal)}
 .message{margin-top:12px;color:#b00020}
 .cache{display:none}
 </style>
 </head>
 <body>
-<h1>Souk Khyata</h1>
-<p class="slogan">Du fil à l'outfit</p>
+<div class="entete">
+  <img src="logo.jpg" alt="Souk Khyata — سوق الخياطة">
+  <p class="slogan">Du fil à l'outfit</p>
+</div>
 
 <div id="ecran-connexion" class="carte cache">
   <p>Connectez-vous pour publier et contacter les professionnels de la couture.</p>
@@ -42,6 +48,7 @@ button.secondaire{background:#777}
     <option>Vendeur de tissus</option><option>Mercerie</option>
     <option>Vendeur de machines</option><option>Atelier de confection</option>
     <option>Couturière</option><option>Services</option><option>Acheteur</option>
+    <option>Autres</option>
   </select>
   <label for="telephone">Téléphone</label>
   <input id="telephone" type="tel" placeholder="0550 00 00 00">
