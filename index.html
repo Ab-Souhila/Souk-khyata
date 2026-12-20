@@ -59,7 +59,8 @@ button.secondaire{background:var(--teal)}
 </div>
 
 <div id="ecran-accueil" class="carte cache">
-  <h2 id="bonjour"></h2>
+    <h2 style="text-align:center">مرحبا بكم<br>Bienvenue<br>Welcome</h2>
+  <p style="text-align:center"><strong id="bonjour"></strong></p>
   <p>Votre profil est enregistré. La publication d'annonces arrive à l'étape suivante.</p>
   <button id="btn-deconnexion" class="secondaire">Se déconnecter</button>
 </div>
@@ -85,7 +86,7 @@ async function afficher(session) {
     montrer('ecran-profil');
     return;
   }
-  document.getElementById('bonjour').textContent = 'Bonjour ' + data.nom;
+    document.getElementById('bonjour').textContent = data.nom;
   montrer('ecran-accueil');
 }
 
