@@ -10,59 +10,103 @@ body{font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:0 20px 2
 .entete{background:#00231F;border-bottom:3px solid var(--or);margin:0 -20px 20px;padding:12px 20px 14px;text-align:center}
 .entete img{display:block;margin:0 auto;width:230px;max-width:70%;height:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
 .slogan{margin:2px 0 0;color:var(--or);font-weight:bold;letter-spacing:.3px}
+.langues{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.langues button{width:auto;margin:0;padding:6px 14px;font-size:14px;background:transparent;color:var(--or);border:1px solid var(--or)}
+.langues button.actif{background:var(--or);color:var(--nuit);font-weight:bold}
 .carte{background:#fff;border-radius:12px;padding:20px;border-top:4px solid var(--or);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 h2{color:var(--teal)}
 label{display:block;margin-top:12px;font-weight:bold}
-input,select{width:100%;padding:12px;margin-top:6px;font-size:16px;border:1px solid #e4dccb;border-radius:8px;box-sizing:border-box}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;font-size:16px;border:1px solid #e4dccb;border-radius:8px;box-sizing:border-box;font-family:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
 button{width:100%;padding:14px;margin-top:18px;font-size:17px;border:0;border-radius:8px;background:var(--terra);color:#fff;cursor:pointer}
 button.secondaire{background:var(--teal)}
+button:disabled{opacity:.6}
 .message{margin-top:12px;color:#b00020}
 .cache{display:none}
+hr{border:0;border-top:1px solid #e4dccb;margin:22px 0}
+.apercu{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.apercu img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.annonce{border:1px solid #e4dccb;border-radius:10px;margin-top:12px;overflow:hidden}
+.annonce .photos{display:flex;gap:2px;overflow-x:auto}
+.annonce .photos img{height:150px;flex:0 0 auto;object-fit:cover}
+.annonce .corps{padding:10px 12px}
+.annonce .prix{color:var(--terra);font-weight:bold}
+.annonce small{color:#5d6a67;display:block}
+.annonce a{display:inline-block;margin-top:6px;margin-inline-end:14px;color:var(--teal);font-weight:bold}
+.vide{color:#5d6a67}
+.badge{display:inline-block;background:var(--teal);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;margin-inline-start:6px}
+.etat{display:inline-block;background:var(--or);color:var(--nuit);border-radius:4px;padding:0 6px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="entete">
   <img src="logo.jpg" alt="Souk Khyata — سوق الخياطة">
-  <p class="slogan">Du fil à l'outfit</p>
+  <p class="slogan" id="slogan"></p>
+  <div class="langues" role="group" aria-label="Langue">
+    <button type="button" data-l="ar">العربية</button>
+    <button type="button" data-l="fr">Français</button>
+    <button type="button" data-l="en">English</button>
+  </div>
 </div>
 
 <div id="ecran-connexion" class="carte cache">
-  <p>Connectez-vous pour publier et contacter les professionnels de la couture.</p>
-  <button id="btn-google">Se connecter avec Google</button>
+  <p data-i="intro">Connectez-vous pour publier et contacter les professionnels de la couture.</p>
+  <button id="btn-google" data-i="google">Se connecter avec Google</button>
 </div>
 
 <div id="ecran-profil" class="carte cache">
-  <h2>Mon profil</h2>
-  <label for="nom">Nom ou nom de l'atelier</label>
+  <h2 data-i="monprofil">Mon profil</h2>
+  <label for="nom" data-i="nom">Nom ou nom de l'atelier</label>
   <input id="nom" type="text">
-  <label for="wilaya">Wilaya</label>
-  <select id="wilaya">
-    <option>Alger</option><option>Blida</option><option>Boumerdès</option>
-    <option>Médéa</option><option>Constantine</option><option>Sétif</option>
-    <option>Batna</option><option>Oran</option><option>Tlemcen</option>
-    <option>Autre</option>
-  </select>
-  <label for="activite">Activité</label>
-  <select id="activite">
-    <option>Vendeur de tissus</option><option>Mercerie</option>
-    <option>Vendeur de machines</option><option>Atelier de confection</option>
-    <option>Couturière</option><option>Services</option><option>Acheteur</option>
-    <option>Autres</option>
-  </select>
-  <label for="telephone">Téléphone</label>
+  <label for="wilaya" data-i="wilaya">Wilaya</label>
+  <select id="wilaya"></select>
+  <label for="activite" data-i="activite">Activité</label>
+  <select id="activite"></select>
+  <label for="telephone" data-i="tel">Téléphone</label>
   <input id="telephone" type="tel" placeholder="0550 00 00 00">
-  <label for="whatsapp">WhatsApp (facultatif)</label>
+  <label for="whatsapp" data-i="wa">WhatsApp (facultatif)</label>
   <input id="whatsapp" type="tel">
-  <button id="btn-profil">Enregistrer mon profil</button>
+  <label for="instagram" data-i="insta">Instagram (facultatif)</label>
+  <input id="instagram" type="text" placeholder="@nom">
+  <label for="messenger" data-i="mess">Messenger (facultatif)</label>
+  <input id="messenger" type="text">
+  <button id="btn-profil" data-i="enreg">Enregistrer mon profil</button>
   <p id="message-profil" class="message"></p>
 </div>
 
 <div id="ecran-accueil" class="carte cache">
-    <h2 style="text-align:center">مرحبا بكم<br>Bienvenue<br>Welcome</h2>
+  <h2 style="text-align:center">مرحبا بكم<br>Bienvenue<br>Welcome</h2>
   <p style="text-align:center"><strong id="bonjour"></strong></p>
-  <p>Votre profil est enregistré. La publication d'annonces arrive à l'étape suivante.</p>
-  <button id="btn-deconnexion" class="secondaire">Se déconnecter</button>
+
+  <div id="bloc-publier">
+  <hr>
+  <h2 data-i="publier">Publier une annonce</h2>
+  <label for="a-cat" data-i="cat">Catégorie</label>
+  <select id="a-cat"></select>
+  <label for="a-etat" data-i="etat">État</label>
+  <select id="a-etat"></select>
+  <label for="a-prix" data-i="prix">Prix (DA)</label>
+  <input id="a-prix" type="number" min="0" step="1" inputmode="numeric">
+  <label for="a-wilaya" data-i="wilaya">Wilaya</label>
+  <select id="a-wilaya"></select>
+  <label for="a-desc" data-i="desc">Description</label>
+  <textarea id="a-desc" rows="3" maxlength="2000"></textarea>
+  <small data-i="astuce"></small>
+  <label for="a-photos" data-i="photos">Photos (1 à 4)</label>
+  <input id="a-photos" type="file" accept="image/*" multiple>
+  <div id="apercu" class="apercu"></div>
+  <button id="btn-annonce" data-i="publier">Publier une annonce</button>
+  <p id="message-annonce" class="message"></p>
+  </div>
+
+  <button id="btn-deconnexion" class="secondaire" data-i="deco">Se déconnecter</button>
+</div>
+
+<div id="bloc-annonces" class="carte cache" style="margin-top:16px">
+  <h2 data-i="annonces">Annonces</h2>
+  <label for="f-wilaya" data-i="filtre">Filtrer par wilaya</label>
+  <select id="f-wilaya"></select>
+  <div id="liste"></div>
 </div>
 
 <script type="module">
@@ -72,22 +116,89 @@ const SUPABASE_URL = 'https://xadcrukhhlizyyxkvgdh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cC2YH0s-iHXDkoSL6ItAUw_xHOkXMMX';
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
+/* 58 wilayas : [valeur enregistrée (français), arabe, anglais] */
+const W = [
+['Adrar','أدرار','Adrar'],['Chlef','الشلف','Chlef'],['Laghouat','الأغواط','Laghouat'],['Oum El Bouaghi','أم البواقي','Oum El Bouaghi'],['Batna','باتنة','Batna'],['Béjaïa','بجاية','Béjaïa'],['Biskra','بسكرة','Biskra'],['Béchar','بشار','Béchar'],['Blida','البليدة','Blida'],['Bouira','البويرة','Bouira'],
+['Tamanrasset','تمنراست','Tamanrasset'],['Tébessa','تبسة','Tébessa'],['Tlemcen','تلمسان','Tlemcen'],['Tiaret','تيارت','Tiaret'],['Tizi Ouzou','تيزي وزو','Tizi Ouzou'],['Alger','الجزائر','Algiers'],['Djelfa','الجلفة','Djelfa'],['Jijel','جيجل','Jijel'],['Sétif','سطيف','Setif'],['Saïda','سعيدة','Saida'],
+['Skikda','سكيكدة','Skikda'],['Sidi Bel Abbès','سيدي بلعباس','Sidi Bel Abbes'],['Annaba','عنابة','Annaba'],['Guelma','قالمة','Guelma'],['Constantine','قسنطينة','Constantine'],['Médéa','المدية','Medea'],['Mostaganem','مستغانم','Mostaganem'],["M'Sila",'المسيلة',"M'Sila"],['Mascara','معسكر','Mascara'],['Ouargla','ورقلة','Ouargla'],
+['Oran','وهران','Oran'],['El Bayadh','البيض','El Bayadh'],['Illizi','إليزي','Illizi'],['Bordj Bou Arréridj','برج بوعريريج','Bordj Bou Arreridj'],['Boumerdès','بومرداس','Boumerdes'],['El Tarf','الطارف','El Tarf'],['Tindouf','تندوف','Tindouf'],['Tissemsilt','تيسمسيلت','Tissemsilt'],['El Oued','الوادي','El Oued'],['Khenchela','خنشلة','Khenchela'],
+['Souk Ahras','سوق أهراس','Souk Ahras'],['Tipaza','تيبازة','Tipaza'],['Mila','ميلة','Mila'],['Aïn Defla','عين الدفلى','Ain Defla'],['Naâma','النعامة','Naama'],['Aïn Témouchent','عين تموشنت','Ain Temouchent'],['Ghardaïa','غرداية','Ghardaia'],['Relizane','غليزان','Relizane'],['Timimoun','تيميمون','Timimoun'],['Bordj Badji Mokhtar','برج باجي مختار','Bordj Badji Mokhtar'],
+['Ouled Djellal','أولاد جلال','Ouled Djellal'],['Béni Abbès','بني عباس','Beni Abbes'],['In Salah','عين صالح','In Salah'],['In Guezzam','عين قزام','In Guezzam'],['Touggourt','تقرت','Touggourt'],['Djanet','جانت','Djanet'],["El M'Ghair",'المغير',"El M'Ghair"],['El Menia','المنيعة','El Menia']
+];
+const ACT = [
+['Vendeur','بائع','Seller'],['Atelier','ورشة','Workshop'],['Couturière indépendante','خياطة مستقلة','Independent seamstress'],
+['Fournisseur de services','مزوّد خدمات','Service provider'],['École de formation','مدرسة تكوين','Training school'],
+['Demandeur d\u2019emploi','باحث عن عمل','Job seeker'],['Recruteur','مُوظِّف','Recruiter'],['Autres','أخرى','Other'],
+['Visiteur','زائر / مشترٍ (بدون نشر)','Visitor / buyer (no posting)']
+];
+let CAT = [];
+const EN_CAT = {tissus:'Fabrics',mercerie:'Haberdashery',machines:'Sewing machines',ateliers:'Workshops',services:'Services (patterns, packaging, labels)',formations:'Training and schools',emploi:'Jobs'};
+const ETAT = [['neuf','Neuf','جديد','New'],['occasion','Occasion','مستعمل','Used']];
+
+const D = {
+fr:{slogan:"Du fil à l'outfit",intro:"Connectez-vous pour publier et contacter les professionnels de la couture.",google:"Se connecter avec Google",monprofil:"Mon profil",nom:"Nom ou nom de l'atelier",wilaya:"Wilaya",activite:"Activité",tel:"Téléphone",wa:"WhatsApp (facultatif)",enreg:"Enregistrer mon profil",publier:"Publier une annonce",titre:"Titre",cat:"Catégorie",prix:"Prix (DA)",desc:"Description (facultatif)",photos:"Photos (1 à 4)",annonces:"Annonces",filtre:"Filtrer par wilaya",toutes:"Toutes les wilayas",deco:"Se déconnecter",
+ e_profil:"Le nom et le téléphone sont obligatoires.",erreur:"Erreur : ",e_ann:"Ajoutez un titre, un prix et au moins une photo.",e_max:"4 photos maximum.",envoi:"Envoi en cours…",ok:"Annonce publiée.",vide:"Aucune annonce pour le moment.",appeler:"Appeler",whatsapp:"WhatsApp",da:"DA"},
+ar:{slogan:"من الخيط للأوتفيت",intro:"سجّل الدخول لنشر الإعلانات والتواصل مع محترفي الخياطة.",google:"الدخول بحساب Google",monprofil:"ملفي الشخصي",nom:"الاسم أو اسم الورشة",wilaya:"الولاية",activite:"النشاط",tel:"الهاتف",wa:"واتساب (اختياري)",enreg:"حفظ ملفي الشخصي",publier:"انشر إعلانًا",titre:"العنوان",cat:"الفئة",prix:"السعر (دج)",desc:"الوصف (اختياري)",photos:"الصور (من 1 إلى 4)",annonces:"الإعلانات",filtre:"تصفية حسب الولاية",toutes:"كل الولايات",deco:"تسجيل الخروج",
+ e_profil:"الاسم والهاتف إلزاميان.",erreur:"خطأ: ",e_ann:"أضف عنوانًا وسعرًا وصورة واحدة على الأقل.",e_max:"4 صور كحد أقصى.",envoi:"جارٍ الإرسال…",ok:"تم نشر الإعلان.",vide:"لا توجد إعلانات حاليًا.",appeler:"اتصال",whatsapp:"واتساب",da:"دج"},
+en:{slogan:"From thread to outfit",intro:"Sign in to post listings and contact sewing professionals.",google:"Sign in with Google",monprofil:"My profile",nom:"Name or workshop name",wilaya:"Wilaya",activite:"Activity",tel:"Phone",wa:"WhatsApp (optional)",enreg:"Save my profile",publier:"Post a listing",titre:"Title",cat:"Category",prix:"Price (DZD)",desc:"Description (optional)",photos:"Photos (1 to 4)",annonces:"Listings",filtre:"Filter by wilaya",toutes:"All wilayas",deco:"Sign out",
+ e_profil:"Name and phone are required.",erreur:"Error: ",e_ann:"Add a title, a price and at least one photo.",e_max:"4 photos maximum.",envoi:"Sending…",ok:"Listing posted.",vide:"No listings yet.",appeler:"Call",whatsapp:"WhatsApp",da:"DZD"}
+};
+Object.assign(D.fr,{etat:"État",desc:"Description",e_ann:"Choisissez une catégorie, un prix et au moins une photo.",insta:"Instagram (facultatif)",mess:"Messenger (facultatif)",verifie:"Vérifié"});
+Object.assign(D.ar,{etat:"الحالة",desc:"الوصف",e_ann:"اختر فئة وسعرًا وصورة واحدة على الأقل.",insta:"إنستغرام (اختياري)",mess:"ماسنجر (اختياري)",verifie:"موثّق"});
+Object.assign(D.en,{etat:"Condition",desc:"Description",e_ann:"Choose a category, a price and at least one photo.",insta:"Instagram (optional)",mess:"Messenger (optional)",verifie:"Verified"});
+Object.assign(D.fr,{intro:"Inscrivez-vous gratuitement pour voir les vendeurs, les contacter et publier vos annonces.",lock:"Inscrivez-vous gratuitement pour voir le vendeur et le contacter",astuce:"N'écrivez pas votre numéro dans la description : vos contacts sont affichés automatiquement aux membres inscrits."});
+Object.assign(D.ar,{intro:"سجّل مجانًا لرؤية البائعين والتواصل معهم ونشر إعلاناتك.",lock:"سجّل مجانًا لرؤية البائع والتواصل معه",astuce:"لا تكتب رقم هاتفك في الوصف: تُعرض معلومات التواصل تلقائيًا للأعضاء المسجّلين."});
+Object.assign(D.en,{intro:"Sign up free to see sellers, contact them and post your listings.",lock:"Sign up free to see the seller and contact them",astuce:"Don't write your phone number in the description: your contact details are shown automatically to registered members."});
+let lang = localStorage.getItem('lang') || 'fr';
+const IDX = { fr:0, ar:1, en:2 };
+const t = k => D[lang][k] ?? D.fr[k];
+const $ = id => document.getElementById(id);
+
+function remplir(sel, items, premier, off) {
+  off = off || 0;
+  const v = sel.value;
+  sel.innerHTML = '';
+  if (premier) { const o = document.createElement('option'); o.value = ''; o.textContent = premier; sel.appendChild(o); }
+  items.forEach(it => { const o = document.createElement('option'); o.value = it[0]; o.textContent = it[IDX[lang] + off]; sel.appendChild(o); });
+  if (v) sel.value = v;
+}
+
+let profil = null, annonces = [], vendeurs = {}, premiereFois = true;
+
+function appliquer() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+  $('slogan').textContent = t('slogan');
+  remplir($('wilaya'), W); remplir($('activite'), ACT); remplir($('a-cat'), CAT, null, 1); remplir($('a-etat'), ETAT, null, 1); remplir($('a-wilaya'), W);
+  remplir($('f-wilaya'), W, t('toutes'));
+  if (premiereFois) { $('wilaya').value = 'Alger'; $('a-wilaya').value = 'Alger'; premiereFois = false; }
+  document.querySelectorAll('.langues button').forEach(b => b.classList.toggle('actif', b.dataset.l === lang));
+  dessiner();
+}
+document.querySelectorAll('.langues button').forEach(b => b.onclick = () => { lang = b.dataset.l; localStorage.setItem('lang', lang); appliquer(); });
+
 const ecrans = ['ecran-connexion', 'ecran-profil', 'ecran-accueil'];
 function montrer(id) {
   ecrans.forEach(e => document.getElementById(e).classList.toggle('cache', e !== id));
+  document.getElementById('bloc-annonces').classList.toggle('cache', id === 'ecran-profil');
 }
 
 async function afficher(session) {
-  if (!session) { montrer('ecran-connexion'); return; }
-  const { data, error } = await sb.from('profiles').select('nom').eq('id', session.user.id).maybeSingle();
-  if (error) { alert('Erreur : ' + error.message); return; }
+  if (!session) { profil = null; vendeurs = {}; montrer('ecran-connexion'); chargerAnnonces(); return; }
+  const { data, error } = await sb.from('profiles').select('nom,wilaya,activite,telephone,whatsapp,messenger,instagram').eq('id', session.user.id).maybeSingle();
+  if (error) { alert(t('erreur') + error.message); return; }
   if (!data) {
     document.getElementById('nom').value = session.user.user_metadata.full_name || '';
     montrer('ecran-profil');
     return;
   }
-    document.getElementById('bonjour').textContent = data.nom;
+  profil = data;
+  $('bloc-publier').classList.toggle('cache', data.activite === 'Visiteur');
+  if (data.wilaya) $('a-wilaya').value = data.wilaya;
+  document.getElementById('bonjour').textContent = data.nom;
   montrer('ecran-accueil');
+  chargerAnnonces();
 }
 
 document.getElementById('btn-google').onclick = () =>
@@ -97,7 +208,7 @@ document.getElementById('btn-profil').onclick = async () => {
   const msg = document.getElementById('message-profil');
   const nom = document.getElementById('nom').value.trim();
   const telephone = document.getElementById('telephone').value.trim();
-  if (!nom || !telephone) { msg.textContent = 'Le nom et le téléphone sont obligatoires.'; return; }
+  if (!nom || !telephone) { msg.textContent = t('e_profil'); return; }
   const { data: { user } } = await sb.auth.getUser();
   const { error } = await sb.from('profiles').insert({
     id: user.id,
@@ -105,19 +216,143 @@ document.getElementById('btn-profil').onclick = async () => {
     wilaya: document.getElementById('wilaya').value,
     activite: document.getElementById('activite').value,
     telephone: telephone,
-    whatsapp: document.getElementById('whatsapp').value.trim() || null
+    whatsapp: document.getElementById('whatsapp').value.trim() || null,
+    messenger: document.getElementById('messenger').value.trim() || null,
+    instagram: document.getElementById('instagram').value.trim() || null
   });
-  if (error) { msg.textContent = 'Erreur : ' + error.message; return; }
+  if (error) { msg.textContent = t('erreur') + error.message; return; }
   const { data: { session } } = await sb.auth.getSession();
   afficher(session);
 };
 
 document.getElementById('btn-deconnexion').onclick = async () => {
   await sb.auth.signOut();
+  profil = null;
   montrer('ecran-connexion');
 };
 
 sb.auth.onAuthStateChange((evenement, session) => { setTimeout(() => afficher(session), 0); });
+
+/* ---------- Annonces avec photos ---------- */
+$('a-photos').onchange = () => {
+  const ap = $('apercu'); ap.innerHTML = '';
+  [...$('a-photos').files].slice(0, 4).forEach(f => {
+    const im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(f); ap.appendChild(im);
+  });
+};
+
+function reduire(f) {
+  return new Promise((ok, ko) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      c.toBlob(b => b ? ok(b) : ko(new Error('image')), 'image/jpeg', 0.8);
+    };
+    img.onerror = () => ko(new Error('image'));
+    img.src = URL.createObjectURL(f);
+  });
+}
+
+$('btn-annonce').onclick = async () => {
+  const msg = $('message-annonce'); msg.textContent = '';
+  const cat = $('a-cat').value, prix = $('a-prix').value;
+  const fichiers = [...$('a-photos').files];
+  if (!cat || prix === '' || fichiers.length < 1) { msg.textContent = t('e_ann'); return; }
+  if (fichiers.length > 4) { msg.textContent = t('e_max'); return; }
+  const bouton = $('btn-annonce'); bouton.disabled = true; msg.textContent = t('envoi');
+  try {
+    const { data: { user } } = await sb.auth.getUser();
+    const urls = [];
+    for (let i = 0; i < fichiers.length; i++) {
+      const blob = await reduire(fichiers[i]);
+      const chemin = user.id + '/' + Date.now() + '-' + i + '.jpg';
+      const { error } = await sb.storage.from('annonces-photos').upload(chemin, blob, { contentType: 'image/jpeg' });
+      if (error) throw error;
+      urls.push(sb.storage.from('annonces-photos').getPublicUrl(chemin).data.publicUrl);
+    }
+    const { error } = await sb.from('annonces').insert({
+      vendeur_id: user.id, categorie: cat, prix_da: Math.round(Number(prix)),
+      wilaya: $('a-wilaya').value, etat: $('a-etat').value,
+      description: $('a-desc').value.trim() || null, photos: urls
+    });
+    if (error) throw error;
+    $('a-prix').value = ''; $('a-desc').value = ''; $('a-photos').value = ''; $('apercu').innerHTML = '';
+    msg.textContent = t('ok');
+    chargerAnnonces();
+  } catch (e) {
+    msg.textContent = t('erreur') + (e.message || e);
+  }
+  bouton.disabled = false;
+};
+
+async function chargerCategories() {
+  const { data, error } = await sb.from('categories').select('code,libelle_fr,libelle_ar');
+  if (!error && data && data.length) {
+    CAT = data.map(c => [c.code, c.libelle_fr, c.libelle_ar, EN_CAT[c.code] || c.libelle_fr]);
+    appliquer();
+  }
+}
+
+async function chargerAnnonces() {
+  let req = sb.from('annonces').select('*').eq('statut', 'active').order('created_at', { ascending: false }).limit(30);
+  const w = $('f-wilaya').value;
+  if (w) req = req.eq('wilaya', w);
+  const { data, error } = await req;
+  if (error) { $('liste').textContent = t('erreur') + error.message; return; }
+  vendeurs = {};
+  const ids = [...new Set(data.map(a => a.vendeur_id))];
+  if (ids.length && profil) {
+    const r = await sb.from('profiles').select('id,nom,telephone,whatsapp,messenger,instagram,verifie').in('id', ids);
+    (r.data || []).forEach(p => vendeurs[p.id] = p);
+  }
+  annonces = data; dessiner();
+}
+$('f-wilaya').onchange = chargerAnnonces;
+
+function nomDe(liste, valeur, off) { const x = liste.find(i => i[0] === valeur); return x ? x[IDX[lang] + (off || 0)] : (valeur || ''); }
+function numWA(n) { return String(n).replace(/\D/g, '').replace(/^0/, '213'); }
+function lien(base, v) { v = String(v || '').trim(); if (!v) return null; if (/^https?:\/\//i.test(v)) return v; return base + encodeURIComponent(v.replace(/^@/, '')); }
+function ajouterLien(parent, href, texte) { if (!href) return; const x = document.createElement('a'); x.href = href; x.target = '_blank'; x.rel = 'noopener'; x.textContent = texte; parent.appendChild(x); }
+
+function dessiner() {
+  const l = $('liste'); l.innerHTML = '';
+  if (!annonces.length) { const p = document.createElement('p'); p.className = 'vide'; p.textContent = t('vide'); l.appendChild(p); return; }
+  annonces.forEach(a => {
+    const v = vendeurs[a.vendeur_id] || {};
+    const c = document.createElement('article'); c.className = 'annonce';
+    const ph = document.createElement('div'); ph.className = 'photos';
+    (a.photos || []).forEach(u => { const im = document.createElement('img'); im.src = u; im.alt = nomDe(CAT, a.categorie, 1); im.loading = 'lazy'; ph.appendChild(im); });
+    const co = document.createElement('div'); co.className = 'corps';
+    const h = document.createElement('strong'); h.textContent = nomDe(CAT, a.categorie, 1);
+    const e = document.createElement('span'); e.className = 'etat'; e.textContent = nomDe(ETAT, a.etat, 1); e.style.marginInlineStart = '8px';
+    const p = document.createElement('div'); p.className = 'prix'; p.textContent = Number(a.prix_da).toLocaleString('fr-DZ') + ' ' + t('da');
+    const s = document.createElement('small'); s.textContent = nomDe(W, a.wilaya);
+    co.append(h, e, p, s);
+    if (a.description) { const d = document.createElement('div'); d.textContent = a.description; co.appendChild(d); }
+    if (profil) {
+    if (v.nom) { const n = document.createElement('small'); n.textContent = v.nom; if (v.verifie) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = '✓ ' + t('verifie'); n.appendChild(b); } co.appendChild(n); }
+    const ct = document.createElement('div');
+    if (v.telephone) ajouterLien(ct, 'tel:' + v.telephone.replace(/[^\d+]/g, ''), t('appeler'));
+    if (v.whatsapp) ajouterLien(ct, 'https://wa.me/' + numWA(v.whatsapp), t('whatsapp'));
+    ajouterLien(ct, lien('https://instagram.com/', v.instagram), 'Instagram');
+    ajouterLien(ct, lien('https://m.me/', v.messenger), 'Messenger');
+    co.appendChild(ct);
+    } else {
+      const lk = document.createElement('button'); lk.className = 'secondaire';
+      lk.style.cssText = 'margin-top:10px;padding:10px;font-size:15px';
+      lk.textContent = '🔒 ' + t('lock');
+      lk.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      co.appendChild(lk);
+    }
+    c.append(ph, co); l.appendChild(c);
+  });
+}
+
+appliquer(); chargerCategories();
 </script>
 </body>
 </html>
