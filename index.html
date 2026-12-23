@@ -84,7 +84,7 @@ hr{border:0;border-top:1px solid #e4dccb;margin:22px 0}
   <div id="bloc-publier">
   <hr>
   <h2 data-i="publier">Publier une annonce</h2>
-  <label for="a-photos" data-i="photos">Photos (1 à 4)</label>
+  <label for="a-photos" data-i="photos">Photos (1 à 20)</label>
   <input id="a-photos" type="file" accept="image/*" multiple>
   <small id="compteur-photos"></small>
   <div id="apercu" class="apercu"></div>
@@ -148,12 +148,12 @@ const EN_CAT = {tissus:'Fabrics',mercerie:'Haberdashery',machines:'Sewing machin
 const ETAT = [['neuf','Neuf','جديد','New'],['occasion','Occasion','مستعمل','Used']];
 
 const D = {
-fr:{slogan:"Du fil à l'outfit",intro:"Connectez-vous pour publier et contacter les professionnels de la couture.",google:"Se connecter avec Google",monprofil:"Mon profil",nom:"Nom ou nom de l'atelier",wilaya:"Wilaya",activite:"Activité",tel:"Téléphone",wa:"WhatsApp (facultatif)",enreg:"Enregistrer mon profil",publier:"Publier une annonce",titre:"Titre",cat:"Catégorie",prix:"Prix (DA)",desc:"Description (facultatif)",photos:"Photos (1 à 4)",annonces:"Annonces",filtre:"Filtrer par wilaya",toutes:"Toutes les wilayas",deco:"Se déconnecter",
- e_profil:"Le nom et le téléphone sont obligatoires.",erreur:"Erreur : ",e_ann:"Ajoutez un titre, un prix et au moins une photo.",e_max:"4 photos maximum.",envoi:"Envoi en cours…",ok:"Annonce publiée.",vide:"Aucune annonce pour le moment.",appeler:"Appeler",whatsapp:"WhatsApp",da:"DA"},
-ar:{slogan:"من الخيط للأوتفيت",intro:"سجّل الدخول لنشر الإعلانات والتواصل مع محترفي الخياطة.",google:"الدخول بحساب Google",monprofil:"ملفي الشخصي",nom:"الاسم أو اسم الورشة",wilaya:"الولاية",activite:"النشاط",tel:"الهاتف",wa:"واتساب (اختياري)",enreg:"حفظ ملفي الشخصي",publier:"انشر إعلانًا",titre:"العنوان",cat:"الفئة",prix:"السعر (دج)",desc:"الوصف (اختياري)",photos:"الصور (من 1 إلى 4)",annonces:"الإعلانات",filtre:"تصفية حسب الولاية",toutes:"كل الولايات",deco:"تسجيل الخروج",
- e_profil:"الاسم والهاتف إلزاميان.",erreur:"خطأ: ",e_ann:"أضف عنوانًا وسعرًا وصورة واحدة على الأقل.",e_max:"4 صور كحد أقصى.",envoi:"جارٍ الإرسال…",ok:"تم نشر الإعلان.",vide:"لا توجد إعلانات حاليًا.",appeler:"اتصال",whatsapp:"واتساب",da:"دج"},
-en:{slogan:"From thread to outfit",intro:"Sign in to post listings and contact sewing professionals.",google:"Sign in with Google",monprofil:"My profile",nom:"Name or workshop name",wilaya:"Wilaya",activite:"Activity",tel:"Phone",wa:"WhatsApp (optional)",enreg:"Save my profile",publier:"Post a listing",titre:"Title",cat:"Category",prix:"Price (DZD)",desc:"Description (optional)",photos:"Photos (1 to 4)",annonces:"Listings",filtre:"Filter by wilaya",toutes:"All wilayas",deco:"Sign out",
- e_profil:"Name and phone are required.",erreur:"Error: ",e_ann:"Add a title, a price and at least one photo.",e_max:"4 photos maximum.",envoi:"Sending…",ok:"Listing posted.",vide:"No listings yet.",appeler:"Call",whatsapp:"WhatsApp",da:"DZD"}
+fr:{slogan:"Du fil à l'outfit",intro:"Connectez-vous pour publier et contacter les professionnels de la couture.",google:"Se connecter avec Google",monprofil:"Mon profil",nom:"Nom ou nom de l'atelier",wilaya:"Wilaya",activite:"Activité",tel:"Téléphone",wa:"WhatsApp (facultatif)",enreg:"Enregistrer mon profil",publier:"Publier une annonce",titre:"Titre",cat:"Catégorie",prix:"Prix (DA)",desc:"Description (facultatif)",photos:"Photos (1 à 20)",annonces:"Annonces",filtre:"Filtrer par wilaya",toutes:"Toutes les wilayas",deco:"Se déconnecter",
+ e_profil:"Le nom et le téléphone sont obligatoires.",erreur:"Erreur : ",e_ann:"Ajoutez un titre, un prix et au moins une photo.",e_max:"20 photos maximum.",envoi:"Envoi en cours…",ok:"Annonce publiée.",vide:"Aucune annonce pour le moment.",appeler:"Appeler",whatsapp:"WhatsApp",da:"DA"},
+ar:{slogan:"من الخيط للأوتفيت",intro:"سجّل الدخول لنشر الإعلانات والتواصل مع محترفي الخياطة.",google:"الدخول بحساب Google",monprofil:"ملفي الشخصي",nom:"الاسم أو اسم الورشة",wilaya:"الولاية",activite:"النشاط",tel:"الهاتف",wa:"واتساب (اختياري)",enreg:"حفظ ملفي الشخصي",publier:"انشر إعلانًا",titre:"العنوان",cat:"الفئة",prix:"السعر (دج)",desc:"الوصف (اختياري)",photos:"الصور (من 1 إلى 20)",annonces:"الإعلانات",filtre:"تصفية حسب الولاية",toutes:"كل الولايات",deco:"تسجيل الخروج",
+ e_profil:"الاسم والهاتف إلزاميان.",erreur:"خطأ: ",e_ann:"أضف عنوانًا وسعرًا وصورة واحدة على الأقل.",e_max:"20 صورة كحد أقصى.",envoi:"جارٍ الإرسال…",ok:"تم نشر الإعلان.",vide:"لا توجد إعلانات حاليًا.",appeler:"اتصال",whatsapp:"واتساب",da:"دج"},
+en:{slogan:"From thread to outfit",intro:"Sign in to post listings and contact sewing professionals.",google:"Sign in with Google",monprofil:"My profile",nom:"Name or workshop name",wilaya:"Wilaya",activite:"Activity",tel:"Phone",wa:"WhatsApp (optional)",enreg:"Save my profile",publier:"Post a listing",titre:"Title",cat:"Category",prix:"Price (DZD)",desc:"Description (optional)",photos:"Photos (1 to 20)",annonces:"Listings",filtre:"Filter by wilaya",toutes:"All wilayas",deco:"Sign out",
+ e_profil:"Name and phone are required.",erreur:"Error: ",e_ann:"Add a title, a price and at least one photo.",e_max:"20 photos maximum.",envoi:"Sending…",ok:"Listing posted.",vide:"No listings yet.",appeler:"Call",whatsapp:"WhatsApp",da:"DZD"}
 };
 Object.assign(D.fr,{etat:"État",desc:"Description",e_ann:"Choisissez une catégorie, un prix et au moins une photo.",insta:"Instagram (facultatif)",mess:"Messenger (facultatif)",verifie:"Vérifié"});
 Object.assign(D.ar,{etat:"الحالة",desc:"الوصف",e_ann:"اختر فئة وسعرًا وصورة واحدة على الأقل.",insta:"إنستغرام (اختياري)",mess:"ماسنجر (اختياري)",verifie:"موثّق"});
@@ -164,9 +164,9 @@ Object.assign(D.en,{intro:"Sign up free to see sellers, contact them and post yo
 Object.assign(D.fr,{titre:"Titre de l'annonce",desc:"Description",etat:"État (facultatif)",prix:"Prix (DA) (facultatif)",nonprecise:"Non précisé",adiscuter:"Prix à discuter",e_ann:"Ajoutez au moins une photo, un titre, une catégorie et une description.",ia_cours:"✨ L'IA analyse votre photo…",ia_ok:"✨ Titre et description proposés par l'IA : vérifiez-les et corrigez si besoin.",ia_non:"Suggestion automatique indisponible : saisissez le titre vous-même."});
 Object.assign(D.ar,{titre:"عنوان الإعلان",desc:"الوصف",etat:"الحالة (اختياري)",prix:"السعر (دج) (اختياري)",nonprecise:"غير محدد",adiscuter:"السعر قابل للتفاوض",e_ann:"أضف صورة واحدة على الأقل وعنوانًا وفئة ووصفًا.",ia_cours:"✨ الذكاء الاصطناعي يحلل صورتك…",ia_ok:"✨ العنوان والوصف مقترحان من الذكاء الاصطناعي: راجعهما وصحّح عند الحاجة.",ia_non:"الاقتراح التلقائي غير متاح: اكتب العنوان بنفسك."});
 Object.assign(D.en,{titre:"Listing title",desc:"Description",etat:"Condition (optional)",prix:"Price (DZD) (optional)",nonprecise:"Not specified",adiscuter:"Price on request",e_ann:"Add at least one photo, a title, a category and a description.",ia_cours:"✨ AI is analysing your photo…",ia_ok:"✨ Title and description suggested by AI: check them and edit if needed.",ia_non:"Automatic suggestion unavailable: please type the title yourself."});
-Object.assign(D.fr,{retirer:"Retirer cette photo",ajouter_plus:"vous pouvez en ajouter d'autres"});
-Object.assign(D.ar,{retirer:"إزالة هذه الصورة",ajouter_plus:"يمكنك إضافة المزيد"});
-Object.assign(D.en,{retirer:"Remove this photo",ajouter_plus:"you can add more"});
+Object.assign(D.fr,{retirer:"Retirer cette photo",ajouter_plus:"vous pouvez en ajouter d'autres",voirplus:"Voir plus d'annonces"});
+Object.assign(D.ar,{retirer:"إزالة هذه الصورة",ajouter_plus:"يمكنك إضافة المزيد",voirplus:"عرض المزيد من الإعلانات"});
+Object.assign(D.en,{retirer:"Remove this photo",ajouter_plus:"you can add more",voirplus:"Show more listings"});
 let lang = localStorage.getItem('lang') || 'fr';
 const IDX = { fr:0, ar:1, en:2 };
 const t = k => D[lang][k] ?? D.fr[k];
@@ -287,6 +287,7 @@ async function suggerer(fichier) {
   }
 }
 
+const MAXP = 20;
 let PHOTOS = [];
 function afficherPhotos() {
   const ap = $('apercu'); ap.innerHTML = '';
@@ -297,16 +298,16 @@ function afficherPhotos() {
     x.onclick = () => { PHOTOS.splice(i, 1); if (!PHOTOS.length) { $('ia-statut').textContent = ''; derniereAnalyse = ''; } afficherPhotos(); };
     w.append(im, x); ap.appendChild(w);
   });
-  $('compteur-photos').textContent = PHOTOS.length + ' / 4' + (PHOTOS.length && PHOTOS.length < 4 ? ' — ' + t('ajouter_plus') : '');
-  $('a-photos').disabled = PHOTOS.length >= 4;
+  $('compteur-photos').textContent = PHOTOS.length + ' / ' + MAXP + (PHOTOS.length && PHOTOS.length < MAXP ? ' — ' + t('ajouter_plus') : '');
+  $('a-photos').disabled = PHOTOS.length >= MAXP;
 }
 
 $('a-photos').onchange = () => {
   const avait = PHOTOS.length;
   const nouveaux = [...$('a-photos').files];
   $('a-photos').value = '';
-  for (const f of nouveaux) { if (PHOTOS.length < 4) PHOTOS.push(f); }
-  if (avait + nouveaux.length > 4) $('message-annonce').textContent = t('e_max');
+  for (const f of nouveaux) { if (PHOTOS.length < MAXP) PHOTOS.push(f); }
+  if (avait + nouveaux.length > MAXP) $('message-annonce').textContent = t('e_max');
   afficherPhotos();
   if (!avait && PHOTOS.length) suggerer(PHOTOS[0]);
 };
@@ -333,7 +334,7 @@ $('btn-annonce').onclick = async () => {
   const titre = $('a-titre').value.trim(), texte = $('a-desc').value.trim();
   const fichiers = PHOTOS.slice();
   if (!cat || !titre || !texte || !$('a-wilaya').value || fichiers.length < 1) { msg.textContent = t('e_ann'); return; }
-  if (fichiers.length > 4) { msg.textContent = t('e_max'); return; }
+  if (fichiers.length > MAXP) { msg.textContent = t('e_max'); return; }
   const bouton = $('btn-annonce'); bouton.disabled = true; msg.textContent = t('envoi');
   try {
     const { data: { user } } = await sb.auth.getUser();
@@ -370,21 +371,26 @@ async function chargerCategories() {
   }
 }
 
-async function chargerAnnonces() {
-  let req = sb.from('annonces').select('*').eq('statut', 'active').order('created_at', { ascending: false }).limit(30);
+const TAILLE = 30;
+let page = 0, encore = false;
+async function chargerAnnonces(plus) {
+  if (!plus) page = 0;
+  let req = sb.from('annonces').select('*').eq('statut', 'active').order('created_at', { ascending: false }).range(page * TAILLE, page * TAILLE + TAILLE - 1);
   const w = $('f-wilaya').value;
   if (w) req = req.eq('wilaya', w);
   const { data, error } = await req;
   if (error) { $('liste').textContent = t('erreur') + error.message; return; }
-  vendeurs = {};
-  const ids = [...new Set(data.map(a => a.vendeur_id))];
+  if (!plus) vendeurs = {};
+  const ids = [...new Set(data.map(a => a.vendeur_id))].filter(id => !vendeurs[id]);
   if (ids.length && profil) {
     const r = await sb.from('profiles').select('id,nom,telephone,whatsapp,messenger,instagram,verifie').in('id', ids);
     (r.data || []).forEach(p => vendeurs[p.id] = p);
   }
-  annonces = data; dessiner();
+  annonces = plus ? annonces.concat(data) : data;
+  encore = data.length === TAILLE;
+  dessiner();
 }
-$('f-wilaya').onchange = chargerAnnonces;
+$('f-wilaya').onchange = () => chargerAnnonces();
 
 function nomDe(liste, valeur, off) { const x = liste.find(i => i[0] === valeur); return x ? x[IDX[lang] + (off || 0)] : (valeur || ''); }
 function numWA(n) { return String(n).replace(/\D/g, '').replace(/^0/, '213'); }
@@ -426,6 +432,11 @@ function dessiner() {
     }
     c.append(ph, co); l.appendChild(c);
   });
+  if (encore) {
+    const plusBtn = document.createElement('button'); plusBtn.className = 'secondaire'; plusBtn.textContent = t('voirplus');
+    plusBtn.onclick = () => { page++; chargerAnnonces(true); };
+    l.appendChild(plusBtn);
+  }
 }
 
 appliquer(); chargerCategories();
