@@ -932,7 +932,7 @@ P.emploi = v => {
     const r = await lireEmplois(sensEmploi, filtre.wil, p);
     if (r.data && inscrit()) { await communes(); const ids = [...new Set(r.data.map(j => j.auteur_id))].filter(i => i && !aut[i]); if (ids.length) { const { data } = await sb.from('profiles').select(PCOL).in('id', ids); (data || []).forEach(x => aut[x.id] = x); } }
     return r;
-  }, j => carteJob(j, aut), () => vide(t('videj'), '', t(bouton), route));
+  }, j => carteJob(j, aut), () => vide(t('videj')));
 };
 
 /* ---------- Connexion ---------- */
