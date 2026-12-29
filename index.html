@@ -164,6 +164,7 @@ header .w{display:flex;align-items:center;gap:12px;min-height:64px}
 .hero .w{position:relative}
 .hero h1{max-width:15em;font-size:clamp(40px,8vw,72px);color:var(--or)}
 .hero p{color:#C9D9D4;margin-top:10px;max-width:34em;font-weight:300;font-size:clamp(17px,2vw,21px)}
+.hero p.sous{font-size:16px;margin-top:6px}
 .cherche{display:flex;gap:8px;margin-top:20px;max-width:620px}
 .cherche input{border:0;flex:1}
 .fil{position:absolute;inset-inline:0;bottom:44px;width:100%;height:60px;color:var(--or)}
@@ -352,6 +353,7 @@ slogan:["Du fil à l'outfit",'من الخيط إلى الأوتفيت','From thr
 accueil:['Accueil','الرئيسية','Home'], annonces:['Annonces','الإعلانات','Listings'], pros:['Professionnels','المحترفون','Professionals'], proscourt:['Pros','محترفون','Pros'], emploi:['Emploi','التوظيف','Jobs'], publier:['Publier','انشر','Post'],
 entrer:["S'inscrire",'سجّل','Sign up'], moncompte:['Mon compte','حسابي','My account'],
 h1:["Du fil à l'outfit",'من الخيط إلى الأوتفيت','From thread to outfit'],
+h1q:['Trouvez un fournisseur, un atelier, une machine, une formation ou un emploi, dans votre wilaya.','اعثر على مورّد أو ورشة أو آلة أو تكوين أو عمل في ولايتك.','Find a supplier, a workshop, a machine, a course or a job in your wilaya.'],
 h1p:["Tout l'univers de la couture et du branding en un seul clic",'كل عالم الخياطة والبراندينغ بنقرة واحدة','The whole world of sewing and branding in a single click'],
 chercher:['Rechercher','بحث','Search'], ph:['Tissu, surjeteuse, atelier…','قماش، سيرجي، ورشة…','Fabric, overlocker, workshop…'],
 dernieres:['Dernières annonces','آخر الإعلانات','Latest listings'], toutvoir:['Tout voir','عرض الكل','See all'], offresrec:["Offres d'emploi récentes",'أحدث عروض العمل','Recent job offers'],
@@ -645,7 +647,7 @@ P.accueil = v => {
   fil.setAttribute('class', 'fil'); fil.setAttribute('viewBox', '0 0 1200 60'); fil.setAttribute('preserveAspectRatio', 'none'); fil.setAttribute('aria-hidden', 'true');
   fil.innerHTML = '<path d="M0 40C150 0 260 66 420 34S700 4 830 34s230 22 370-14" fill="none" stroke="currentColor" stroke-width="2.500" stroke-dasharray="14 9" vector-effect="non-scaling-stroke"/>';
   v.append(
-    h('div', { class:'hero' }, fil, h('div', { class:'w' }, h('span', { class:'hero-emb', 'aria-hidden':'true' }), h('h1', null, t('h1')), h('p', null, t('h1p')),
+    h('div', { class:'hero' }, fil, h('div', { class:'w' }, h('span', { class:'hero-emb', 'aria-hidden':'true' }), h('h1', null, t('h1')), h('p', null, t('h1p')), h('p', { class:'sous' }, t('h1q')),
       h('form', { class:'cherche', onsubmit:e => { e.preventDefault(); Object.assign(filtre, { cat:'', wil:'', etat:'', statut:'', serv:'', q:q.value.trim() }); mode = 'annonces'; aller('annonces'); } }, q, h('button', { class:'btn or' }, t('chercher'))))),
     h('div', { class:'w rangee' }, h('nav', { class:'cats', 'aria-label':t('cat') }, CATS.map(c => h('a', { href:c.c === 'emploi' ? '#emploi' : '#cat-' + c.c, onclick:() => { mode = 'annonces'; } }, vignette(c.c), L(c.n))))));
   if (profil && !profil.categorie) v.append(h('div', { class:'w' }, avisCategorie()));
