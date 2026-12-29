@@ -162,8 +162,8 @@ header .w{display:flex;align-items:center;gap:12px;min-height:64px}
 /* ---------- Accueil ---------- */
 .hero{background:var(--nuit);color:#fff;padding:30px 0 92px;position:relative;overflow:hidden}
 .hero .w{position:relative}
-.hero h1{max-width:15em}
-.hero p{color:#C9D9D4;margin-top:10px;max-width:34em;font-weight:300}
+.hero h1{max-width:15em;font-size:clamp(40px,8vw,72px);color:var(--or)}
+.hero p{color:#C9D9D4;margin-top:10px;max-width:34em;font-weight:300;font-size:clamp(17px,2vw,21px)}
 .cherche{display:flex;gap:8px;margin-top:20px;max-width:620px}
 .cherche input{border:0;flex:1}
 .fil{position:absolute;inset-inline:0;bottom:44px;width:100%;height:60px;color:var(--or)}
@@ -348,11 +348,11 @@ const DEFILE = 5000;   // une nouvelle publicité toutes les 5 secondes
    3. TEXTES   [français, arabe, anglais]
    ===================================================================== */
 const D = {
-slogan:["Du fil à l'outfit",'من الخيط للأوتفيت','From thread to outfit'],
+slogan:["Du fil à l'outfit",'من الخيط إلى الأوتفيت','From thread to outfit'],
 accueil:['Accueil','الرئيسية','Home'], annonces:['Annonces','الإعلانات','Listings'], pros:['Professionnels','المحترفون','Professionals'], proscourt:['Pros','محترفون','Pros'], emploi:['Emploi','التوظيف','Jobs'], publier:['Publier','انشر','Post'],
 entrer:["S'inscrire",'سجّل','Sign up'], moncompte:['Mon compte','حسابي','My account'],
-h1:['Toute la couture algérienne au même endroit','كل عالم الخياطة الجزائرية في مكان واحد','All of Algerian sewing in one place'],
-h1p:['Trouvez un fournisseur, un atelier, une machine, une formation ou un emploi, dans votre wilaya.','اعثر على مورّد أو ورشة أو آلة أو تكوين أو عمل في ولايتك.','Find a supplier, a workshop, a machine, a course or a job in your wilaya.'],
+h1:["Du fil à l'outfit",'من الخيط إلى الأوتفيت','From thread to outfit'],
+h1p:["Tout l'univers de la couture et du branding en un seul clic",'كل عالم الخياطة والبراندينغ بنقرة واحدة','The whole world of sewing and branding in a single click'],
 chercher:['Rechercher','بحث','Search'], ph:['Tissu, surjeteuse, atelier…','قماش، سيرجي، ورشة…','Fabric, overlocker, workshop…'],
 dernieres:['Dernières annonces','آخر الإعلانات','Latest listings'], toutvoir:['Tout voir','عرض الكل','See all'], offresrec:["Offres d'emploi récentes",'أحدث عروض العمل','Recent job offers'],
 appelh:['Montrez votre travail à toute la filière','عرّف بعملك لكل أهل المهنة','Show your work to the whole trade'],
