@@ -410,6 +410,7 @@ typeemp:["Type d'emploi recherché",'نوع العمل المطلوب','Job want
 mesann:['Mes annonces','إعلاناتي','My listings'], mesjob:["Mes offres et demandes d'emploi",'عروضي وطلباتي للعمل','My job posts'], rienpub:["Vous n'avez encore rien publié.",'لم تنشر شيئًا بعد.','You have not posted anything yet.'], editer:['Modifier','تعديل','Edit'], suppr:['Supprimer','حذف','Delete'], confsup:['Confirmer la suppression','تأكيد الحذف','Confirm deletion'], deco:['Se déconnecter','تسجيل الخروج','Sign out'], produits:['Produits et réalisations','المنتجات والأعمال','Products and work'], dzp:["Vente en gros d'ouvrages et de prêt-à-porter",'البيع بالجملة للملابس الجاهزة والمنتجات المخيطة','Wholesale ready-to-wear and sewn goods'], dzvoir:['Voir la collection','اكتشف المجموعة','See the collection'], dzvendre:['Vendre en gros','بع بالجملة','Sell wholesale'], dztous:['Tous les rayons','كل الأقسام','All departments'],
 promoici:['Votre promo ici','عرضك هنا','Your promo here'], gros:['Un article en gros (DzBranding)','منتج بالجملة (DzBranding)','A wholesale item (DzBranding)'], rayon:['Rayon','القسم','Department'], qmin:['Quantité minimum par commande','الحد الأدنى للكمية في الطلب','Minimum order quantity'], apartir:['À partir de','ابتداءً من','From'], pieces:['pièces','قطعة','pieces'], prixu:['Prix par pièce en DA (facultatif)','سعر القطعة بالدينار (اختياري)','Price per piece in DZD (optional)'],
 remise:['Remise en % (facultatif)','نسبة التخفيض % (اختياري)','Discount in % (optional)'], e_remise:['La remise doit être entre 1 et 90 %.','يجب أن يكون التخفيض بين 1 و90٪.','The discount must be between 1 and 90%.'], videdz:['La collection ouvre bientôt','المجموعة قريبًا','The collection opens soon'], videdzp:['Vous fabriquez ? Présentez vos modèles aux acheteurs en gros.','هل أنت منتج؟ اعرض موديلاتك على مشتري الجملة.','Do you manufacture? Show your designs to wholesale buyers.'],
+visit:["Vous êtes visiteur ou acheteur ? Inscrivez-vous en un seul clic pour avoir accès aux données et contacts des vendeurs.",'هل أنت زائر أو مشترٍ؟ سجّل بنقرة واحدة للوصول إلى معلومات البائعين والتواصل معهم.','Are you a visitor or buyer? Sign up in one click to access sellers’ details and contacts.'], visitb:["S'inscrire",'التسجيل','Sign up'],
 attirer:["Attirez plus de clients : publiez votre offre dans l'espace « À la une ».",'اجذب المزيد من الزبائن: انشر عرضك في مساحة «في الواجهة».','Attract more customers: put your offer in the Featured space.'], attirerb:['Publier à la une','انشر في الواجهة','Post as featured'],
 quietes:['Vous êtes…','أنت…','You are…'], jepro:['Je suis professionnel','أنا محترف','I am a professional'], jeprop:["Vendeur, atelier, prestataire, école, recruteur ou candidat : un profil avec photo et la publication de vos produits et annonces.",'بائع، ورشة، مقدّم خدمات، مدرسة، موظِّف أو طالب عمل: ملف مع صورة ونشر منتجاتك وإعلاناتك.','Seller, workshop, provider, school, recruiter or candidate: a profile with photo, and posting of your products and ads.'], jevis:['Je suis visiteur ou acheteur','أنا زائر أو مشترٍ','I am a visitor or buyer'], jevisp:['Vos coordonnées suffisent, sans photo, pour voir les vendeurs et les contacter.','معلومات الاتصال تكفي، دون صورة، لرؤية البائعين والتواصل معهم.','Your contact details are enough, no photo, to see sellers and contact them.'],
 modep:['Mode de paiement','طريقة الدفع','Payment method'], carte:['Carte CIB ou Edahabia, en ligne','بطاقة CIB أو الذهبية، عبر الإنترنت','CIB or Edahabia card, online'], autrep:["Autre moyen, à convenir avec l'administration",'طريقة أخرى بالاتفاق مع الإدارة','Other method, to be agreed with the administration'],
@@ -663,7 +664,7 @@ P.accueil = v => {
     h('div', { class:'hero' }, fil, h('div', { class:'w' }, h('span', { class:'hero-emb', 'aria-hidden':'true' }), h('h1', null, t('h1')), h('p', null, t('h1p')), h('ul', { class:'offre' }, ['of1','of2','of3'].map(k => h('li', null, t(k)))),
       h('form', { class:'cherche', onsubmit:e => { e.preventDefault(); Object.assign(filtre, { cat:'', wil:'', etat:'', statut:'', serv:'', q:q.value.trim() }); mode = 'annonces'; aller('annonces'); } }, q, h('button', { class:'btn or' }, t('chercher'))))),
     h('div', { class:'w rangee' }, h('nav', { class:'cats', 'aria-label':t('cat') }, CATS.map(c => h('a', { href:c.c === 'emploi' ? '#emploi' : '#cat-' + c.c, onclick:() => { mode = 'annonces'; } }, vignette(c.c), L(c.n))))));
-  if (user !== undefined) v.append(h('div', { class:'w' }, estPro() ? avisUne() : avisCategorie()));
+  if (user !== undefined) v.append(h('div', { class:'w' }, estPro() ? avisUne() : avisCategorie(), ...(profil && profil.categorie ? [] : [avisVisiteur()])));
   v.append(blocUne(), blocDz());
   v.append(h('section', { class:'bloc' }, h('div', { class:'w' }, h('div', { class:'tete' }, h('h2', null, t('dernieres')), h('a', { href:'#annonces', onclick:() => Object.assign(filtre, { cat:'', wil:'', q:'', etat:'' }) }, t('toutvoir'))), der)));
   const secJ = h('section', { class:'bloc cache' }, h('div', { class:'w' }, h('div', { class:'tete' }, h('h2', null, t('offresrec')), h('a', { href:'#emploi' }, t('toutvoir'))), jobs));
@@ -835,6 +836,7 @@ P.gestion = async v => {
   w.append(h('p', { style:'margin-top:26px;font-weight:600' }, t('encaisse') + ' : ' + Object.values(paye).reduce((a, x) => a + (x.test ? 0 : x.montant_da), 0).toLocaleString('fr-DZ') + ' ' + t('da')));
 };
 const avisCategorie = () => h('div', { class:'avis' }, h('span', null, t('complet')), h('button', { class:'btn teal', onclick:() => { if (!user) souvenir('profil-pro'); aller(user ? 'profil-pro' : 'connexion'); } }, t('completer')));
+const avisVisiteur = () => h('div', { class:'avis' }, h('span', null, t('visit')), h('button', { class:'btn', onclick:() => { if (!user) souvenir('profil-visiteur'); aller(user ? 'profil-visiteur' : 'connexion'); } }, t('visitb')));
 const avisUne = () => h('div', { class:'avis' }, h('span', null, t('attirer')), h('button', { class:'btn', onclick:() => aller('une') }, t('attirerb')));
 
 P.annonces = v => {
@@ -947,6 +949,7 @@ function reserve(r) { if (user === undefined) return false; if (!user) { souveni
 P.profil = (v, arg) => {
   if (user === undefined) return; if (!user) { aller('connexion'); return; }
   ouvrirForm('profil', () => { const m = user.user_metadata || {}; return profil ? { ...profil } : { nom:m.full_name || '', email:user.email || '', wilaya:'', categorie:'' }; });
+  if (arg === 'visiteur' && !F.venuVis && !(profil && profil.categorie)) { F.venuVis = true; F.pro = false; F.categorie = 'visiteur'; }
   if (arg === 'pro' && !F.venuPro) { F.pro = F.venuPro = true; if (F.categorie === 'visiteur') { F.categorie = ''; F.nom = profil ? profil.nom : F.nom; } }
   const w = h('div', { class:'w etroit' }); v.append(bandeau(t(profil ? 'modifier' : 'creer')), w);
   if (!F.categorie && !F.pro || F.changer && !F.pro) {   // 1er choix : professionnel ou visiteur
@@ -1172,8 +1175,8 @@ async function session(s) {
   if (!s) { user = null; profil = null; admin = false; rendre(true); return; }
   user = s.user; const ok = await lireProfil();
   const r = souvenir();
-  if (ok && !profil) { if (r === 'profil-pro') aller(r); else { if (r) souvenir(r); aller('profil'); } }
-  else if (r === 'profil-pro' && estPro()) aller('accueil');
+  if (ok && !profil) { if (/^profil-/.test(r)) aller(r); else { if (r) souvenir(r); aller('profil'); } }
+  else if (r === 'profil-pro' && estPro() || r === 'profil-visiteur' && profil && profil.categorie) aller('accueil');
   else if (r) aller(r); else { if (/access_token/.test(location.hash) || location.hash === '#connexion') history.replaceState(null, '', location.pathname); rendre(true); }
 }
 const retourP = new URLSearchParams(location.search).get('paiement');
