@@ -225,7 +225,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 .tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--trait);border-radius:8px;overflow:hidden;margin-top:20px;background:var(--trait);gap:1px}
 .tuiles a{background:#fff;padding:12px 14px;text-decoration:none;color:inherit;border-bottom:3px solid #fff;line-height:1.35}
 .tuiles a:hover{background:var(--lin)}.tuiles a[aria-current]{border-color:var(--terra);background:var(--lin)}
-.tuiles b{display:block;font-weight:600;font-size:15px}.tuiles i{font:700 26px/1.25 var(--titre);color:var(--teal);margin-inline-end:6px}.tuiles span{font-size:14px;color:var(--gris)}
+.tuiles b{display:block;font-weight:600;font-size:15px}.tuiles i{font:700 26px/1.25 var(--titre);color:var(--teal);margin-inline-end:6px}.tuiles span{display:block;font-size:14px;color:var(--gris)}
 .tuiles a:last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:900px){.tuiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tuiles a:last-child:nth-child(odd){grid-column:auto}.tuiles a:last-child:nth-child(3n+2){grid-column:span 2}}
 .cmd{padding:18px 0;border-bottom:1px solid var(--trait)}.cmd h3{font-size:19px}.cmd .infos{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px;font-size:15px}
@@ -409,6 +409,43 @@ dzvoirann:["Voir mon annonce","عرض إعلاني","View my listing"],
 contacter:["Contacter le vendeur","تواصل مع البائع","Contact the seller"],
 lockct:["Inscrivez-vous pour contacter le vendeur","سجّل للتواصل مع البائع","Sign up to contact the seller"],
 nphotos:["photos","صور","photos"],
+tv_visiteurs:["Clients visiteurs","الزبائن الزائرون","Visiting clients"],
+tv_traitees:["Demandes traitées","الطلبات المعالجة","Requests handled"],
+tv_attente:["À traiter","في انتظار المعالجة","To handle"],
+tv_publications:["Mes publications","منشوراتي","My posts"],
+tv_programmees:["Programmées","المبرمجة","Scheduled"],
+tv_pubs:["Mes publicités","إعلاناتي المدفوعة","My ads"],
+tv_profils:["Profils visités","الملفات التي زرتها","Profiles visited"],
+tv_contactes:["Vendeurs contactés","البائعون الذين تواصلت معهم","Sellers contacted"],
+tv_achats:["Mes achats","مشترياتي","My purchases"],
+tv_devis:["Mes demandes de devis","طلباتي لعروض الأسعار","My quote requests"],
+tv_avis:["Mes avis et commentaires","تقييماتي وتعليقاتي","My reviews and comments"],
+tw_visiteurs:["ont vu vos publications","شاهدوا منشوراتك","saw your posts"],
+tw_traitees:["contacts reçus","اتصالات واردة","contacts received"],
+tw_attente:["demandes et commandes","طلبات وطلبيات","requests and orders"],
+tw_publications:["en ligne","منشورة","live"],
+tw_programmees:["pas encore en ligne","لم تُنشر بعد","not live yet"],
+tw_pubs0:["aucune en cours","لا يوجد إعلان جارٍ","none running"],
+tw_profils:["vendeurs et prestataires","بائعون ومقدّمو خدمات","sellers and providers"],
+tw_contactes:["sur la plateforme","على المنصة","on the platform"],
+tw_achats:["devis validés","عروض موافق عليها","approved quotes"],
+tw_devis:["en attente du vendeur","في انتظار البائع","awaiting the seller"],
+tw_devisr:["à valider","للموافقة","to approve"],
+tw_avis:["sur les vendeurs","حول البائعين","about sellers"],
+k_pers:["Clients ayant vu vos publications","زبائن شاهدوا منشوراتك","Clients who saw your posts"],
+k_prof:["Visiteurs de votre profil","زوار ملفك","Visitors to your profile"],
+k_cont:["Contacts reçus (appel, WhatsApp, e-mail)","اتصالات واردة (هاتف، واتساب، بريد)","Contacts received (call, WhatsApp, e-mail)"],
+k_dev:["Demandes de devis traitées","طلبات العروض المعالجة","Quote requests handled"],
+parpub:["Vues par publication","المشاهدات حسب المنشور","Views per post"],
+rv_profils:["Vous n'avez encore visité aucun profil.","لم تزر أي ملف بعد.","You have not visited any profile yet."],
+rv_contactes:["Vous n'avez encore contacté aucun vendeur. Un vendeur apparaît ici quand vous l'appelez, lui écrivez ou lui demandez un devis.","لم تتواصل مع أي بائع بعد. يظهر البائع هنا عندما تتصل به أو تراسله أو تطلب منه عرضًا.","You have not contacted any seller yet. A seller appears here when you call, write or request a quote."],
+rv_achats:["Aucun achat pour le moment. Un achat apparaît ici quand vous validez un devis.","لا مشتريات بعد. يظهر الشراء هنا عندما توافق على عرض.","No purchases yet. A purchase appears here when you approve a quote."],
+rv_avis:["Vous n'avez encore donné aucun avis. Ouvrez le profil d'un vendeur pour en laisser un.","لم تقدّم أي تقييم بعد. افتح ملف بائع لإضافة تقييم.","You have not left a review yet. Open a seller's profile to leave one."],
+rv_attente:["Rien à traiter pour le moment.","لا شيء للمعالجة حاليًا.","Nothing to handle for now."],
+rv_traitees:["Aucune demande traitée pour le moment.","لا توجد طلبات معالجة بعد.","No requests handled yet."],
+rv_programmees:["Aucune publication programmée. Choisissez une date de mise en ligne dans le formulaire de publication.","لا توجد منشورات مبرمجة. اختر تاريخ النشر في استمارة النشر.","No scheduled posts. Pick a go-live date in the posting form."],
+avisedit:["Modifier","تعديل","Edit"],
+voirachats:["Mes achats en tant que client","مشترياتي كزبون","My purchases as a client"],
 tableau:["Tableau de bord du profil","لوحة تحكم الملف","Profile dashboard"],
 tabcourt:["Tableau de bord","لوحة التحكم","Dashboard"],
 tb_demandes:["Demandes et devis","الطلبات وعروض الأسعار","Requests and quotes"],
@@ -554,7 +591,7 @@ attirer:["Attirez plus de clients : publiez votre offre dans l'espace « À la u
 quietes:['Vous êtes…','أنت…','You are…'], jepro:['Je suis professionnel','أنا محترف','I am a professional'], jeprop:["Vendeur, atelier, prestataire, école, recruteur ou candidat : un profil avec photo et la publication de vos produits et annonces.",'بائع، ورشة، مقدّم خدمات، مدرسة، موظِّف أو طالب عمل: ملف مع صورة ونشر منتجاتك وإعلاناتك.','Seller, workshop, provider, school, recruiter or candidate: a profile with photo, and posting of your products and ads.'], jevis:['Je suis visiteur ou acheteur','أنا زائر أو مشترٍ','I am a visitor or buyer'], jevisp:['Vos coordonnées suffisent, sans photo, pour voir les vendeurs et les contacter.','معلومات الاتصال تكفي، دون صورة، لرؤية البائعين والتواصل معهم.','Your contact details are enough, no photo, to see sellers and contact them.'],
 modep:['Mode de paiement','طريقة الدفع','Payment method'], carte:['Carte CIB ou Edahabia, en ligne','بطاقة CIB أو الذهبية، عبر الإنترنت','CIB or Edahabia card, online'], autrep:["Autre moyen, à convenir avec l'administration",'طريقة أخرى بالاتفاق مع الإدارة','Other method, to be agreed with the administration'],
 carteaide:["Vous payez sur la page sécurisée de notre prestataire, après la validation. Souk Khyata ne voit jamais votre numéro de carte.",'تدفع في الصفحة الآمنة لمزود الدفع بعد الموافقة. سوق الخياطة لا يرى رقم بطاقتك أبدًا.','You pay on our provider’s secure page, after approval. Souk Khyata never sees your card number.'], cartebientot:["Le paiement par carte n'est pas encore activé. L'administration vous contactera pour le règlement.",'الدفع بالبطاقة غير مفعّل بعد. ستتواصل معك الإدارة بخصوص التسديد.','Card payment is not active yet. The administration will contact you about payment.'], cartetest:['Mode test : aucune somme réelle ne sera prélevée.','وضع تجريبي: لن يُخصم أي مبلغ حقيقي.','Test mode: no real money will be taken.'],
-st_acceptee:['Acceptée, à payer','مقبولة، في انتظار الدفع','Approved, to be paid'], accepter:['Valider la demande','الموافقة على الطلب','Approve request'], payer:['Payer par carte','ادفع بالبطاقة','Pay by card'], attpay:['Validées, en attente de paiement','مقبولة، في انتظار الدفع','Approved, awaiting payment'], parcarte:['payé par carte','مدفوع بالبطاقة','paid by card'], essai:['essai','تجربة','test'], payok:['Paiement reçu. Votre publicité sera en ligne dans un instant.','تم استلام الدفع. سيُنشر إعلانك بعد لحظات.','Payment received. Your ad will be live in a moment.'], payko:["Le paiement n'a pas abouti. Vous pouvez réessayer depuis votre tableau de bord.",'لم يكتمل الدفع. يمكنك إعادة المحاولة من لوحة التحكم.','The payment did not go through. You can try again from your dashboard.'], payerr:["La page de paiement ne s'ouvre pas pour le moment. Réessayez plus tard.",'تعذّر فتح صفحة الدفع حاليًا. حاول لاحقًا.','The payment page cannot be opened right now. Try again later.'],
+st_acceptee:["Validée par l'administrateur, à payer",'وافقت عليه الإدارة، في انتظار الدفع','Approved by the administrator, to be paid'], accepter:['Valider la demande','الموافقة على الطلب','Approve request'], payer:['Payer par carte','ادفع بالبطاقة','Pay by card'], attpay:['Validées, en attente de paiement','مقبولة، في انتظار الدفع','Approved, awaiting payment'], parcarte:['payé par carte','مدفوع بالبطاقة','paid by card'], essai:['essai','تجربة','test'], payok:['Paiement reçu. Votre publicité sera en ligne dans un instant.','تم استلام الدفع. سيُنشر إعلانك بعد لحظات.','Payment received. Your ad will be live in a moment.'], payko:["Le paiement n'a pas abouti. Vous pouvez réessayer depuis votre tableau de bord.",'لم يكتمل الدفع. يمكنك إعادة المحاولة من لوحة التحكم.','The payment did not go through. You can try again from your dashboard.'], payerr:["La page de paiement ne s'ouvre pas pour le moment. Réessayez plus tard.",'تعذّر فتح صفحة الدفع حاليًا. حاول لاحقًا.','The payment page cannot be opened right now. Try again later.'],
 alaune:['À la une','في الواجهة','Featured'], pub:['Publicité','إعلان ممول','Ad'], pause:['Pause','إيقاف','Pause'], lecture:['Défiler','تشغيل','Play'],
 libre:['Votre publicité ici','إعلانك هنا','Your ad here'], reserver:['Réserver cet emplacement','احجز هذه المساحة','Book this space'],
 uneh:['Annoncez à la une','أعلن في الواجهة','Advertise on the front page'], unep:["Quatre emplacements en haut de l'accueil et un espace promo dans DzBranding, vus par tous les visiteurs. Ce service est payant et ne fait pas partie de l'abonnement.",'أربع مساحات في أعلى الصفحة الرئيسية ومساحة عروض في DzBranding يراها كل الزوار. هذه الخدمة مدفوعة ومنفصلة عن الاشتراك.','Four spaces at the top of the home page and a promo space in DzBranding, seen by every visitor. This is a paid service, separate from the subscription.'],
@@ -746,6 +783,7 @@ function contacts(p, sujet) {
   if (p.telephone) d.append(h('a', { class:'btn', href:'tel:' + numTel(p.telephone) }, t('appeler') + ' ', h('bdi', { dir:'ltr' }, p.telephone)));
   if (p.whatsapp) d.append(h('a', { class:'btn teal', target:'_blank', rel:'noopener', href:'https://wa.me/' + numWA(p.whatsapp) + (sujet ? '?text=' + encodeURIComponent(t('wamsg') + sujet) : '') }, 'WhatsApp'));
   if (p.email) d.append(h('a', { class:'btn clair', href:'mailto:' + p.email }, t('ecrire')));
+  if (!location.hash.startsWith('#gestion')) d.addEventListener('click', ev => { if (ev.target.closest('a')) compterVue('contact', p.id); });
   const i = lienReseau('https://instagram.com/', p.instagram), m = lienReseau('https://m.me/', p.messenger);
   if (i) d.append(h('a', { class:'btn clair', target:'_blank', rel:'noopener', href:i }, 'Instagram'));
   if (m) d.append(h('a', { class:'btn clair', target:'_blank', rel:'noopener', href:m }, 'Messenger'));
@@ -1378,7 +1416,7 @@ function blocDevis(a) {
     const { error } = await sb.rpc('demander_devis', { p_annonce:a.id, p_quantite:+q.value, p_message:m.value.trim() || null });
     b.disabled = false;
     if (error) { err.textContent = /deja/.test(error.message) ? t('dv_deja') : msgErr(error); return; }
-    toast(t('dv_ok')); aller('tableau-achats');
+    toast(t('dv_ok')); aller(profil.categorie === 'visiteur' ? 'tableau-devis' : 'tableau-achats');
   } }, t('dv_env')));
   return s;
 }
@@ -1409,43 +1447,61 @@ function carteCommande(c, autre, prix) {
     h('div', { class:'infos' }, autre && h('a', { href:'#membre-' + autre.id }, autre.nom), h('span', null, c.quantite.toLocaleString('fr-DZ') + ' ' + t('pieces')), c.montant_da && h('b', { style:'color:var(--terra)' }, dav(c.montant_da)), h('span', { class:'gris' }, 'n° ' + c.numero + ', ' + dateL(c.created_at.slice(0, 10))), c.statut === 'devis' && h('span', { class:'gris' }, t('dv_valable') + ' ' + dateL(c.valable))),
     c.message && h('p', { class:'texte', style:'margin-top:8px' }, c.message), s === 'acceptee' && h('p', { class:'gris petit', style:'margin-top:8px' }, t('directp')), act, zone);
 }
-let filtreCmd = '';
+let filtreCmd = '', filtrePub = '';
 P.tableau = async (v, arg) => {
   if (!reserve('tableau' + (arg ? '-' + arg : ''))) return;
   const moi = tour, w = h('div', { class:'w etroit' }), pub = profil.categorie !== 'visiteur';
   v.append(bandeau(t('tableau'), profil.nom), w); w.append(h('p', { class:'gris', style:'margin-top:20px' }, t('charge')));
-  const [C, A, U, V, J, G] = await Promise.all([sb.from('commandes').select('*').order('created_at', { ascending:false }), sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.rpc('mes_vues'), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), admin ? sb.from('publicites').select('id').eq('statut', 'demande') : { data:[] }]);
+  const [C, A, U, V, J, G, M, N] = await Promise.all([sb.from('commandes').select('*').order('created_at', { ascending:false }), sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.rpc('mes_vues'), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), admin ? sb.from('publicites').select('id').eq('statut', 'demande') : { data:[] }, sb.rpc('mon_activite'), sb.from('avis').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false })]);
   if (moi !== tour) return;
   w.replaceChildren();
   const ko = [C, A, U].find(x => x.error); if (ko) { w.append(h('p', { class:'err' }, msgErr(ko.error))); return; }
-  const recues = C.data.filter(c => c.vendeur_id === user.id), achats = C.data.filter(c => c.client_id === user.id), dem = recues.filter(c => ['demande', 'devis', 'refusee', 'annulee'].includes(c.statut)), cmd = recues.filter(c => ['acceptee', 'payee', 'livree'].includes(c.statut));
-  const vues = id => Number(((V.data || []).find(x => x.cible === id) || {}).vues || 0), jour = aujourdhui(), enCours = p => p.statut === 'active' && p.debut <= jour && p.fin >= jour;
+  const dans = (...l) => c => l.includes(c.statut), recues = C.data.filter(c => c.vendeur_id === user.id), achats = C.data.filter(c => c.client_id === user.id);
+  const attente = recues.filter(dans('demande', 'acceptee', 'payee')), traitees = recues.filter(c => !attente.includes(c)), achetes = achats.filter(dans('acceptee', 'payee', 'livree')), demandes = achats.filter(c => !achetes.includes(c));
+  const vue = f => Number(((V.data || []).find(f) || {}).personnes || 0), vues = id => Number(((V.data || []).find(x => x.cible === id && x.type !== 'contact') || {}).vues || 0), jour = aujourdhui(), enCours = p => p.statut === 'active' && p.debut <= jour && p.fin >= jour;
+  const etatPub = p => p.statut !== 'active' ? 'st_' + p.statut : p.fin < jour ? 'st_finie' : p.debut > jour ? 'prog' : 'encours';
+  const act = k => (M.data || []).filter(x => x.type === k).map(x => x.cible), contactes = [...new Set([...act('contact'), ...achats.map(c => c.vendeur_id)])], avis = N.data || [];
+  const enl = A.data.filter(a => a.statut === 'active' && !programmee(a)), prog = A.data.filter(programmee), contactsR = vue(x => x.type === 'contact'), nPers = vue(x => x.type === 'annonces');
   aFaire = C.data.filter(aTraiter).length; pastille();
-  const nb = { demandes:recues.filter(aTraiter).length, commandes:cmd.filter(c => c.statut === 'acceptee').length, publications:A.data.filter(a => a.statut === 'active' && !programmee(a)).length, pubs:U.data.filter(enCours).length, achats:achats.filter(c => ['demande', 'devis', 'acceptee', 'payee'].includes(c.statut)).length };
-  const cles = pub ? Object.keys(nb) : ['achats']; if (!cles.includes(arg)) arg = pub ? 'demandes' : 'achats';
-  if (cles.length > 1 || admin) w.append(h('nav', { class:'tuiles', 'aria-label':t('tableau') }, cles.map(k => h('a', { href:'#tableau-' + k, 'aria-current':k === arg ? 'page' : null }, h('b', null, t('tb_' + k)), h('i', null, String(nb[k])), h('span', null, t('ts_' + k)))), admin && h('a', { href:'#gestion' }, h('b', null, t('tb_admin')), h('i', null, String((G.data || []).length)), h('span', null, t('ts_admin')))));
-  const titre = k => h('h2', { style:'margin-top:30px' }, t(k)), rien = k => h('p', { class:'gris', style:'margin-top:10px' }, t(k));
-  if (['demandes', 'commandes', 'achats'].includes(arg)) {
-    const tout = arg === 'demandes' ? dem : arg === 'commandes' ? cmd : achats, ids = [...new Set(tout.map(c => arg === 'achats' ? c.vendeur_id : c.client_id))];
-    const { data:gens } = ids.length ? await sb.from('profiles').select(PCOL).in('id', ids) : { data:[] }; if (moi !== tour) return;
-    const qui = Object.fromEntries((gens || []).map(p => [p.id, p])), px = Object.fromEntries(A.data.map(a => [a.id, a.prix_da])), stDe = c => expire(c) ? 'expire' : c.statut, sts = [...new Set(tout.map(stDe))];
+  const nbf = n => Number(n).toLocaleString('fr-DZ'), recus = demandes.filter(c => c.statut === 'devis' && !expire(c)).length, cp = k => U.data.filter(p => etatPub(p) === k).length;
+  const T = pub ? { visiteurs:[nPers], traitees:[traitees.length, '+ ' + nbf(contactsR) + ' ' + t('tw_traitees')], attente:[attente.length], publications:[enl.length], programmees:[prog.length], pubs:[U.data.length, ['encours', 'st_demande', 'st_acceptee'].filter(cp).map(k => cp(k) + ' ' + t(k).split(/[,،]/)[0].toLowerCase()).join(', ') || t('tw_pubs0')] }
+    : { profils:[act('profil').length], contactes:[contactes.length], achats:[achetes.length], devis:[demandes.filter(dans('demande')).length, t('tw_devis') + (recus ? ', ' + recus + ' ' + t('tw_devisr') : '')], avis:[avis.length] };
+  arg = { demandes:'attente', commandes:'attente' }[arg] || arg;
+  const mesAchats = pub && arg === 'achats'; if (!T[arg] && !mesAchats) arg = pub ? (attente.length ? 'attente' : 'visiteurs') : (recus ? 'devis' : 'profils');
+  w.append(h('nav', { class:'tuiles', 'aria-label':t('tableau') }, Object.entries(T).map(([k, x]) => h('a', { href:'#tableau-' + k, 'aria-current':k === arg ? 'page' : null }, h('b', null, t('tv_' + k)), h('i', null, nbf(x[0])), h('span', null, x[1] || t('tw_' + k))))));
+  if (admin || pub && achats.length) w.append(h('div', { class:'actions' }, admin && h('button', { class:'btn clair', onclick:() => aller('gestion') }, t('tb_admin') + ' (' + (G.data || []).length + ' ' + t('ts_admin') + ')'), pub && achats.length > 0 && h('button', { class:'btn clair', onclick:() => aller('tableau-achats') }, t('voirachats') + ' (' + achats.length + ')')));
+  const titre = k => h('h2', { style:'margin-top:30px' }, t(k)), rien = k => h('p', { class:'gris', style:'margin-top:10px' }, t(k)), fait = (k, x) => h('div', null, h('span', null, t(k)), x);
+  const lireGens = async ids => { if (!ids.length) return {}; const { data } = await sb.from('profiles').select(PCOL).in('id', ids.slice(0, 200)); return Object.fromEntries((data || []).map(p => [p.id, p])); };
+  const listes = { attente, traitees, achats:mesAchats ? achats : achetes, devis:demandes };
+  if (listes[arg]) {
+    const tout = listes[arg], client = arg === 'achats' || arg === 'devis', qui = await lireGens([...new Set(tout.map(c => client ? c.vendeur_id : c.client_id))]); if (moi !== tour) return;
+    const px = Object.fromEntries(A.data.map(a => [a.id, a.prix_da])), stDe = c => expire(c) ? 'expire' : c.statut, sts = [...new Set(tout.map(stDe))];
     if (!sts.includes(filtreCmd)) filtreCmd = '';
-    w.append(titre('tb_' + arg)); if (arg === 'demandes' && recues.length) w.append(h('p', { class:'gris' }, recues.length + ' ' + t('demrecu')));
-    if (sts.length > 1) w.append(h('div', { class:'choix', style:'margin-top:14px' }, ['', ...sts].map(k => h('button', { type:'button', 'aria-pressed':String(filtreCmd === k), onclick:() => { filtreCmd = k; rendre(true); } }, (k ? t(arg === 'achats' && ['demande', 'devis'].includes(k) ? 'cc_' + k : 'cs_' + k) : t('toutst')) + ' (' + (k ? tout.filter(c => stDe(c) === k).length : tout.length) + ')'))));
+    w.append(titre('tv_' + arg)); if (arg === 'traitees') w.append(h('div', { class:'faits' }, fait('k_dev', nbf(traitees.length)), fait('k_cont', nbf(contactsR))));
+    if (sts.length > 1) w.append(h('div', { class:'choix', style:'margin-top:14px' }, ['', ...sts].map(k => h('button', { type:'button', 'aria-pressed':String(filtreCmd === k), onclick:() => { filtreCmd = k; rendre(true); } }, (k ? t(client && ['demande', 'devis'].includes(k) ? 'cc_' + k : 'cs_' + k) : t('toutst')) + ' (' + (k ? tout.filter(c => stDe(c) === k).length : tout.length) + ')'))));
     const l = tout.filter(c => !filtreCmd || stDe(c) === filtreCmd);
-    w.append(...(l.length ? l.map(c => carteCommande(c, qui[arg === 'achats' ? c.vendeur_id : c.client_id], px[c.annonce_id])) : [rien({ demandes:'riend', commandes:'rienc', achats:'riena' }[arg])]));
+    w.append(...(l.length ? l.map(c => carteCommande(c, qui[client ? c.vendeur_id : c.client_id], px[c.annonce_id])) : [rien({ devis:'riena', achats:'rv_achats' }[arg] || 'rv_' + arg)]));
   }
-  if (arg === 'publications') {
+  if (arg === 'profils' || arg === 'contactes') {
+    const ids = arg === 'profils' ? act('profil') : contactes, qui = await lireGens(ids); if (moi !== tour) return;
+    const l = ids.map(i => qui[i]).filter(Boolean); w.append(titre('tv_' + arg), ...(l.length ? l.map(cartePers) : [rien('rv_' + arg)]));
+  }
+  if (arg === 'avis') {
+    const qui = await lireGens(avis.map(a => a.vendeur_id)); if (moi !== tour) return;
+    w.append(titre('tv_avis'), ...(avis.length ? avis.map(a => h('div', { class:'un-avis' }, h('a', { href:'#membre-' + a.vendeur_id, style:'font-weight:600' }, (qui[a.vendeur_id] || {}).nom || ''), ' ', h('span', { class:'note' }, h('i', { role:'img', 'aria-label':a.note + ' ' + t('etoiles') }, etoilesT(a.note)), ' ' + dateL(a.created_at.slice(0, 10))), a.commentaire && h('p', { class:'texte' }, a.commentaire),
+      h('div', { class:'actions' }, h('button', { class:'btn clair', style:'flex:0 1 auto', onclick:() => aller('membre-' + a.vendeur_id) }, t('avisedit')), btnSuppr(async () => { const { error } = await sb.from('avis').delete().eq('id', a.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); })))) : [rien('rv_avis')]));
+  }
+  if (['publications', 'programmees', 'visiteurs'].includes(arg)) {
     const ligne = a => { const u = urlOK((a.photos || [])[0]); return h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, u ? h('img', { src:u, alt:'' }) : ech(a.categorie)), h('span', null, h('a', { href:'#annonce-' + a.id, style:'color:inherit;font-weight:500;text-decoration:none' }, couper(a)[0]), h('div', { class:'prix' }, prixDe(a)), h('div', { class:'gris petit' }, programmee(a) ? t('progle') + ' ' + dateL(a.publie_le) : vues(a.id).toLocaleString('fr-DZ') + ' ' + t('nvues'))), h('button', { class:'btn clair', onclick:() => aller('modifier-' + a.id) }, t('editer'))); };
-    const prog = A.data.filter(programmee), enl = A.data.filter(a => !programmee(a));
-    w.append(h('div', { class:'actions' }, h('button', { class:'btn', style:'flex:0 1 auto', onclick:() => aller('publier') }, t('publier'))), titre('enl'), ...(enl.length ? enl.map(ligne) : [rien('rienpub')]));
-    if (prog.length) w.append(titre('progs'), ...prog.map(ligne));
-    if (J.data && J.data.length) w.append(titre('mesjob'), ...J.data.map(j => h('div', { class:'mes' }, h('span', null, h('b', { style:'font-weight:500' }, j.titre), h('div', { class:'gris petit' }, t(j.type === 'offre' ? 'uneoffre' : 'unedemande') + ', ' + nomW(j.wilaya))), btnSuppr(async () => { if (j.cv_path) await sb.storage.from('cv').remove([j.cv_path]); const { error } = await sb.from('emplois').delete().eq('id', j.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); }))));
+    const bouton = h('div', { class:'actions' }, h('button', { class:'btn', style:'flex:0 1 auto', onclick:() => aller('publier') }, t('publier')));
+    if (arg === 'visiteurs') w.append(titre('tv_visiteurs'), h('div', { class:'faits' }, fait('k_pers', nbf(nPers)), fait('k_prof', nbf(vue(x => x.type === 'profil'))), fait('k_cont', nbf(contactsR))), h('p', { class:'gris petit', style:'margin-top:10px' }, t('staide')), h('h3', { style:'margin-top:24px' }, t('parpub')), ...(enl.length ? [...enl].sort((a, b) => vues(b.id) - vues(a.id)).map(ligne) : [rien('rienpub')]));
+    else { const l = arg === 'programmees' ? prog : A.data.filter(a => !programmee(a)); w.append(titre('tv_' + arg), bouton, ...(l.length ? l.map(ligne) : [rien(arg === 'programmees' ? 'rv_programmees' : 'rienpub')])); }
+    if (arg === 'publications' && J.data && J.data.length) w.append(titre('mesjob'), ...J.data.map(j => h('div', { class:'mes' }, h('span', null, h('b', { style:'font-weight:500' }, j.titre), h('div', { class:'gris petit' }, t(j.type === 'offre' ? 'uneoffre' : 'unedemande') + ', ' + nomW(j.wilaya))), btnSuppr(async () => { if (j.cv_path) await sb.storage.from('cv').remove([j.cv_path]); const { error } = await sb.from('emplois').delete().eq('id', j.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); }))));
   }
   if (arg === 'pubs') {
-    const fait = (k, x) => h('div', null, h('span', null, t(k)), x);
-    w.append(h('div', { class:'actions' }, h('button', { class:'btn', style:'flex:0 1 auto', onclick:() => aller('une') }, t('uneh'))), titre('mespub'), ...(U.data.length ? U.data.map(p => {
-      const fini = p.statut === 'active' && p.fin < jour, av = p.statut === 'active' && p.debut > jour, k = fini ? 'st_finie' : enCours(p) ? 'encours' : av ? 'prog' : 'st_' + p.statut;
+    const sts = [...new Set(U.data.map(etatPub))]; if (!sts.includes(filtrePub)) filtrePub = '';
+    w.append(h('div', { class:'actions' }, h('button', { class:'btn', style:'flex:0 1 auto', onclick:() => aller('une') }, t('uneh'))), titre('tv_pubs'), sts.length > 1 && h('div', { class:'choix', style:'margin-top:14px' }, ['', ...sts].map(k => h('button', { type:'button', 'aria-pressed':String(filtrePub === k), onclick:() => { filtrePub = k; rendre(true); } }, t(k || 'toutst') + ' (' + (k ? cp(k) : U.data.length) + ')'))) || '', ...(U.data.length ? U.data.filter(p => !filtrePub || etatPub(p) === filtrePub).map(p => {
+      const fini = p.statut === 'active' && p.fin < jour, av = p.statut === 'active' && p.debut > jour, k = etatPub(p);
       return h('article', { class:'cmd' }, h('div', { style:'display:flex;gap:14px' }, h('img', { src:urlOK(p.image_url), alt:'', style:'width:84px;height:84px;object-fit:cover;border-radius:6px;flex:none' }), h('div', null, h('span', { class:'st ' + (enCours(p) ? 'ok' : ['demande', 'acceptee'].includes(p.statut) || av ? 'att' : '') }, t(k)), h('h3', null, p.titre), h('div', { class:'gris petit' }, L(EMPLT[p.emplacement]) + ', ' + p.semaines + ' × 7 j'))),
         h('div', { class:'faits' }, fait('budget', p.montant_du ? dav(p.montant_du) : t('adefinir')), fait('vuesk', vues(p.id).toLocaleString('fr-DZ')), fait(fini ? 'finiele' : av ? 'commele' : enCours(p) ? 'reste' : 'periode', p.statut === 'active' ? dateL(av ? p.debut : p.fin) + (enCours(p) ? ' (' + (Math.round((new Date(p.fin) - new Date(jour)) / 864e5) + 1) + ' ' + t('jrest') + ')' : '') : '–')),
         p.statut === 'acceptee' && p.mode_paiement === 'carte' && h('div', { class:'actions' }, h('button', { class:'btn', onclick:ev => payerUne(p, ev.target) }, t('payer') + ' (' + dav(p.montant_du) + ')')),
@@ -1465,7 +1521,7 @@ P.devis = async (v, id) => {
   w.append(h('article', { class:'feuille' }, h('h1', { style:'font-size:30px' }, t('dv_num') + ' ' + c.numero), h('div', { class:'duo' }, fiche('dv_vendeur', qui(c.vendeur_id), true), fiche('dv_client', qui(c.client_id))),
     h('table', null, h('tbody', null, li('dv_art', c.titre), li('dv_qt', c.quantite.toLocaleString('fr-DZ') + ' ' + t('pieces')), li('dv_unit', (c.montant_da / c.quantite).toLocaleString('fr-DZ', { maximumFractionDigits:2 }) + ' ' + t('da')), li('dv_delai', c.delai), li('dv_date', new Date(c.devis_le).toLocaleDateString('fr-DZ')), li('dv_valable', c.valable && new Date(c.valable + 'T12:00').toLocaleDateString('fr-DZ')), li('dv_etat', t(expire(c) ? 'cs_expire' : 'cs_' + c.statut)), li('dv_total', dav(c.montant_da), 'tot'))),
     c.note && h('p', { class:'texte', style:'margin-top:16px' }, c.note), h('p', { class:'gris petit', style:'margin-top:16px' }, t('directp'))),
-    h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => print() }, t('dv_imp')), h('button', { class:'btn clair', onclick:() => aller(c.vendeur_id === user.id ? 'tableau-' + (['acceptee', 'payee', 'livree'].includes(c.statut) ? 'commandes' : 'demandes') : 'tableau-achats') }, t('tabcourt'))));
+    h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => print() }, t('dv_imp')), h('button', { class:'btn clair', onclick:() => aller('tableau-' + (c.vendeur_id === user.id ? (['demande', 'acceptee', 'payee'].includes(c.statut) ? 'attente' : 'traitees') : profil.categorie !== 'visiteur' || ['acceptee', 'payee', 'livree'].includes(c.statut) ? 'achats' : 'devis')) }, t('tabcourt'))));
 };
 
 /* =====================================================================
