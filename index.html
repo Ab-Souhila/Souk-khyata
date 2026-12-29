@@ -2,444 +2,1142 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Souk Khyata</title>
+<meta name="description" content="Machines, tissus, mercerie, ateliers, broderie, emballage, formations et emploi : toute la couture algérienne au même endroit.">
+<meta name="theme-color" content="#00231F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=El+Messiri:wght@600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#0F4C4A;--nuit:#002624;--or:#D2A05A;--terra:#B5532F;--ivoire:#FAF6EE;--ivoire2:#F3EADA;--encre:#1C2321}
-body{font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:0 20px 20px;background:var(--ivoire);color:var(--encre)}
-.entete{background:#00231F;border-bottom:3px solid var(--or);margin:0 -20px 20px;padding:12px 20px 14px;text-align:center}
-.entete img{display:block;margin:0 auto;width:230px;max-width:70%;height:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
-.slogan{margin:2px 0 0;color:var(--or);font-weight:bold;letter-spacing:.3px}
-.langues{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.langues button{width:auto;margin:0;padding:6px 14px;font-size:14px;background:transparent;color:var(--or);border:1px solid var(--or)}
-.langues button.actif{background:var(--or);color:var(--nuit);font-weight:bold}
-.carte{background:#fff;border-radius:12px;padding:20px;border-top:4px solid var(--or);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:var(--teal)}
-label{display:block;margin-top:12px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;margin-top:6px;font-size:16px;border:1px solid #e4dccb;border-radius:8px;box-sizing:border-box;font-family:inherit}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
-button{width:100%;padding:14px;margin-top:18px;font-size:17px;border:0;border-radius:8px;background:var(--terra);color:#fff;cursor:pointer}
-button.secondaire{background:var(--teal)}
-button:disabled{opacity:.6}
-.message{margin-top:12px;color:#b00020}
-.cache{display:none}
-hr{border:0;border-top:1px solid #e4dccb;margin:22px 0}
-.apercu{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.apercu img{width:70px;height:70px;object-fit:cover;border-radius:8px;display:block}
-.vignette{position:relative}
-.vignette button{position:absolute;top:-6px;inset-inline-end:-6px;width:26px;height:26px;padding:0;margin:0;border-radius:50%;font-size:15px;line-height:26px;background:var(--terra);color:#fff}
-.annonce{border:1px solid #e4dccb;border-radius:10px;margin-top:12px;overflow:hidden}
-.annonce .photos{display:flex;gap:2px;overflow-x:auto}
-.annonce .photos img{height:150px;flex:0 0 auto;object-fit:cover}
-.annonce .corps{padding:10px 12px}
-.annonce .prix{color:var(--terra);font-weight:bold}
-.annonce small{color:#5d6a67;display:block}
-.annonce a{display:inline-block;margin-top:6px;margin-inline-end:14px;color:var(--teal);font-weight:bold}
-.vide{color:#5d6a67}
-.ia{color:var(--teal);font-size:14px;margin:8px 0 0;min-height:1em}
-.badge{display:inline-block;background:var(--teal);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;margin-inline-start:6px}
-.etat{display:inline-block;background:var(--or);color:var(--nuit);border-radius:4px;padding:0 6px;font-size:12px;font-weight:bold}
+/* ---------- Couleurs et bases ---------- */
+:root{color-scheme:light;--nuit:#00231F;--teal:#0F4C4A;--or:#D2A05A;--terra:#B5532F;--encre:#14211F;--gris:#566461;--trait:#DDE3E0;--lin:#F1F4F1;--blanc:#fff;
+ --titre:'El Messiri',Georgia,serif;--texte:'Readex Pro',system-ui,Arial,sans-serif;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 16px/1.6 var(--texte);overflow-x:clip;padding-bottom:calc(76px + var(--sb))}
+h1,h2,h3{font-family:var(--titre);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(31px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
+p{margin:0}a{color:var(--teal)}img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding-inline:18px}
+.etroit{max-width:680px}
+.gris{color:var(--gris)}.petit{font-size:14px}
+.cache{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Boutons et champs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:var(--terra);color:#fff;font-weight:600;text-decoration:none;text-align:center;line-height:1.3}
+.btn:hover{background:#9C4425}
+.btn.teal{background:var(--teal)}.btn.teal:hover{background:#0a3836}
+.btn.or{background:var(--or);color:var(--nuit)}.btn.or:hover{background:#e0b272}
+.btn.clair{background:var(--lin);color:var(--encre)}.btn.clair:hover{background:#e2e9e4}
+.btn.danger{background:#fff;color:#A3201B;box-shadow:inset 0 0 0 1px #d9a7a4}
+.btn.plein{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+.champ{margin-top:18px}
+.champ>label,.champ>.lab{display:block;font-weight:500;margin-bottom:6px}
+.champ .aide{font-size:14px;color:var(--gris);margin-top:5px}
+input:not([type=file]),select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid #B9C4BF;border-radius:8px;background:#fff;font-size:16px}
+textarea{resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--or);outline-offset:0;border-color:transparent}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));column-gap:16px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button{min-height:44px;padding:8px 15px;border:1px solid #B9C4BF;border-radius:8px;background:#fff}
+.choix button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:500}
+.err{color:#A3201B;font-weight:500;margin-top:14px}
+.err:empty{display:none}
+
+/* ---------- En-tête ---------- */
+header{background:var(--nuit);color:#fff;position:sticky;top:0;z-index:10;padding-top:var(--st)}
+header .w{display:flex;align-items:center;gap:12px;min-height:64px}
+.marque{display:flex;align-items:center;gap:10px;color:var(--or);text-decoration:none;font:700 clamp(17px,5vw,21px)/1 var(--titre);white-space:nowrap;margin-inline-end:auto}
+.emb{width:44px;height:44px;border-radius:50%;flex:none;background:url(logo.jpg) -14.6px -1.6px/74.6px auto}
+.nav{display:none;gap:4px}
+.nav a{color:#DCE8E4;text-decoration:none;padding:10px 13px;border-radius:8px}
+.nav a[aria-current]{color:var(--or)}.nav a:hover{background:#0b3530}
+.lang{width:auto!important;min-height:44px!important;padding:6px 8px!important;background:transparent!important;color:#DCE8E4;border-color:#36615a!important}
+.lang option{color:#000}
+.moi{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--or);background:var(--teal);color:#fff;overflow:hidden;flex:none;display:grid;place-items:center;text-decoration:none}
+.entrer{padding:8px 12px;min-height:44px;white-space:nowrap}
+@media(max-width:420px){header .w{gap:8px;padding-inline:12px}.marque{gap:7px}}
+
+/* ---------- Barre du bas (téléphone) ---------- */
+.bas{position:fixed;inset-inline:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--trait);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--sb)}
+.bas a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;color:var(--gris);text-decoration:none;font-size:13px;line-height:1.2}
+.bas a[aria-current]{color:var(--teal);font-weight:600}
+.bas svg{width:25px;height:25px}
+.bas .plus span{display:grid;place-items:center;width:46px;height:34px;border-radius:8px;background:var(--terra);color:#fff}
+@media(min-width:900px){.bas{display:none}.nav{display:flex}body{padding-bottom:0}}
+
+/* ---------- Échantillons de tissu : la signature du site ---------- */
+.ech{--c:#0F4C4A;position:relative;display:grid;place-items:center;background-color:var(--c);color:#fff;overflow:hidden}
+.ech svg{position:relative;width:46%;max-width:76px;height:auto;filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 3px var(--c))}
+.cran{--z:11px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x}
+.m-machines{--c:#2B4A63;background-image:repeating-linear-gradient(90deg,#ffffff70 0 7px,#0000 7px 12px);background-size:100% 2px;background-repeat:repeat-x;background-image:repeating-linear-gradient(0deg,var(--c) 0 12px,#0000 12px 14px),repeating-linear-gradient(90deg,#ffffff80 0 7px,#0000 7px 12px);background-size:auto;background-repeat:repeat}
+.m-ateliers{--c:#B5532F;background-image:repeating-linear-gradient(45deg,#ffffff38 0 3px,#0000 3px 9px),repeating-linear-gradient(-45deg,#00000022 0 3px,#0000 3px 9px)}
+.m-tissus{--c:#95284F;background-image:repeating-linear-gradient(0deg,#ffffff4d 0 12px,#0000 12px 24px),repeating-linear-gradient(90deg,#ffffff4d 0 12px,#0000 12px 24px)}
+.m-mercerie{--c:#B07A12;background-image:radial-gradient(#ffffffb0 22%,#0000 25%),radial-gradient(#ffffffb0 22%,#0000 25%);background-size:20px 20px;background-position:0 0,10px 10px}
+.m-emballage{--c:#8A5E38;background-image:repeating-linear-gradient(90deg,#ffffff30 0 2px,#0000 2px 7px,#00000026 7px 9px,#0000 9px 14px)}
+.m-broderie{--c:#1C7355;background-image:linear-gradient(45deg,#0000 44%,#ffffff88 44% 56%,#0000 56%),linear-gradient(-45deg,#0000 44%,#ffffff88 44% 56%,#0000 56%);background-size:14px 14px}
+.m-services{--c:#23599E;background-image:repeating-linear-gradient(135deg,#ffffff45 0 4px,#0000 4px 13px)}
+.m-formations{--c:#5A4596;background-image:linear-gradient(#ffffff50 1px,#0000 1px),linear-gradient(90deg,#ffffff50 1px,#0000 1px);background-size:13px 13px}
+.m-emploi{--c:#0E6A6B;background-image:repeating-linear-gradient(90deg,#ffffff66 0 1px,#0000 1px 5px,#ffffff66 5px 6px,#0000 6px 20px)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.cats a,.cats button{display:block;border:0;background:none;padding:0;text-decoration:none;color:inherit;text-align:center;font-weight:500;font-size:14px;line-height:1.3}
+.cats button{align-self:start}
+.cats .ech{aspect-ratio:1/.92;margin-bottom:7px;transition:transform .2s}
+.cats a:hover .ech,.cats button:hover .ech{transform:rotate(-2deg) scale(1.03)}
+.cats button[aria-pressed=true]{color:var(--terra);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(min-width:900px){.cats{grid-template-columns:repeat(9,minmax(0,1fr))}.etroit .cats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Vraie photo sur chaque rubrique ; le tissu reste visible si la photo manque */
+.ech.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ech.ph>svg{position:absolute;bottom:11px;inset-inline-start:7px;width:34px;height:34px;padding:6px;border-radius:6px;background:var(--c);filter:none}
+
+/* ---------- À la une : 2 grands et 2 moyens emplacements ---------- */
+.une{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empl{position:relative;border-radius:8px;overflow:hidden;background:var(--teal);aspect-ratio:1}
+.empl.grand{grid-column:1/-1;aspect-ratio:2/1}
+.piste{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.piste::-webkit-scrollbar{display:none}
+.pub{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px 14px}
+.pub>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pub::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 35%,#001a17d9)}
+.pub>span{position:relative;z-index:1}
+.pub .ti{font:700 17px/1.25 var(--titre);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grand .pub .ti{font-size:clamp(21px,2.7vw,31px)}
+.pub .tx{font-size:15px;line-height:1.4;margin-top:3px}.moyen .pub .tx{display:none}
+.pub:focus-visible{outline-offset:-4px}
+.sig{position:absolute;top:9px;inset-inline-start:9px;z-index:2;background:#00231fc9;color:#fff;font-size:13px;border-radius:5px;padding:0 8px;pointer-events:none}
+.pts{position:absolute;top:16px;inset-inline-end:12px;z-index:2;display:flex;gap:5px;pointer-events:none}
+.pts i{width:8px;height:8px;border-radius:50%;background:#fff8;box-shadow:0 0 3px #0008}.pts i.on{background:var(--or);width:20px;border-radius:4px}
+.libre{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px;color:#fff;text-decoration:none;outline:2px dashed var(--or);outline-offset:-10px;border-radius:8px}
+.libre b{font:700 clamp(17px,2.2vw,25px)/1.2 var(--titre);color:var(--or)}.libre span{font-size:14px}
+.tete .btn{padding:6px 14px;min-height:44px;flex:none}
+@media(min-width:900px){.une{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.empl.grand{grid-column:span 7}.empl.moyen{grid-column:span 5;aspect-ratio:auto}.moyen .pub .tx{display:block}.moyen .pub .ti{font-size:23px}}
+.plan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-top:8px}
+.plan button{grid-column:span 5;min-height:92px;border:2px solid #B9C4BF;border-radius:8px;background:#fff;padding:8px;line-height:1.35;font-size:15px}
+.plan .grand{grid-column:span 7}.plan b{display:block;font-weight:600}
+.plan button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.vuep{margin-top:12px;max-width:460px}.vuep .empl{aspect-ratio:10/7}.vuep .empl.grand{aspect-ratio:2/1}
+.dem{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;padding:18px 0;border-bottom:1px solid var(--trait)}
+.dem>img{width:120px;aspect-ratio:10/7;object-fit:cover;border-radius:6px}.dem .large{grid-column:1/-1}
+
+/* ---------- DzBranding : univers mode, séparé des rubriques ---------- */
+.dz{--v:#470B24;--rose:#F9CBD3;--mode:'Bodoni Moda','El Messiri',Didot,serif;background:var(--v);color:var(--rose);margin-top:44px;padding:34px 0 38px;overflow:hidden}
+.dz-mot{font:600 clamp(50px,16.4vw,209px)/.86 var(--mode);letter-spacing:-.035em;color:var(--rose);white-space:nowrap;direction:ltr;margin:0}
+.dz-mot a{color:inherit;text-decoration:none}
+.dz-ligne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:14px}
+.dz-ligne p{font-size:17px;font-weight:300;max-width:30em}
+.dz .btn{background:var(--rose);color:var(--v)}.dz .btn:hover{background:#fff}
+.dz-corps{display:grid;gap:12px;position:relative;margin-top:-.2em}
+.dz-bande{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}
+.dz-bande::-webkit-scrollbar{display:none}
+.ray{position:relative;flex:0 0 44%;max-width:236px;aspect-ratio:3/4;overflow:hidden;scroll-snap-align:start;color:#fff;text-decoration:none;background:#6b1d3b}
+.ray img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ray:hover img{transform:scale(1.05)}
+.ray::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 50%,#2b0415e0)}
+.ray b{position:absolute;z-index:1;inset-inline:10px;bottom:11px;font:600 clamp(16.500px,4.3vw,21px)/1.12 var(--mode)}
+[dir=rtl] .ray b{font-family:var(--titre)}
+.ray[aria-current]{outline:4px solid var(--rose);outline-offset:-4px}
+.dz .ray:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.empl.promo{aspect-ratio:5/4;border-radius:0;background:var(--rose);width:100%}
+.dz .empl.promo .libre{color:#470B24;outline-color:#470B24;border-radius:0}.dz .empl.promo .libre b{color:#470B24;font:600 30px/1.1 var(--mode)}
+.promo .pub .ti{font-size:25px}.promo .sig{background:#470B24}
+.rem{align-self:flex-start;background:#F9CBD3;color:#470B24;font:600 34px/1 'Bodoni Moda',Didot,serif;padding:7px 12px 9px;margin-bottom:9px;direction:ltr}
+.pausep{position:absolute;z-index:3;bottom:9px;inset-inline-end:9px;width:44px;height:44px;border:0;border-radius:50%;background:#470b24d9;color:#fff;display:grid;place-items:center}
+.pausep svg{width:20px;height:20px}
+@media(min-width:900px){.dz-corps{grid-template-columns:minmax(0,1fr) 380px}.dz-bande{margin-inline-end:0;padding-inline-end:0}.ray{flex-basis:232px}.empl.promo{aspect-ratio:auto}}
+.m-dzbranding{--c:#470B24;background-image:repeating-linear-gradient(90deg,#f9cbd355 0 1px,#0000 1px 9px)}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+@media(min-width:800px){.mode{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 18px}}
+.mode .art .vue{aspect-ratio:3/4;border-radius:0}.mode .art b{font-size:17px}
+.dz-page{margin-top:0}
+.plan button.promo{grid-column:1/-1;min-height:60px;background:#F9CBD3;border-color:#F9CBD3;color:#470B24}.plan button.promo[aria-pressed=true]{background:#470B24;border-color:#470B24;color:#fff}
+.vuep .empl.promo{aspect-ratio:5/4}
+
+/* ---------- Accueil ---------- */
+.hero{background:var(--nuit);color:#fff;padding:30px 0 92px;position:relative;overflow:hidden}
+.hero .w{position:relative}
+.hero h1{max-width:15em}
+.hero p{color:#C9D9D4;margin-top:10px;max-width:34em;font-weight:300}
+.cherche{display:flex;gap:8px;margin-top:20px;max-width:620px}
+.cherche input{border:0;flex:1}
+.fil{position:absolute;inset-inline:0;bottom:44px;width:100%;height:60px;color:var(--or)}
+[dir=rtl] .fil{transform:scaleX(-1)}
+.rangee{margin-top:-66px;position:relative}
+.hero-emb{display:none}
+@media(min-width:900px){.hero{padding:56px 0 130px}.hero-emb{display:block;position:absolute;inset-inline-end:26px;top:-22px;width:250px;height:250px;border-radius:50%;background:url(logo.jpg) -85.3px -10.6px/423.7px auto}.rangee{margin-top:-84px}}
+section.bloc{padding:38px 0 8px}
+.tete{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px}
+.tete a{font-weight:500;flex:none}
+.appel{background:var(--teal);color:#fff;margin-top:44px;padding:34px 0}
+.appel .w{display:grid;gap:22px;align-items:center}
+.appel ul{margin:12px 0 0;padding:0;list-style:none;color:#D7E6E1;font-weight:300}
+.appel li{padding-block:5px;padding-inline-start:28px;position:relative}
+.appel li::before{content:"";position:absolute;inset-inline-start:0;top:16px;width:17px;border-top:3px dashed var(--or)}
+@media(min-width:900px){.appel .w{grid-template-columns:1fr auto}}
+footer{background:var(--nuit);color:#C9D9D4;margin-top:48px;padding:28px 0;font-size:14px}
+footer b{color:var(--or);font:700 20px var(--titre)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+
+/* ---------- Annonces ---------- */
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+@media(min-width:700px){.grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grille{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.art{color:inherit;text-decoration:none;display:block}
+.art .vue{aspect-ratio:1;border-radius:6px;overflow:hidden;position:relative;background:var(--lin)}
+.art .vue>img{width:100%;height:100%;object-fit:cover}
+.art .vue>.ech{height:100%}
+.art .nb{position:absolute;bottom:8px;inset-inline-end:8px;background:#00231fcc;color:#fff;border-radius:5px;font-size:13px;padding:1px 8px}
+.art b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;line-height:1.35;margin-top:9px}
+.prix{color:var(--terra);font-weight:600;margin-top:2px}
+.etat{background:var(--or);color:var(--nuit);border-radius:5px;font-size:13px;font-weight:500;padding:1px 8px}
+.art .etat{position:absolute;top:8px;inset-inline-start:8px}
+.bandeau{color:#fff;padding:26px 0;display:block}
+.bandeau h1{font-size:clamp(26px,5vw,40px);text-shadow:0 0 12px var(--c),0 0 8px var(--c),0 0 4px var(--c)}
+.bandeau .w{width:100%;position:relative}
+.bandeau.ech::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.6}
+.bandeau.uni{background:var(--nuit)}.bandeau.uni h1{text-shadow:none}
+.onglets{display:flex;border-bottom:1px solid var(--trait);margin-top:14px}
+.onglets button{flex:1;max-width:240px;min-height:50px;border:0;background:none;color:var(--gris);border-bottom:3px solid transparent;font-weight:500}
+.onglets button[aria-selected=true]{color:var(--encre);border-color:var(--terra)}
+.filtres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
+.filtres .large{grid-column:1/-1}
+@media(min-width:900px){.filtres{grid-template-columns:2fr 1fr 1fr 1fr}.filtres .large{grid-column:auto}}
+.vide{padding:34px 18px;text-align:center;background:var(--lin);border-radius:8px}
+.vide h3{margin-bottom:6px}.vide .btn{margin-top:16px}
+.plusde{text-align:center;margin-top:26px}
+
+/* ---------- Fiche annonce ---------- */
+.fiche{display:grid;gap:22px;padding-top:18px}
+@media(min-width:900px){.fiche{grid-template-columns:1.15fr 1fr;gap:40px}}
+.galerie{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:8px;scrollbar-width:thin}
+.galerie>*{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1}
+.galerie>img{object-fit:contain;background-color:var(--lin)}
+.texte{white-space:pre-line;overflow-wrap:anywhere}
+.fiche .prix{font-size:25px;margin:6px 0}
+.retour{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:10px 0;min-height:44px;color:var(--teal);font-weight:500}
+[dir=rtl] .retour svg{transform:scaleX(-1)}
+.serrure{background:var(--lin);border-radius:8px;padding:20px;margin-top:20px}
+.serrure h3{margin-bottom:5px}.serrure .btn{margin-top:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.actions .btn{flex:1 1 150px}.actions .btn[href^="tel:"]{flex-basis:240px}.actions bdi{white-space:nowrap}
+
+/* ---------- Membres ---------- */
+.av{border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;font:700 22px var(--titre);width:62px;height:62px;color:#fff;background-image:none!important}
+.av img{width:100%;height:100%;object-fit:cover}
+.moi .av{width:100%;height:100%;font-size:18px}
+.gens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));column-gap:34px}
+.pers{display:flex;gap:14px;padding:17px 0;border-bottom:1px solid var(--trait);color:inherit;text-decoration:none;align-items:flex-start}
+.pers b{font-weight:600}
+.pers .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;margin-top:3px}
+.ver{font-family:var(--texte);vertical-align:middle;line-height:1.6;display:inline-block;background:var(--teal);color:#fff;border-radius:5px;font-size:13px;font-weight:500;padding:0 7px;margin-inline-start:6px}
+.couv{height:120px}
+.phead{margin-top:-52px;position:relative}
+.phead .av{width:112px;height:112px;border:5px solid #fff;font-size:40px;margin-bottom:10px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px 26px;margin:22px 0}
+dt{color:var(--gris);font-size:14px}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+
+/* ---------- Emploi ---------- */
+.job{padding:18px 0;border-bottom:1px solid var(--trait);display:grid;gap:6px}
+.job .meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--gris);font-size:15px}
+.job .actions{margin-top:8px}.job .actions .btn{flex:0 1 auto}
+
+/* ---------- Formulaires ---------- */
+.phav{display:flex;align-items:center;gap:18px;margin-top:20px}
+.phav .av{width:104px;height:104px;font-size:36px;background-color:var(--teal)}
+.fich{position:absolute;opacity:0;width:1px;height:1px}
+.fich:focus-visible+label{outline:3px solid var(--or);outline-offset:2px}
+.mini{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.mini div{position:relative}
+.mini img{width:78px;height:78px;border-radius:6px;object-fit:cover}
+.mini button{position:absolute;top:-10px;inset-inline-end:-10px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:var(--encre);color:#fff;padding:0;line-height:1}
+.depot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px;border:2px dashed var(--teal);border-radius:8px;cursor:pointer;color:var(--teal);font-weight:500;text-align:center}
+.champ>.depot{display:flex}.champ>label.btn{display:inline-flex}
+.depot svg{width:34px;height:34px}
+.avis{background:#FBF1E0;border-radius:8px;padding:14px 16px;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.mes{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--trait)}
+.mes .v{width:66px;height:66px;border-radius:6px;overflow:hidden;flex:none}.mes .v img,.mes .v .ech{width:100%;height:100%;object-fit:cover}
+.mes>span{flex:1}
+.mes .btn{padding:8px 12px;min-height:44px}
+#toast{position:fixed;inset-inline:18px;bottom:calc(84px + var(--sb));z-index:20;max-width:480px;margin-inline:auto;background:var(--encre);color:#fff;border-radius:8px;padding:13px 18px;text-align:center}
 </style>
 </head>
 <body>
-<div class="entete">
-  <img src="logo.jpg" alt="Souk Khyata — سوق الخياطة">
-  <p class="slogan" id="slogan"></p>
-  <div class="langues" role="group" aria-label="Langue">
-    <button type="button" data-l="ar">العربية</button>
-    <button type="button" data-l="fr">Français</button>
-    <button type="button" data-l="en">English</button>
-  </div>
-</div>
-
-<div id="ecran-connexion" class="carte cache">
-  <p data-i="intro">Connectez-vous pour publier et contacter les professionnels de la couture.</p>
-  <button id="btn-google" data-i="google">Se connecter avec Google</button>
-</div>
-
-<div id="ecran-profil" class="carte cache">
-  <h2 data-i="monprofil">Mon profil</h2>
-  <label for="nom" data-i="nom">Nom ou nom de l'atelier</label>
-  <input id="nom" type="text">
-  <label for="wilaya" data-i="wilaya">Wilaya</label>
-  <select id="wilaya"></select>
-  <label for="activite" data-i="activite">Activité</label>
-  <select id="activite"></select>
-  <label for="telephone" data-i="tel">Téléphone</label>
-  <input id="telephone" type="tel" placeholder="0550 00 00 00">
-  <label for="whatsapp" data-i="wa">WhatsApp (facultatif)</label>
-  <input id="whatsapp" type="tel">
-  <label for="instagram" data-i="insta">Instagram (facultatif)</label>
-  <input id="instagram" type="text" placeholder="@nom">
-  <label for="messenger" data-i="mess">Messenger (facultatif)</label>
-  <input id="messenger" type="text">
-  <button id="btn-profil" data-i="enreg">Enregistrer mon profil</button>
-  <p id="message-profil" class="message"></p>
-</div>
-
-<div id="ecran-accueil" class="carte cache">
-  <h2 style="text-align:center">مرحبا بكم<br>Bienvenue<br>Welcome</h2>
-  <p style="text-align:center"><strong id="bonjour"></strong></p>
-
-  <div id="bloc-publier">
-  <hr>
-  <h2 data-i="publier">Publier une annonce</h2>
-  <label for="a-photos" data-i="photos">Photos (1 à 20)</label>
-  <input id="a-photos" type="file" accept="image/*" multiple>
-  <small id="compteur-photos"></small>
-  <div id="apercu" class="apercu"></div>
-  <p id="ia-statut" class="ia" role="status"></p>
-  <label for="a-titre" data-i="titre">Titre de l'annonce</label>
-  <input id="a-titre" type="text" maxlength="100">
-  <label for="a-cat" data-i="cat">Catégorie</label>
-  <select id="a-cat"></select>
-  <label for="a-desc" data-i="desc">Description</label>
-  <textarea id="a-desc" rows="3" maxlength="1800"></textarea>
-  <small data-i="astuce"></small>
-  <label for="a-wilaya" data-i="wilaya">Wilaya</label>
-  <select id="a-wilaya"></select>
-  <label for="a-etat" data-i="etat">État (facultatif)</label>
-  <select id="a-etat"></select>
-  <label for="a-prix" data-i="prix">Prix (DA) (facultatif)</label>
-  <input id="a-prix" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="9">
-  <button id="btn-annonce" data-i="publier">Publier une annonce</button>
-  <p id="message-annonce" class="message"></p>
-  </div>
-
-  <button id="btn-deconnexion" class="secondaire" data-i="deco">Se déconnecter</button>
-</div>
-
-<div id="bloc-annonces" class="carte cache" style="margin-top:16px">
-  <h2 data-i="annonces">Annonces</h2>
-  <label for="f-wilaya" data-i="filtre">Filtrer par wilaya</label>
-  <select id="f-wilaya"></select>
-  <div id="liste"></div>
-</div>
+<header><div class="w">
+  <a class="marque" href="#accueil"><span class="emb" aria-hidden="true"></span><span>Souk Khyata</span></a>
+  <nav class="nav" id="nav"></nav>
+  <select class="lang" id="lang" aria-label="Langue / اللغة / Language"><option value="fr">FR</option><option value="ar">ع</option><option value="en">EN</option></select>
+  <span id="compte"></span>
+</div></header>
+<main id="vue"></main>
+<footer><div class="w"><b>Souk Khyata</b><span id="slogan"></span><a href="#une" id="lienune" style="color:var(--or)"></a></div></footer>
+<nav class="bas" id="bas"></nav>
+<div id="toast" role="status" class="cache"></div>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
+/* =====================================================================
+   1. CONNEXION À SUPABASE
+   ===================================================================== */
 const SUPABASE_URL = 'https://xadcrukhhlizyyxkvgdh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cC2YH0s-iHXDkoSL6ItAUw_xHOkXMMX';
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-/* 58 wilayas : [valeur enregistrée (français), arabe, anglais] */
+/* =====================================================================
+   2. LISTES : wilayas, catégories, statuts   [français, arabe, anglais]
+   ===================================================================== */
 const W = [
 ['Adrar','أدرار','Adrar'],['Chlef','الشلف','Chlef'],['Laghouat','الأغواط','Laghouat'],['Oum El Bouaghi','أم البواقي','Oum El Bouaghi'],['Batna','باتنة','Batna'],['Béjaïa','بجاية','Béjaïa'],['Biskra','بسكرة','Biskra'],['Béchar','بشار','Béchar'],['Blida','البليدة','Blida'],['Bouira','البويرة','Bouira'],
 ['Tamanrasset','تمنراست','Tamanrasset'],['Tébessa','تبسة','Tébessa'],['Tlemcen','تلمسان','Tlemcen'],['Tiaret','تيارت','Tiaret'],['Tizi Ouzou','تيزي وزو','Tizi Ouzou'],['Alger','الجزائر','Algiers'],['Djelfa','الجلفة','Djelfa'],['Jijel','جيجل','Jijel'],['Sétif','سطيف','Setif'],['Saïda','سعيدة','Saida'],
 ['Skikda','سكيكدة','Skikda'],['Sidi Bel Abbès','سيدي بلعباس','Sidi Bel Abbes'],['Annaba','عنابة','Annaba'],['Guelma','قالمة','Guelma'],['Constantine','قسنطينة','Constantine'],['Médéa','المدية','Medea'],['Mostaganem','مستغانم','Mostaganem'],["M'Sila",'المسيلة',"M'Sila"],['Mascara','معسكر','Mascara'],['Ouargla','ورقلة','Ouargla'],
 ['Oran','وهران','Oran'],['El Bayadh','البيض','El Bayadh'],['Illizi','إليزي','Illizi'],['Bordj Bou Arréridj','برج بوعريريج','Bordj Bou Arreridj'],['Boumerdès','بومرداس','Boumerdes'],['El Tarf','الطارف','El Tarf'],['Tindouf','تندوف','Tindouf'],['Tissemsilt','تيسمسيلت','Tissemsilt'],['El Oued','الوادي','El Oued'],['Khenchela','خنشلة','Khenchela'],
 ['Souk Ahras','سوق أهراس','Souk Ahras'],['Tipaza','تيبازة','Tipaza'],['Mila','ميلة','Mila'],['Aïn Defla','عين الدفلى','Ain Defla'],['Naâma','النعامة','Naama'],['Aïn Témouchent','عين تموشنت','Ain Temouchent'],['Ghardaïa','غرداية','Ghardaia'],['Relizane','غليزان','Relizane'],['Timimoun','تيميمون','Timimoun'],['Bordj Badji Mokhtar','برج باجي مختار','Bordj Badji Mokhtar'],
-['Ouled Djellal','أولاد جلال','Ouled Djellal'],['Béni Abbès','بني عباس','Beni Abbes'],['In Salah','عين صالح','In Salah'],['In Guezzam','عين قزام','In Guezzam'],['Touggourt','تقرت','Touggourt'],['Djanet','جانت','Djanet'],["El M'Ghair",'المغير',"El M'Ghair"],['El Menia','المنيعة','El Menia']
+['Ouled Djellal','أولاد جلال','Ouled Djellal'],['Béni Abbès','بني عباس','Beni Abbes'],['In Salah','عين صالح','In Salah'],['In Guezzam','عين قزام','In Guezzam'],['Touggourt','تقرت','Touggourt'],['Djanet','جانت','Djanet'],["El M'Ghair",'المغير',"El M'Ghair"],['El Menia','المنيعة','El Menia'],
+/* wilayas créées par la réforme de 2026 */
+['Aflou','أفلو','Aflou'],['Barika','بريكة','Barika'],['El Kantara','القنطرة','El Kantara'],['Bir El Ater','بئر العاتر','Bir El Ater'],['El Aricha','العريشة','El Aricha'],['Ksar Chellala','قصر الشلالة','Ksar Chellala'],['Aïn Oussera','عين وسارة','Ain Oussera'],['Messaad','مسعد','Messaad'],['Ksar El Boukhari','قصر البخاري','Ksar El Boukhari'],['Bou Saâda','بوسعادة','Bou Saada'],['El Abiodh Sidi Cheikh','الأبيض سيدي الشيخ','El Abiodh Sidi Cheikh']
 ];
-const ACT = [
-['Vendeur','بائع','Seller'],
-['Atelier','ورشة','Workshop'],
-['Couturière indépendante','خياطة مستقلة','Independent seamstress'],
-['Fournisseur de services (emballage, étiquettes, impression sur textile)','مزود خدمات (تغليف، ملصقات، طباعة على النسيج)','Service provider (packaging, labels, textile printing)'],
-['École de formation','مدرسة تكوين','Training school'],
-["Demandeur d'emploi",'طالب عمل','Job seeker'],
-['Recruteur','جهة توظيف','Recruiter'],
-['Autres','أخرى','Other'],
-['Visiteur','زائر / مشترٍ (بدون نشر)','Visitor / buyer (no posting)']
-];
-let CAT = [];
-const EN_CAT = {tissus:'Fabrics',mercerie:'Haberdashery',machines:'Sewing machines',ateliers:'Workshops',services:'Services (patterns, packaging, labels)',formations:'Training and schools',emploi:'Jobs'};
-const ETAT = [['neuf','Neuf','جديد','New'],['occasion','Occasion','مستعمل','Used']];
-
-const D = {
-fr:{slogan:"Du fil à l'outfit",intro:"Connectez-vous pour publier et contacter les professionnels de la couture.",google:"Se connecter avec Google",monprofil:"Mon profil",nom:"Nom ou nom de l'atelier",wilaya:"Wilaya",activite:"Activité",tel:"Téléphone",wa:"WhatsApp (facultatif)",enreg:"Enregistrer mon profil",publier:"Publier une annonce",titre:"Titre",cat:"Catégorie",prix:"Prix (DA)",desc:"Description (facultatif)",photos:"Photos (1 à 20)",annonces:"Annonces",filtre:"Filtrer par wilaya",toutes:"Toutes les wilayas",deco:"Se déconnecter",
- e_profil:"Le nom et le téléphone sont obligatoires.",erreur:"Erreur : ",e_ann:"Ajoutez un titre, un prix et au moins une photo.",e_max:"20 photos maximum.",envoi:"Envoi en cours…",ok:"Annonce publiée.",vide:"Aucune annonce pour le moment.",appeler:"Appeler",whatsapp:"WhatsApp",da:"DA"},
-ar:{slogan:"من الخيط للأوتفيت",intro:"سجّل الدخول لنشر الإعلانات والتواصل مع محترفي الخياطة.",google:"الدخول بحساب Google",monprofil:"ملفي الشخصي",nom:"الاسم أو اسم الورشة",wilaya:"الولاية",activite:"النشاط",tel:"الهاتف",wa:"واتساب (اختياري)",enreg:"حفظ ملفي الشخصي",publier:"انشر إعلانًا",titre:"العنوان",cat:"الفئة",prix:"السعر (دج)",desc:"الوصف (اختياري)",photos:"الصور (من 1 إلى 20)",annonces:"الإعلانات",filtre:"تصفية حسب الولاية",toutes:"كل الولايات",deco:"تسجيل الخروج",
- e_profil:"الاسم والهاتف إلزاميان.",erreur:"خطأ: ",e_ann:"أضف عنوانًا وسعرًا وصورة واحدة على الأقل.",e_max:"20 صورة كحد أقصى.",envoi:"جارٍ الإرسال…",ok:"تم نشر الإعلان.",vide:"لا توجد إعلانات حاليًا.",appeler:"اتصال",whatsapp:"واتساب",da:"دج"},
-en:{slogan:"From thread to outfit",intro:"Sign in to post listings and contact sewing professionals.",google:"Sign in with Google",monprofil:"My profile",nom:"Name or workshop name",wilaya:"Wilaya",activite:"Activity",tel:"Phone",wa:"WhatsApp (optional)",enreg:"Save my profile",publier:"Post a listing",titre:"Title",cat:"Category",prix:"Price (DZD)",desc:"Description (optional)",photos:"Photos (1 to 20)",annonces:"Listings",filtre:"Filter by wilaya",toutes:"All wilayas",deco:"Sign out",
- e_profil:"Name and phone are required.",erreur:"Error: ",e_ann:"Add a title, a price and at least one photo.",e_max:"20 photos maximum.",envoi:"Sending…",ok:"Listing posted.",vide:"No listings yet.",appeler:"Call",whatsapp:"WhatsApp",da:"DZD"}
+const STATUT = {
+  importateur:['Importateur','مستورد','Importer'], producteur:['Producteur','منتج','Manufacturer'], distributeur:['Distributeur','موزع','Distributor'],
+  grossiste:['Grossiste','تاجر جملة','Wholesaler'], detaillant:['Détaillant','تاجر تجزئة','Retailer'], particulier:['Particulier','خاص','Individual'],
+  usine:['Usine','مصنع','Factory'], atelier:['Atelier','ورشة','Workshop'], couturier:['Couturier / couturière','خياط / خياطة','Tailor / seamstress'],
+  ecole:['École de formation','مدرسة تكوين','Training school'], association:['Association','جمعية','Association'], autoent:['Auto-entrepreneur','مقاول ذاتي','Self-employed'],
+  rec_entreprise:['Recruteur : entreprise','موظِّف: مؤسسة','Recruiter: company'], rec_atelier:['Recruteur : atelier','موظِّف: ورشة','Recruiter: workshop'], rec_particulier:['Recruteur : particulier','موظِّف: خاص','Recruiter: individual'], demandeur:["Demandeur d'emploi",'طالب عمل','Job seeker']
 };
-Object.assign(D.fr,{etat:"État",desc:"Description",e_ann:"Choisissez une catégorie, un prix et au moins une photo.",insta:"Instagram (facultatif)",mess:"Messenger (facultatif)",verifie:"Vérifié"});
-Object.assign(D.ar,{etat:"الحالة",desc:"الوصف",e_ann:"اختر فئة وسعرًا وصورة واحدة على الأقل.",insta:"إنستغرام (اختياري)",mess:"ماسنجر (اختياري)",verifie:"موثّق"});
-Object.assign(D.en,{etat:"Condition",desc:"Description",e_ann:"Choose a category, a price and at least one photo.",insta:"Instagram (optional)",mess:"Messenger (optional)",verifie:"Verified"});
-Object.assign(D.fr,{intro:"Inscrivez-vous gratuitement pour voir les vendeurs, les contacter et publier vos annonces.",lock:"Inscrivez-vous gratuitement pour voir le vendeur et le contacter",astuce:"N'écrivez pas votre numéro dans la description : vos contacts sont affichés automatiquement aux membres inscrits."});
-Object.assign(D.ar,{intro:"سجّل مجانًا لرؤية البائعين والتواصل معهم ونشر إعلاناتك.",lock:"سجّل مجانًا لرؤية البائع والتواصل معه",astuce:"لا تكتب رقم هاتفك في الوصف: تُعرض معلومات التواصل تلقائيًا للأعضاء المسجّلين."});
-Object.assign(D.en,{intro:"Sign up free to see sellers, contact them and post your listings.",lock:"Sign up free to see the seller and contact them",astuce:"Don't write your phone number in the description: your contact details are shown automatically to registered members."});
-Object.assign(D.fr,{titre:"Titre de l'annonce",desc:"Description",etat:"État (facultatif)",prix:"Prix (DA) (facultatif)",nonprecise:"Non précisé",adiscuter:"Prix à discuter",e_ann:"Ajoutez au moins une photo, un titre, une catégorie et une description.",ia_cours:"✨ L'IA analyse votre photo…",ia_ok:"✨ Titre et description proposés par l'IA : vérifiez-les et corrigez si besoin.",ia_non:"Suggestion automatique indisponible : saisissez le titre vous-même."});
-Object.assign(D.ar,{titre:"عنوان الإعلان",desc:"الوصف",etat:"الحالة (اختياري)",prix:"السعر (دج) (اختياري)",nonprecise:"غير محدد",adiscuter:"السعر قابل للتفاوض",e_ann:"أضف صورة واحدة على الأقل وعنوانًا وفئة ووصفًا.",ia_cours:"✨ الذكاء الاصطناعي يحلل صورتك…",ia_ok:"✨ العنوان والوصف مقترحان من الذكاء الاصطناعي: راجعهما وصحّح عند الحاجة.",ia_non:"الاقتراح التلقائي غير متاح: اكتب العنوان بنفسك."});
-Object.assign(D.en,{titre:"Listing title",desc:"Description",etat:"Condition (optional)",prix:"Price (DZD) (optional)",nonprecise:"Not specified",adiscuter:"Price on request",e_ann:"Add at least one photo, a title, a category and a description.",ia_cours:"✨ AI is analysing your photo…",ia_ok:"✨ Title and description suggested by AI: check them and edit if needed.",ia_non:"Automatic suggestion unavailable: please type the title yourself."});
-Object.assign(D.fr,{retirer:"Retirer cette photo",ajouter_plus:"vous pouvez en ajouter d'autres",voirplus:"Voir plus d'annonces"});
-Object.assign(D.ar,{retirer:"إزالة هذه الصورة",ajouter_plus:"يمكنك إضافة المزيد",voirplus:"عرض المزيد من الإعلانات"});
-Object.assign(D.en,{retirer:"Remove this photo",ajouter_plus:"you can add more",voirplus:"Show more listings"});
-let lang = localStorage.getItem('lang') || 'fr';
-const IDX = { fr:0, ar:1, en:2 };
-const t = k => D[lang][k] ?? D.fr[k];
+const VENTE = ['importateur','producteur','distributeur','grossiste','detaillant','particulier'];
+const CATS = [
+  {c:'machines',   n:['Machines et équipements','آلات ومعدات','Machines and equipment'], s:VENTE},
+  {c:'ateliers',   n:['Usines, ateliers, couturiers','مصانع، ورشات، خياطون','Factories, workshops, tailors'], s:['usine','atelier','couturier']},
+  {c:'tissus',     n:['Tissus','أقمشة','Fabrics'], s:VENTE},
+  {c:'mercerie',   n:['Mercerie et accessoires','خردوات وإكسسوارات','Haberdashery and accessories'], s:VENTE},
+  {c:'emballage',  n:['Emballage et étiquettes','تغليف وملصقات','Packaging and labels'], s:VENTE},
+  {c:'broderie',   n:['Broderie, impression et patronage','تطريز، طباعة وباترون','Embroidery, printing and pattern making'], s:['atelier','particulier']},
+  {c:'services',   n:['Services','خدمات','Services'], s:VENTE},
+  {c:'formations', n:['Formations','تكوين','Training'], s:['ecole','association','autoent','particulier']},
+  {c:'emploi',     n:["Bourse d'emploi",'بورصة التوظيف','Jobs'], s:['rec_entreprise','rec_atelier','rec_particulier','demandeur']}
+];
+const SERVICE = {
+  logistique:['Logistique et transport, national et international','النقل واللوجستيك، وطني ودولي','Logistics and transport, national and international'],
+  confirmation:['Confirmation de commandes','تأكيد الطلبيات','Order confirmation'],
+  photo:['Photographie, vidéo et shooting','تصوير فوتوغرافي وفيديو','Photography, video and shooting'],
+  autres:['Autres','أخرى','Other']
+};
+const REG = {
+  rc:['Registre de commerce','السجل التجاري','Trade register'], artisan:["Carte d'artisan",'بطاقة الحرفي','Craftsman card'],
+  autoent:['Auto-entrepreneur','مقاول ذاتي','Self-employed'], particulier:['Particulier','خاص','Individual']
+};
+const EXP = { moins3:['Moins de 3 ans','أقل من 3 سنوات','Less than 3 years'], '3a10':['Entre 3 et 10 ans','بين 3 و10 سنوات','3 to 10 years'], plus10:['Plus de 10 ans','أكثر من 10 سنوات','More than 10 years'] };
+const RTYPE = { entreprise:['Entreprise','مؤسسة','Company'], atelier:['Atelier','ورشة','Workshop'], particulier:['Particulier','خاص','Individual'] };
+const ETAT = { neuf:['Neuf','جديد','New'], occasion:['Occasion','مستعمل','Used'] };
+
+const EMPL = { grand1:['Grand 1','كبيرة 1','Large 1'], moyen1:['Moyen 1','متوسطة 1','Medium 1'], moyen2:['Moyen 2','متوسطة 2','Medium 2'], grand2:['Grand 2','كبيرة 2','Large 2'] };   // ordre d'affichage
+const EMPLT = { ...EMPL, promo:['Promo DzBranding','عروض DzBranding','DzBranding promo'] };
+/* Rayons de DzBranding : photo dz-<code>.jpg */
+const RAYON = {
+  femmes:['Vêtements femmes','ملابس نسائية','Womenswear'], tradition:['Tenues traditionnelles','ألبسة تقليدية','Traditional wear'], hommes:['Vêtements hommes','ملابس رجالية','Menswear'], enfants:['Vêtements enfants','ملابس الأطفال','Childrenswear'],
+  pro:['Tenues professionnelles','ألبسة مهنية','Workwear'], maison:['Linge de maison','مفروشات المنزل','Home linen'], cuisine:['Linge de cuisine','مفروشات المطبخ','Kitchen linen'], autres:['Autres articles','منتجات أخرى','Other items']
+};
+const DEFILE = 5000;   // une nouvelle publicité toutes les 5 secondes
+
+/* =====================================================================
+   3. TEXTES   [français, arabe, anglais]
+   ===================================================================== */
+const D = {
+slogan:["Du fil à l'outfit",'من الخيط للأوتفيت','From thread to outfit'],
+accueil:['Accueil','الرئيسية','Home'], annonces:['Annonces','الإعلانات','Listings'], pros:['Professionnels','المحترفون','Professionals'], proscourt:['Pros','محترفون','Pros'], emploi:['Emploi','التوظيف','Jobs'], publier:['Publier','انشر','Post'],
+entrer:["S'inscrire",'سجّل','Sign up'], moncompte:['Mon compte','حسابي','My account'],
+h1:['Toute la couture algérienne au même endroit','كل عالم الخياطة الجزائرية في مكان واحد','All of Algerian sewing in one place'],
+h1p:['Trouvez un fournisseur, un atelier, une machine, une formation ou un emploi, dans votre wilaya.','اعثر على مورّد أو ورشة أو آلة أو تكوين أو عمل في ولايتك.','Find a supplier, a workshop, a machine, a course or a job in your wilaya.'],
+chercher:['Rechercher','بحث','Search'], ph:['Tissu, surjeteuse, atelier…','قماش، سيرجي، ورشة…','Fabric, overlocker, workshop…'],
+dernieres:['Dernières annonces','آخر الإعلانات','Latest listings'], toutvoir:['Tout voir','عرض الكل','See all'], offresrec:["Offres d'emploi récentes",'أحدث عروض العمل','Recent job offers'],
+appelh:['Montrez votre travail à toute la filière','عرّف بعملك لكل أهل المهنة','Show your work to the whole trade'],
+appel1:['Votre profil avec photo, coordonnées et prestations','ملفك مع الصورة ومعلومات الاتصال والخدمات','Your profile with photo, contact details and services'],
+appel2:['Vos produits en photos, publiés en deux minutes','منتجاتك بالصور، تُنشر في دقيقتين','Your products in photos, posted in two minutes'],
+appel3:['Les contacts des autres membres, sans intermédiaire','معلومات الاتصال ببقية الأعضاء، دون وسيط',"Other members' contacts, with no middleman"],
+gratuit:["S'inscrire gratuitement",'سجّل مجانًا','Sign up free'],
+toutesw:['Toutes les wilayas','كل الولايات','All wilayas'], toutesc:['Toutes les catégories','كل الفئات','All categories'], tousst:['Tous les statuts','كل الصفات','All statuses'], toutetat:['Neuf et occasion','جديد ومستعمل','New and used'], toutserv:['Tous les services','كل الخدمات','All services'],
+charge:['Chargement…','جارٍ التحميل…','Loading…'], plus:['Voir plus','عرض المزيد','Show more'],
+videa:['Aucune annonce ici pour le moment','لا توجد إعلانات هنا حاليًا','No listings here yet'], videap:['Publiez la première : elle sera vue en tête de liste.','انشر الإعلان الأول ليظهر في أعلى القائمة.','Post the first one and it will appear at the top.'],
+videp:['Aucun professionnel trouvé','لم يُعثر على محترفين','No professionals found'], videpp:['Essayez une autre wilaya ou une autre catégorie.','جرّب ولاية أو فئة أخرى.','Try another wilaya or category.'],
+publiera:['Publier une annonce','انشر إعلانًا','Post a listing'], modifiera:["Modifier l'annonce",'تعديل الإعلان','Edit listing'],
+retour:['Retour','رجوع','Back'], discuter:['Prix à discuter','السعر قابل للتفاوض','Price on request'], da:['DA','دج','DZD'],
+lockh:['Coordonnées réservées aux membres','معلومات الاتصال للأعضاء فقط','Contact details are for members'], lockp:["L'inscription est gratuite et se fait avec votre compte Google.",'التسجيل مجاني ويتم بحساب Google.','Signing up is free with your Google account.'],
+lockpro:["Inscrivez-vous pour voir les professionnels",'سجّل لرؤية المحترفين','Sign up to see the professionals'],
+appeler:['Appeler','اتصال','Call'], ecrire:['E-mail','البريد الإلكتروني','Email'], voirprofil:['Voir le profil','عرض الملف','View profile'], verifie:['Vérifié','موثّق','Verified'],
+wamsg:['Bonjour, je vous contacte depuis Souk Khyata au sujet de : ','السلام عليكم، أتواصل معكم عبر سوق الخياطة بخصوص: ','Hello, I am contacting you from Souk Khyata about: '],
+introuvable:["Cette page n'existe plus",'هذه الصفحة لم تعد موجودة','This page no longer exists'],
+conh:['Rejoignez Souk Khyata','انضم إلى سوق الخياطة','Join Souk Khyata'], google:['Continuer avec Google','المتابعة بحساب Google','Continue with Google'],
+inapp:['La connexion Google ne marche pas dans Facebook ou Instagram. Ouvrez cette page dans Chrome ou Safari (menu ⋯).','تسجيل الدخول بـ Google لا يعمل داخل فيسبوك أو إنستغرام. افتح الصفحة في Chrome أو Safari (القائمة ⋯).','Google sign-in does not work inside Facebook or Instagram. Open this page in Chrome or Safari (⋯ menu).'],
+creer:['Créer mon profil','إنشاء ملفي','Create my profile'], modifier:['Modifier mon profil','تعديل ملفي','Edit my profile'], quefaites:['Que faites-vous ?','ما هو نشاطك؟','What do you do?'], visiteur:['Je viens seulement acheter ou visiter','أنا هنا للشراء أو التصفح فقط','I only want to buy or browse'], changer:['Changer','تغيير','Change'],
+photop:['Photo de profil','صورة الملف','Profile photo'], choisirph:['Choisir une photo','اختر صورة','Choose a photo'], photoaide:['Logo, portrait ou photo de votre atelier.','شعار أو صورة شخصية أو صورة ورشتك.','Logo, portrait or photo of your workshop.'],
+statut:['Votre statut','صفتك','Your status'], typeserv:['Type de service','نوع الخدمة','Type of service'], nom:['Nom, raison sociale ou marque','الاسم أو اسم الشركة أو العلامة','Name, company or brand'], nomv:['Votre nom','اسمك','Your name'],
+reg:['Situation professionnelle','الوضعية المهنية','Professional status'], regn:['Numéro','الرقم','Number'],
+wilaya:['Wilaya','الولاية','Wilaya'], apc:['APC (commune)','البلدية','APC (municipality)'], choisir:['Choisir…','اختر…','Choose…'], autreapc:['Autre commune…','بلدية أخرى…','Other municipality…'],
+tel:['Téléphone','الهاتف','Phone'], wa:['WhatsApp','واتساب','WhatsApp'], email:['E-mail','البريد الإلكتروني','Email'], insta:['Instagram (facultatif)','إنستغرام (اختياري)','Instagram (optional)'], mess:['Messenger (facultatif)','ماسنجر (اختياري)','Messenger (optional)'],
+prest:['Désignation de vos prestations','وصف خدماتك','Your products and services'], prestaide:['Expliquez en quelques mots ce que vous faites et ce que vous offrez comme produit ou service.','اشرح في بضع كلمات ما تقوم به وما تقدمه من منتجات أو خدمات.','Explain in a few words what you do and what you offer.'],
+prive:['Ces informations sont visibles uniquement par les membres inscrits.','هذه المعلومات تظهر للأعضاء المسجلين فقط.','Only registered members can see this information.'],
+enreg:['Enregistrer mon profil','حفظ ملفي','Save my profile'], enregok:['Profil enregistré','تم حفظ الملف','Profile saved'],
+complet:['Choisissez votre catégorie pour apparaître chez les professionnels.','اختر فئتك لتظهر ضمن قائمة المحترفين.','Choose your category to appear among the professionals.'], completer:['Compléter mon profil','إكمال ملفي','Complete my profile'],
+e_profil:['Il manque : ','ينقص: ','Missing: '], e_tel:['Numéro de téléphone incorrect. Exemple : 0550 12 34 56','رقم الهاتف غير صحيح. مثال: 0550 12 34 56','Incorrect phone number. Example: 0550 12 34 56'], e_mail:["L'adresse e-mail est incorrecte.",'البريد الإلكتروني غير صحيح.','The email address is incorrect.'],
+erreur:["L'opération n'a pas abouti : ",'لم تتم العملية: ','This did not go through: '], maj:["La base de données n'est pas encore à jour. Lancez le fichier supabase-mise-a-jour.sql dans Supabase.",'قاعدة البيانات غير محدّثة بعد. شغّل ملف supabase-mise-a-jour.sql في Supabase.','The database is not up to date. Run supabase-mise-a-jour.sql in Supabase.'],
+quoi:['Que voulez-vous publier ?','ماذا تريد أن تنشر؟','What do you want to post?'], unproduit:['Un produit ou un service','منتج أو خدمة','A product or service'], uneoffre:["Une offre d'emploi",'عرض عمل','A job offer'], unedemande:["Une demande d'emploi",'طلب عمل','A job request'],
+photos:['Photos (1 à 20)','الصور (من 1 إلى 20)','Photos (1 to 20)'], ajph:['Ajouter des photos','أضف صورًا','Add photos'], retirer:['Retirer cette photo','إزالة هذه الصورة','Remove this photo'],
+titre:["Titre de l'annonce",'عنوان الإعلان','Listing title'], cat:['Catégorie','الفئة','Category'], desc:['Description','الوصف','Description'], astuce:["N'écrivez pas votre numéro ici : vos contacts sont affichés aux membres inscrits.",'لا تكتب رقمك هنا: معلومات الاتصال تظهر للأعضاء المسجلين.','Do not write your number here: members already see your contacts.'],
+etat:['État (facultatif)','الحالة (اختياري)','Condition (optional)'], nonprec:['Non précisé','غير محدد','Not specified'], prix:['Prix en DA (facultatif)','السعر بالدينار (اختياري)','Price in DZD (optional)'],
+ia1:['Analyse de la photo pour proposer un titre…','جارٍ تحليل الصورة لاقتراح عنوان…','Analysing the photo to suggest a title…'], ia2:['Titre et description proposés automatiquement. Vérifiez-les.','تم اقتراح العنوان والوصف تلقائيًا. راجعهما.','Title and description suggested automatically. Please check them.'],
+envoi:['Envoi en cours…','جارٍ الإرسال…','Sending…'], okpub:['Annonce publiée','تم نشر الإعلان','Listing posted'], okmod:['Annonce modifiée','تم تعديل الإعلان','Listing updated'], oksup:['Annonce supprimée','تم حذف الإعلان','Listing deleted'], enrmod:['Enregistrer les modifications','حفظ التعديلات','Save changes'],
+e_max:['20 photos maximum.','20 صورة كحد أقصى.','20 photos maximum.'], e_img:['Cette image ne peut pas être lue. Choisissez une photo JPG ou PNG.','تعذّرت قراءة هذه الصورة. اختر صورة JPG أو PNG.','This image cannot be read. Choose a JPG or PNG photo.'],
+visno:['Votre compte est un compte acheteur. Choisissez une catégorie pour publier.','حسابك حساب مشترٍ. اختر فئة لتتمكن من النشر.','You have a buyer account. Choose a category to post.'],
+empp:["Couturières, coupeurs, modélistes, piqueuses : offres et demandes par wilaya.",'خياطات، قصّاصون، مصممو باترون: عروض وطلبات حسب الولاية.','Seamstresses, cutters, pattern makers: offers and requests by wilaya.'],
+offres:['Offres','العروض','Offers'], demandes:['Demandes','الطلبات','Requests'], videj:['Rien à afficher pour le moment','لا شيء لعرضه حاليًا','Nothing to show yet'], puboffre:['Publier une offre','انشر عرضًا','Post an offer'], pubdem:['Publier ma demande','انشر طلبي','Post my request'],
+lockdem:["Inscrivez-vous pour voir les demandes d'emploi",'سجّل لرؤية طلبات العمل','Sign up to see job requests'],
+recnom:['Nom du recruteur','اسم صاحب العمل','Recruiter name'], rectype:['Type de recruteur','نوع صاحب العمل','Recruiter type'], profrech:['Profil recherché','المنصب المطلوب شغله','Profile wanted'], profrechph:['Ex. : piqueuse sur machine plate','مثال: خياطة على آلة عادية','E.g. lockstitch machine operator'], detailsj:['Détails du poste (facultatif)','تفاصيل المنصب (اختياري)','Job details (optional)'],
+typeemp:["Type d'emploi recherché",'نوع العمل المطلوب','Job wanted'], experience:['Expérience','الخبرة','Experience'], presente:['Votre profil (facultatif)','نبذة عنك (اختياري)','About you (optional)'], cv:['CV en PDF ou photo (facultatif, 5 Mo maximum)','السيرة الذاتية PDF أو صورة (اختياري، 5 ميغا كحد أقصى)','CV as PDF or photo (optional, 5 MB maximum)'], choisircv:['Choisir un fichier','اختر ملفًا','Choose a file'], cvaide:['Votre CV pourra être ouvert par les membres inscrits.','يمكن للأعضاء المسجلين فتح سيرتك الذاتية.','Registered members will be able to open your CV.'], voircv:['Ouvrir le CV','فتح السيرة الذاتية','Open CV'], e_cv:['Le CV doit être un PDF, JPG ou PNG de moins de 5 Mo.','يجب أن تكون السيرة PDF أو JPG أو PNG بأقل من 5 ميغا.','The CV must be a PDF, JPG or PNG under 5 MB.'],
+mesann:['Mes annonces','إعلاناتي','My listings'], mesjob:["Mes offres et demandes d'emploi",'عروضي وطلباتي للعمل','My job posts'], rienpub:["Vous n'avez encore rien publié.",'لم تنشر شيئًا بعد.','You have not posted anything yet.'], editer:['Modifier','تعديل','Edit'], suppr:['Supprimer','حذف','Delete'], confsup:['Confirmer la suppression','تأكيد الحذف','Confirm deletion'], deco:['Se déconnecter','تسجيل الخروج','Sign out'], produits:['Produits et réalisations','المنتجات والأعمال','Products and work'], dzp:["Vente en gros d'ouvrages et de prêt-à-porter",'البيع بالجملة للملابس الجاهزة والمنتجات المخيطة','Wholesale ready-to-wear and sewn goods'], dzvoir:['Voir la collection','اكتشف المجموعة','See the collection'], dzvendre:['Vendre en gros','بع بالجملة','Sell wholesale'], dztous:['Tous les rayons','كل الأقسام','All departments'],
+promoici:['Votre promo ici','عرضك هنا','Your promo here'], gros:['Un article en gros (DzBranding)','منتج بالجملة (DzBranding)','A wholesale item (DzBranding)'], rayon:['Rayon','القسم','Department'], qmin:['Quantité minimum par commande','الحد الأدنى للكمية في الطلب','Minimum order quantity'], apartir:['À partir de','ابتداءً من','From'], pieces:['pièces','قطعة','pieces'], prixu:['Prix par pièce en DA (facultatif)','سعر القطعة بالدينار (اختياري)','Price per piece in DZD (optional)'],
+remise:['Remise en % (facultatif)','نسبة التخفيض % (اختياري)','Discount in % (optional)'], e_remise:['La remise doit être entre 1 et 90 %.','يجب أن يكون التخفيض بين 1 و90٪.','The discount must be between 1 and 90%.'], videdz:['La collection ouvre bientôt','المجموعة قريبًا','The collection opens soon'], videdzp:['Vous fabriquez ? Présentez vos modèles aux acheteurs en gros.','هل أنت منتج؟ اعرض موديلاتك على مشتري الجملة.','Do you manufacture? Show your designs to wholesale buyers.'],
+alaune:['À la une','في الواجهة','Featured'], pub:['Publicité','إعلان ممول','Ad'], pause:['Pause','إيقاف','Pause'], lecture:['Défiler','تشغيل','Play'],
+libre:['Votre publicité ici','إعلانك هنا','Your ad here'], reserver:['Réserver cet emplacement','احجز هذه المساحة','Book this space'],
+uneh:['Annoncez à la une','أعلن في الواجهة','Advertise on the front page'], unep:["Quatre emplacements en haut de l'accueil et un espace promo dans DzBranding, vus par tous les visiteurs. Ce service est payant et ne fait pas partie de l'abonnement.",'أربع مساحات في أعلى الصفحة الرئيسية ومساحة عروض في DzBranding يراها كل الزوار. هذه الخدمة مدفوعة ومنفصلة عن الاشتراك.','Four spaces at the top of the home page and a promo space in DzBranding, seen by every visitor. This is a paid service, separate from the subscription.'],
+choixe:["Choisissez l'emplacement",'اختر المساحة','Choose the space'], surdem:['Tarif sur demande','السعر عند الطلب','Price on request'], parsem:['par semaine','في الأسبوع','per week'],
+duree:['Durée','المدة','Duration'], sem1:['1 semaine','أسبوع','1 week'], sem2:['2 semaines','أسبوعان','2 weeks'], sem4:['4 semaines','4 أسابيع','4 weeks'], sem8:['8 semaines','8 أسابيع','8 weeks'], total:['Total','المجموع','Total'],
+imgpub:['Image de la publicité','صورة الإعلان','Ad image'], imgaide:["Elle est recadrée au centre. Évitez d'y écrire du texte près des bords.",'تُقص الصورة من الوسط. تجنّب النص قرب الحواف.','It is cropped to the centre. Avoid text near the edges.'], titrepub:['Titre (70 caractères maximum)','العنوان (70 حرفًا كحد أقصى)','Title (70 characters maximum)'], textepub:['Texte court (facultatif)','نص قصير (اختياري)','Short text (optional)'],
+versou:['Au clic, ouvrir','عند النقر، افتح','On click, open'], monprof:['Mon profil','ملفي','My profile'], lienweb:['Un site ou une page web','موقع أو صفحة ويب','A website or page'], adresse:['Adresse du site','عنوان الموقع','Website address'], e_lien:["L'adresse doit commencer par https://",'يجب أن يبدأ العنوان بـ https://','The address must start with https://'],
+envdem:['Envoyer ma demande','إرسال الطلب','Send my request'], demok:['Demande envoyée. Nous vous contactons pour le paiement.','تم إرسال الطلب. سنتواصل معك بخصوص الدفع.','Request sent. We will contact you about payment.'], apresdem:['Votre publicité est mise en ligne après vérification et réception du paiement.','يُنشر إعلانك بعد المراجعة واستلام الدفع.','Your ad goes live after review and payment.'],
+mespub:['Mes publicités à la une','إعلاناتي في الواجهة','My featured ads'], st_demande:['En attente de paiement','في انتظار الدفع','Awaiting payment'], st_active:['Programmée ou en ligne','مبرمجة أو منشورة','Scheduled or live'], st_refusee:['Refusée','مرفوضة','Declined'], st_arretee:['Arrêtée','متوقفة','Stopped'], st_finie:['Terminée','منتهية','Finished'],
+gestion:['Gérer « À la une »','إدارة الواجهة','Manage featured ads'], demrecues:['Demandes reçues','الطلبات الواردة','Requests received'], enligne:['En ligne ou programmées','منشورة أو مبرمجة','Live or scheduled'], passees:['Terminées, arrêtées ou refusées','منتهية أو متوقفة أو مرفوضة','Finished, stopped or declined'], tarifs:['Tarifs par semaine, en DA','الأسعار في الأسبوع بالدينار','Weekly prices, in DZD'], tarifsok:['Tarifs enregistrés','تم حفظ الأسعار','Prices saved'], enrtar:['Enregistrer les tarifs','حفظ الأسعار','Save prices'], tarvide:['Laissez vide pour afficher « Tarif sur demande ».','اتركه فارغًا لعرض «السعر عند الطلب».','Leave empty to show "Price on request".'],
+debut:['Début','البداية','Start'], montant:['Montant reçu (DA)','المبلغ المستلم (دج)','Amount received (DZD)'], activer:['Paiement reçu, mettre en ligne','تم الدفع، انشر','Payment received, go live'], refuser:['Refuser','رفض','Decline'], arreter:['Arrêter','إيقاف','Stop'], aucune:['Rien pour le moment.','لا شيء حاليًا.','Nothing yet.'], fait:["C'est fait",'تم','Done'], encaisse:['Total encaissé','المبلغ المحصّل','Total received'],
+bienvenue:['Bienvenue','مرحبًا','Welcome']
+};
+let lang = 'fr';
+try { lang = localStorage.getItem('lang') || 'fr'; } catch (e) {}
+if (!['fr','ar','en'].includes(lang)) lang = 'fr';
+const LI = () => ({ fr:0, ar:1, en:2 })[lang];
+const t = k => D[k][LI()];
+const L = a => a ? a[LI()] : '';
+const nomW = v => { const x = W.find(i => i[0] === v); return x ? L(x) : (v || ''); };
+const catDe = c => CATS.find(x => x.c === c);
+const nomC = c => c === 'visiteur' ? '' : c === 'dzbranding' ? 'DzBranding' : L((catDe(c) || {}).n) || c || '';
+
+/* =====================================================================
+   4. OUTILS
+   ===================================================================== */
 const $ = id => document.getElementById(id);
+/* h('div', {class:'x'}, enfant…) : crée un élément. Le texte n'est jamais lu comme du HTML. */
+function h(tag, p, ...enf) {
+  const e = document.createElement(tag);
+  for (const k in p || {}) {
+    const v = p[k];
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) e[k] = v; else if (k === 'value') e.value = v; else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...enf.flat(3).filter(x => x != null && x !== false && x !== ''));
+  if (p && p.value != null && tag !== 'option') e.value = p.value;
+  return e;
+}
+const IC = {
+  machines:'<path d="M3 20h18M5 20v-3h15v3M20 17V6H8a4 4 0 0 0-4 4v2h4v2M6 12v4M15 6v5"/><circle cx="17" cy="11" r="1.6"/>',
+  ateliers:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.4 8 20 19M8.4 16 20 5"/>',
+  tissus:'<ellipse cx="6" cy="7.5" rx="2.6" ry="4.5"/><path d="M6 3h11c1.7 0 3 2 3 4.5V20l-2.7-1.6L14.600 20 12 18.400V12H6M6 7.500h.01"/>',
+  mercerie:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M10 10h.01M14 10h.01M10 14h.01M14 14h.01" stroke-width="2.6"/>',
+  emballage:'<path d="M3 12V4h8l10 10-7 7L3 12z"/><circle cx="7.500" cy="8" r="1.300"/><path d="M11.500 15.500l4-4"/>',
+  broderie:'<circle cx="12" cy="13" r="8"/><path d="M10.500 5V2.500h3V5M9 10l6 6M15 10l-6 6M12 8.500v9M7.500 13h9"/>',
+  services:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="6.500" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/>',
+  formations:'<path d="M12 4 1.500 9.500 12 15l10.500-5.500zM6 12v5c3.500 3 8.500 3 12 0v-5M22.500 9.500V16"/>',
+  emploi:'<path d="M3 8h18v12H3zM8.500 8V4.500h7V8M3 13h18M12 12v2.500"/>',
+  accueil:'<path d="M3 11 12 3.500 21 11M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>', liste:'<path d="M3.500 3.500h7v7h-7zM13.500 3.500h7v7h-7zM3.500 13.500h7v7h-7zM13.500 13.500h7v7h-7z"/>',
+  pros:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14c2.200.9 3.500 3 3.500 6"/>',
+  pause:'<path d="M9 6v12M15 6v12"/>', lecture:'<path d="M8 5.500v13l11-6.500z"/>', plus:'<path d="M12 5v14M5 12h14"/>', retour:'<path d="M19 12H5M11 6l-6 6 6 6"/>', photo:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>'
+};
+function ic(n) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); for (const [k, v] of Object.entries({ viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', 'stroke-width':1.7, 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) s.setAttribute(k, v); s.innerHTML = IC[n] || ''; return s; }
+const ech = (c, crante, icone = true) => h('div', { class:'ech m-' + (catDe(c) || c === 'dzbranding' ? c : 'emploi') + (crante ? ' cran' : '') }, icone && ic(catDe(c) ? c : 'liste'));
+/* Rubrique avec vraie photo : fichier photo-<code>.jpg à côté de index.html */
+const vignette = c => { const e = ech(c, true); e.classList.add('ph'); e.prepend(h('img', { src:'photo-' + c + '.jpg', alt:'', onerror:ev => { ev.target.remove(); e.classList.remove('ph'); } })); return e; };
+function toast(m) { const e = $('toast'); e.textContent = m; e.classList.remove('cache'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.add('cache'), 3800); }
+function msgErr(e) { return ['42703','42P01','PGRST204','PGRST205'].includes(e && e.code) || /bucket not found/i.test(e && e.message || '') ? t('maj') : t('erreur') + (e && e.message || e); }
+const chiffres = s => String(s || '').replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632);
+const numTel = s => chiffres(s).replace(/[^\d+]/g, '');
+const numWA = s => chiffres(s).replace(/\D/g, '').replace(/^00/, '').replace(/^2130/, '213').replace(/^0/, '213');
+const telOK = s => { const n = numWA(s); return n.length >= 10 && n.length <= 15; };
+const urlOK = u => /^(https:|blob:|data:image\/)/.test(u || '') || String(u || '').startsWith(location.origin + '/') ? u : null;
+const aujourdhui = () => new Date().toLocaleDateString('en-CA');
+const plusJours = (d, n) => { const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return x.toLocaleDateString('en-CA'); };
+const dateL = d => d ? new Date(d + 'T12:00').toLocaleDateString(lang === 'ar' ? 'ar-DZ' : lang === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'short' }) : '';
+function lienReseau(base, v) { v = String(v || '').trim(); if (!v) return null; return /^https?:\/\//i.test(v) ? v : base + encodeURIComponent(v.replace(/^@/, '')); }
+const alea = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
+const mots = q => q.replace(/[,()"*%\\:]/g, ' ').trim();
+/* La 1re ligne de la description est le titre (format des annonces déjà publiées) */
+function couper(a) { const l = String(a.description || '').split('\n'); return l.length > 1 ? [l[0], l.slice(1).join('\n').trim()] : [nomC(a.categorie), l[0]]; }
+const prixDe = a => a.prix_da ? Number(a.prix_da).toLocaleString('fr-DZ') + ' ' + t('da') : t('discuter');
 
-function remplir(sel, items, premier, off) {
-  off = off || 0;
-  const v = sel.value;
-  sel.innerHTML = '';
-  if (premier) { const o = document.createElement('option'); o.value = ''; o.textContent = premier; sel.appendChild(o); }
-  items.forEach(it => { const o = document.createElement('option'); o.value = it[0]; o.textContent = it[IDX[lang] + off]; sel.appendChild(o); });
-  if (v) sel.value = v;
+/* ratio : largeur / hauteur du recadrage au centre (1 = carré) */
+function reduire(f, max, ratio) {
+  return new Promise((ok, ko) => {
+    const img = new Image(), src = URL.createObjectURL(f);
+    img.onload = () => {
+      const c = document.createElement('canvas'), x = c.getContext('2d'); let W0 = img.width, H0 = img.height, sx = 0, sy = 0;
+      if (ratio) { const l = Math.min(W0, H0 * ratio), k = l / ratio; sx = (W0 - l) / 2; sy = (H0 - k) / 2; W0 = l; H0 = k; }
+      const s = Math.min(1, max / Math.max(W0, H0));
+      c.width = Math.round(W0 * s); c.height = Math.round(H0 * s);
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, sx, sy, W0, H0, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(src);
+      c.toBlob(b => b ? ok(b) : ko(new Error(t('e_img'))), 'image/jpeg', .82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(src); ko(new Error(t('e_img'))); };
+    img.src = src;
+  });
 }
 
-let profil = null, annonces = [], vendeurs = {}, premiereFois = true;
+/* Communes (APC) : fichier communes.json, chargé seulement quand on en a besoin */
+let COM = null;
+async function communes() { if (!COM) { try { const r = await fetch('communes.json'); COM = r.ok ? await r.json() : {}; } catch (e) { COM = {}; } } return COM; }
+const nomApc = (w, a) => { const x = COM && COM[w] && COM[w].find(c => c[0] === a); return x && lang === 'ar' ? x[1] : (a || ''); };
 
-function appliquer() {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
-  $('slogan').textContent = t('slogan');
-  remplir($('wilaya'), W); remplir($('activite'), ACT); remplir($('a-cat'), CAT, null, 1); remplir($('a-etat'), ETAT, t('nonprecise'), 1); remplir($('a-wilaya'), W);
-  remplir($('f-wilaya'), W, t('toutes'));
-  if (typeof afficherPhotos === 'function') afficherPhotos();
-  if (premiereFois) { $('wilaya').value = 'Alger'; $('a-wilaya').value = 'Alger'; premiereFois = false; }
-  document.querySelectorAll('.langues button').forEach(b => b.classList.toggle('actif', b.dataset.l === lang));
+/* =====================================================================
+   5. ÉTAT DE L'APPLICATION
+   ===================================================================== */
+/* Colonnes lues chez les membres (jamais admin ni abonne) */
+const PCOL = 'id,nom,wilaya,apc,activite,categorie,statut_pro,type_service,registre_type,registre_numero,telephone,whatsapp,email,instagram,messenger,prestations,avatar_url,verifie';
+let user = undefined, profil = null, admin = false;            // undefined = on ne sait pas encore
+const filtre = { cat:'', wil:'', q:'', etat:'', statut:'', serv:'' };
+const dzf = { rayon:'', wil:'', q:'' };
+let mode = 'annonces', sensEmploi = 'offre';
+let F = null, Fcle = '';                         // formulaire en cours (gardé si on change de langue)
+let tour = 0;                                    // évite d'afficher une réponse arrivée trop tard
+const aller = r => { if (location.hash === '#' + r) rendre(); else location.hash = r; };
+const inscrit = () => !!(user && profil);
+function souvenir(v) { try { if (v === undefined) { const x = sessionStorage.getItem('retour'); sessionStorage.removeItem('retour'); return x; } sessionStorage.setItem('retour', v); } catch (e) {} }
+
+/* =====================================================================
+   6. MORCEAUX RÉUTILISÉS
+   ===================================================================== */
+function avatar(p) {
+  const u = urlOK(p && p.avatar_url), e = h('span', { class:'av ech m-' + (catDe(p && p.categorie) ? p.categorie : 'emploi') });
+  e.append(u ? h('img', { src:u, alt:'', loading:'lazy' }) : (String(p && p.nom || '?').trim()[0] || '?').toUpperCase());
+  return e;
+}
+function carteAnnonce(a) {
+  const ph = (a.photos || []).map(urlOK).filter(Boolean), [ti] = couper(a);
+  return h('a', { class:'art', href:'#annonce-' + a.id },
+    h('div', { class:'vue' }, ph.length ? h('img', { src:ph[0], alt:'', loading:'lazy' }) : ech(a.categorie), a.etat && ETAT[a.etat] && h('span', { class:'etat' }, L(ETAT[a.etat])), ph.length > 1 && h('span', { class:'nb' }, String(ph.length))),
+    h('b', null, ti), h('div', { class:'prix' }, prixDe(a)), h('div', { class:'gris petit' }, nomW(a.wilaya)));
+}
+function cartePers(p) {
+  return h('a', { class:'pers', href:'#membre-' + p.id }, avatar(p),
+    h('span', null, h('b', null, p.nom), p.verifie && h('span', { class:'ver' }, t('verifie')),
+      h('div', { class:'gris petit' }, [L(STATUT[p.statut_pro]), nomC(p.categorie)].filter(Boolean).join(', ')),
+      h('div', { class:'gris petit' }, [nomApc(p.wilaya, p.apc), nomW(p.wilaya)].filter(Boolean).join(', ')),
+      p.prestations && h('div', { class:'desc' }, p.prestations)));
+}
+function contacts(p, sujet) {
+  const d = h('div', { class:'actions' });
+  if (p.telephone) d.append(h('a', { class:'btn', href:'tel:' + numTel(p.telephone) }, t('appeler') + ' ', h('bdi', { dir:'ltr' }, p.telephone)));
+  if (p.whatsapp) d.append(h('a', { class:'btn teal', target:'_blank', rel:'noopener', href:'https://wa.me/' + numWA(p.whatsapp) + (sujet ? '?text=' + encodeURIComponent(t('wamsg') + sujet) : '') }, 'WhatsApp'));
+  if (p.email) d.append(h('a', { class:'btn clair', href:'mailto:' + p.email }, t('ecrire')));
+  const i = lienReseau('https://instagram.com/', p.instagram), m = lienReseau('https://m.me/', p.messenger);
+  if (i) d.append(h('a', { class:'btn clair', target:'_blank', rel:'noopener', href:i }, 'Instagram'));
+  if (m) d.append(h('a', { class:'btn clair', target:'_blank', rel:'noopener', href:m }, 'Messenger'));
+  return d;
+}
+function serrure(titre) {
+  return h('div', { class:'serrure' }, h('h3', null, titre || t('lockh')), h('p', { class:'gris' }, t('lockp')),
+    h('button', { class:'btn', onclick:() => { souvenir(location.hash.slice(1)); aller(user ? 'profil' : 'connexion'); } }, user ? t('creer') : t('gratuit')));
+}
+const vide = (a, b, txt, r) => h('div', { class:'vide' }, h('h3', null, a), b && h('p', { class:'gris' }, b), txt && h('button', { class:'btn', onclick:() => aller(r) }, txt));
+const retour = () => h('button', { class:'retour', onclick:() => history.length > 1 ? history.back() : aller('accueil') }, ic('retour'), t('retour'));
+const bandeau = (titre, sous, cat) => h('div', { class:'bandeau ' + (cat ? 'ech m-' + cat : 'uni') }, h('div', { class:'w' }, h('h1', null, titre), sous && h('p', null, sous)));
+const options = (obj, premier) => [premier != null && h('option', { value:'' }, premier), ...Object.entries(obj).map(([k, v]) => h('option', { value:k }, L(v)))];
+const optW = premier => [premier != null && h('option', { value:'' }, premier), ...W.map(w => h('option', { value:w[0] }, L(w)))];
+const choisirDans = (v, opts, onchange, label, cls) => h('select', { value:v, onchange, 'aria-label':label, class:cls }, opts);
+/* Bouton qui demande une confirmation avant de supprimer */
+function btnSuppr(action) {
+  const b = h('button', { class:'btn danger', type:'button' }, t('suppr'));
+  b.onclick = async () => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = t('confsup'); setTimeout(() => { delete b.dataset.ok; b.textContent = t('suppr'); }, 5000); return; } b.disabled = true; await action(); b.disabled = false; };
+  return b;
+}
+
+/* Champs de formulaire reliés à F */
+let nCh = 0;
+function champ(label, el, aide) { const id = el.id || 'c' + (++nCh); el.id = id; return h('div', { class:'champ' }, h('label', { for:id }, label), el, aide && h('p', { class:'aide' }, aide)); }
+const saisie = (k, p) => h('input', { value:F[k] || '', ...p, oninput:e => { F[k] = e.target.value; } });
+const zone = (k, p) => h('textarea', { rows:4, value:F[k] || '', ...p, oninput:e => { F[k] = e.target.value; } });
+const liste = (k, opts, apres) => h('select', { value:F[k] || '', onchange:e => { F[k] = e.target.value; apres && apres(); } }, opts);
+function boutons(label, k, obj, cles, apres) {
+  const g = h('div', { class:'choix', role:'group', 'aria-label':label });
+  (cles || Object.keys(obj)).forEach(c => g.append(h('button', { type:'button', 'aria-pressed':String(F[k] === c), onclick:() => { F[k] = c; [...g.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c))); apres && apres(); }, 'data-c':c }, L(obj[c]))));
+  return h('div', { class:'champ' }, h('span', { class:'lab' }, label), g);
+}
+function champsLieu() {
+  const boite = h('div', { class:'champ' });
+  const dessiner = async () => {
+    const m = await communes(), l = m[F.wilaya]; const id = 'apc';
+    const connu = l && (!F.apc || l.some(c => c[0] === F.apc)) && !F.apcAutre;
+    const el = connu ? h('select', { id, value:F.apc || '', onchange:e => { if (e.target.value === '*') { F.apc = ''; F.apcAutre = true; dessiner(); } else F.apc = e.target.value; } },
+        h('option', { value:'' }, t('choisir')), l.map(c => h('option', { value:c[0] }, lang === 'ar' ? c[1] : c[0])), h('option', { value:'*' }, t('autreapc')))
+      : h('input', { id, value:F.apc || '', maxlength:80, oninput:e => { F.apc = e.target.value; } });
+    boite.replaceChildren(h('label', { for:id }, t('apc')), el);
+  };
   dessiner();
+  return h('div', { class:'duo' }, champ(t('wilaya'), liste('wilaya', optW(t('choisir')), () => { F.apc = ''; F.apcAutre = false; dessiner(); })), boite);
 }
-document.querySelectorAll('.langues button').forEach(b => b.onclick = () => { lang = b.dataset.l; localStorage.setItem('lang', lang); appliquer(); });
+function manque(regles) { const l = regles.filter(r => !String(F[r[0]] || '').trim()).map(r => r[1]); return l.length ? t('e_profil') + l.join(lang === 'ar' ? '، ' : ', ') + '.' : ''; }
+function ouvrirForm(cle, init) { if (Fcle !== cle) { Fcle = cle; F = init(); } }
+const fermerForm = () => { Fcle = ''; F = null; };
 
-const ecrans = ['ecran-connexion', 'ecran-profil', 'ecran-accueil'];
-function montrer(id) {
-  ecrans.forEach(e => document.getElementById(e).classList.toggle('cache', e !== id));
-  document.getElementById('bloc-annonces').classList.toggle('cache', id === 'ecran-profil');
+/* =====================================================================
+   7. LECTURE DES DONNÉES
+   ===================================================================== */
+const PAR = 24;
+function lireAnnonces(f, page, n) {
+  n = n || PAR;
+  let r = sb.from('annonces').select('*').eq('statut', 'active');
+  if (f.cat) r = r.eq('categorie', f.cat); else if (!f.q) r = r.neq('categorie', 'dzbranding');   // DzBranding a sa propre page
+  if (f.wil) r = r.eq('wilaya', f.wil);
+  if (f.etat) r = r.eq('etat', f.etat);
+  if (f.q && mots(f.q)) r = r.ilike('description', '%' + mots(f.q) + '%');
+  return r.order('created_at', { ascending:false }).range(page * n, page * n + n - 1);
+}
+function lirePros(f, page) {
+  let r = sb.from('profiles').select(PCOL);
+  r = f.cat ? r.eq('categorie', f.cat) : r.in('categorie', CATS.map(c => c.c).filter(c => c !== 'emploi'));
+  if (f.wil) r = r.eq('wilaya', f.wil);
+  if (f.statut) r = r.eq('statut_pro', f.statut);
+  if (f.serv && f.cat === 'services') r = r.eq('type_service', f.serv);
+  const q = f.q && mots(f.q); if (q) r = r.or('nom.ilike.%' + q + '%,prestations.ilike.%' + q + '%');
+  return r.order('verifie', { ascending:false, nullsFirst:false }).order('nom').range(page * PAR, page * PAR + PAR - 1);
+}
+function lireEmplois(type, wil, page, n) {
+  n = n || PAR;
+  let r = sb.from('emplois').select(user ? '*' : 'id,type,titre,description,experience,wilaya,created_at').eq('type', type).eq('statut', 'active');
+  if (wil) r = r.eq('wilaya', wil);
+  return r.order('created_at', { ascending:false }).range(page * n, page * n + n - 1);
+}
+/* Remplit une boîte page par page */
+async function remplir(boite, lire, carte, siVide) {
+  const moi = tour; boite.replaceChildren(h('p', { class:'gris' }, t('charge')));
+  const suite = async page => {
+    const { data, error } = await lire(page);
+    if (moi !== tour || !boite.isConnected) return;
+    if (!page) boite.replaceChildren();
+    if (error) { boite.append(h('p', { class:'err' }, msgErr(error))); return; }
+    if (!page && !data.length) { boite.replaceWith(siVide()); return; }
+    boite.append(...(await Promise.all(data.map(carte))));
+    if (data.length === PAR) { const b = h('div', { class:'plusde' }, h('button', { class:'btn clair', onclick:() => { b.remove(); suite(page + 1); } }, t('plus'))); boite.after(b); }
+  };
+  await suite(0);
 }
 
-async function afficher(session) {
-  if (!session) { profil = null; vendeurs = {}; montrer('ecran-connexion'); chargerAnnonces(); return; }
-  const { data, error } = await sb.from('profiles').select('nom,wilaya,activite,telephone,whatsapp,messenger,instagram').eq('id', session.user.id).maybeSingle();
-  if (error) { alert(t('erreur') + error.message); return; }
-  if (!data) {
-    document.getElementById('nom').value = session.user.user_metadata.full_name || '';
-    montrer('ecran-profil');
+/* =====================================================================
+   8. LES PAGES
+   ===================================================================== */
+const P = {};
+
+P.accueil = v => {
+  const q = h('input', { type:'search', placeholder:t('ph'), 'aria-label':t('chercher'), enterkeyhint:'search' });
+  const der = h('div', { class:'grille' }), jobs = h('div');
+  const fil = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  fil.setAttribute('class', 'fil'); fil.setAttribute('viewBox', '0 0 1200 60'); fil.setAttribute('preserveAspectRatio', 'none'); fil.setAttribute('aria-hidden', 'true');
+  fil.innerHTML = '<path d="M0 40C150 0 260 66 420 34S700 4 830 34s230 22 370-14" fill="none" stroke="currentColor" stroke-width="2.500" stroke-dasharray="14 9" vector-effect="non-scaling-stroke"/>';
+  v.append(
+    h('div', { class:'hero' }, fil, h('div', { class:'w' }, h('span', { class:'hero-emb', 'aria-hidden':'true' }), h('h1', null, t('h1')), h('p', null, t('h1p')),
+      h('form', { class:'cherche', onsubmit:e => { e.preventDefault(); Object.assign(filtre, { cat:'', wil:'', etat:'', statut:'', serv:'', q:q.value.trim() }); mode = 'annonces'; aller('annonces'); } }, q, h('button', { class:'btn or' }, t('chercher'))))),
+    h('div', { class:'w rangee' }, h('nav', { class:'cats', 'aria-label':t('cat') }, CATS.map(c => h('a', { href:c.c === 'emploi' ? '#emploi' : '#cat-' + c.c, onclick:() => { mode = 'annonces'; } }, vignette(c.c), L(c.n))))));
+  if (profil && !profil.categorie) v.append(h('div', { class:'w' }, avisCategorie()));
+  v.append(blocUne(), blocDz());
+  v.append(h('section', { class:'bloc' }, h('div', { class:'w' }, h('div', { class:'tete' }, h('h2', null, t('dernieres')), h('a', { href:'#annonces', onclick:() => Object.assign(filtre, { cat:'', wil:'', q:'', etat:'' }) }, t('toutvoir'))), der)));
+  const secJ = h('section', { class:'bloc cache' }, h('div', { class:'w' }, h('div', { class:'tete' }, h('h2', null, t('offresrec')), h('a', { href:'#emploi' }, t('toutvoir'))), jobs));
+  v.append(secJ);
+  if (!inscrit()) v.append(h('div', { class:'appel' }, h('div', { class:'w' }, h('div', null, h('h2', null, t('appelh')), h('ul', null, ['appel1','appel2','appel3'].map(k => h('li', null, t(k))))), h('button', { class:'btn or', onclick:() => aller(user ? 'profil' : 'connexion') }, user ? t('creer') : t('gratuit')))));
+  remplir(der, () => lireAnnonces({}, 0, 8), carteAnnonce, () => vide(t('videa'), t('videap'), t('publiera'), 'publier'));
+  const moi = tour;
+  lireEmplois('offre', '', 0, 3).then(({ data }) => { if (moi === tour && data && data.length) { secJ.classList.remove('cache'); jobs.append(...data.map(j => carteJob(j, {}, true))); } });
+};
+
+/* ---------- À la une ---------- */
+const formatDe = e => e === 'promo' ? 'promo' : e.startsWith('grand') ? 'grand' : 'moyen';
+const RATIO = { grand:2, moyen:10 / 7, promo:5 / 4 };
+function cartePub(p) {
+  const web = p.lien && /^https?:\/\//i.test(p.lien) ? p.lien : null;
+  return h('a', { class:'pub', href:p.annonce_id ? '#annonce-' + p.annonce_id : web || '#membre-' + p.auteur_id, target:!p.annonce_id && web ? '_blank' : null, rel:web ? 'noopener sponsored' : null },
+    h('img', { src:urlOK(p.image_url), alt:'' }), p.remise && h('span', { class:'rem' }, '−' + p.remise + ' %'), h('span', { class:'ti' }, p.titre || ''), p.texte && h('span', { class:'tx' }, p.texte));
+}
+/* Remplit les emplacements et les fait défiler. bouton(marche) met à jour pause / lecture. */
+function lancerPubs(sec, boites, b, libelle, siLibre) {
+  let marche = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const pistes = [], moi = tour, jour = aujourdhui();
+  b.onclick = () => { marche = !marche; libelle(marche); }; libelle(marche);
+  sb.from('publicites').select('*').eq('statut', 'active').then(({ data }) => {
+    if (moi !== tour) return;
+    const pubs = (data || []).filter(p => p.debut <= jour && p.fin >= jour);
+    boites.forEach((boite, n) => {
+      const l = pubs.filter(p => p.emplacement === boite.dataset.e).sort(() => Math.random() - .5);   // ordre tiré au sort : même visibilité pour tous
+      if (!l.length) { boite.append(siLibre()); return; }
+      const piste = h('div', { class:'piste' }, l.map(cartePub)), pts = h('div', { class:'pts', 'aria-hidden':'true' }, l.map((x, i) => h('i', { class:i ? null : 'on' })));
+      boite.append(piste, h('span', { class:'sig' }, t('pub')));
+      if (l.length < 2) return;
+      boite.append(pts);
+      const o = { i:0, attend:0 };
+      piste.onscroll = () => { o.i = Math.round(Math.abs(piste.scrollLeft) / piste.clientWidth); [...pts.children].forEach((x, i) => x.classList.toggle('on', i === o.i)); };
+      piste.onpointerdown = piste.onwheel = piste.onfocusin = () => { o.attend = Date.now() + 10000; };   // la personne regarde : on patiente
+      boite.onpointerenter = ev => { if (ev.pointerType === 'mouse') o.survol = true; }; boite.onpointerleave = () => { o.survol = false; };
+      pistes.push({ piste, o, n:l.length, retard:n * 700 });
+    });
+    if (!pistes.length) return;
+    b.classList.remove('cache');
+    const minuterie = setInterval(() => {
+      if (!sec.isConnected) { clearInterval(minuterie); return; }
+      if (!marche || document.hidden) return;
+      pistes.forEach(x => setTimeout(() => {
+        if (!marche || x.o.survol || x.o.attend > Date.now() || !x.piste.isConnected) return;
+        const s = (x.o.i + 1) % x.n; x.piste.scrollTo({ left:(document.documentElement.dir === 'rtl' ? -1 : 1) * s * x.piste.clientWidth, behavior:'smooth' });
+      }, x.retard));
+    }, DEFILE);
+  });
+}
+function blocUne() {
+  const boites = Object.keys(EMPL).map(e => h('div', { class:'empl ' + formatDe(e), 'data-e':e })), b = h('button', { class:'btn clair cache', type:'button' });
+  const sec = h('section', { class:'bloc', 'aria-label':t('alaune') }, h('div', { class:'w' }, h('div', { class:'tete' }, h('h2', null, t('alaune')), b), h('div', { class:'une' }, boites)));
+  lancerPubs(sec, boites, b, m => { b.textContent = t(m ? 'pause' : 'lecture'); }, () => h('a', { class:'libre', href:'#une' }, h('b', null, t('libre')), h('span', null, t('reserver'))));
+  return sec;
+}
+
+/* ---------- DzBranding ---------- */
+function blocDz(page) {
+  const promo = h('div', { class:'empl promo', 'data-e':'promo' }), b = h('button', { class:'pausep cache', type:'button' });
+  const bande = h('nav', { class:'dz-bande', 'aria-label':t('rayon') }, Object.keys(RAYON).map(k => h('a', { class:'ray', href:'#dz-' + k, 'aria-current':page && dzf.rayon === k ? 'page' : null }, h('img', { src:'dz-' + k + '.jpg', alt:'', loading:'lazy', onerror:ev => ev.target.remove() }), h('b', null, L(RAYON[k])))));
+  const sec = h('section', { class:'dz' + (page ? ' dz-page' : ''), 'aria-label':'DzBranding' }, h('div', { class:'w' },
+    h('div', { class:'dz-ligne' }, h('p', null, t('dzp')), page ? h('button', { class:'btn', onclick:() => aller('publier-gros') }, t('dzvendre')) : h('a', { class:'btn', href:'#dzbranding' }, t('dzvoir'))),
+    h(page ? 'h1' : 'h2', { class:'dz-mot' }, h('a', { href:'#dzbranding' }, 'DzBranding')),
+    h('div', { class:'dz-corps' }, bande, promo)));
+  lancerPubs(sec, [promo], b, m => { b.replaceChildren(ic(m ? 'pause' : 'lecture')); b.setAttribute('aria-label', t(m ? 'pause' : 'lecture')); }, () => h('a', { class:'libre', href:'#une-promo' }, h('b', null, t('promoici')), h('span', null, t('reserver'))));
+  promo.append(b);
+  if (page && dzf.rayon) requestAnimationFrame(() => { const x = bande.querySelector('[aria-current]'); if (x) bande.scrollLeft = x.offsetLeft - bande.offsetLeft - 18; });
+  return sec;
+}
+const qMin = a => a.quantite_min ? t('apartir') + ' ' + Number(a.quantite_min).toLocaleString('fr-DZ') + ' ' + t('pieces') : '';
+function carteMode(a) {
+  const c = carteAnnonce(a);
+  if (a.quantite_min) c.lastChild.before(h('div', { class:'petit' }, qMin(a)));
+  return c;
+}
+P.dzbranding = v => {
+  const w = h('div', { class:'w', style:'padding-top:10px' }), g = h('div', { class:'mode' });
+  v.append(blocDz(true), w);
+  const q = h('input', { type:'search', class:'large', value:dzf.q, placeholder:t('chercher'), 'aria-label':t('chercher'), enterkeyhint:'search', onchange:() => { dzf.q = q.value.trim(); rendre(true); } });
+  w.append(h('div', { class:'filtres' }, q, choisirDans(dzf.rayon, options(RAYON, t('dztous')), e => aller(e.target.value ? 'dz-' + e.target.value : 'dzbranding'), t('rayon')), choisirDans(dzf.wil, optW(t('toutesw')), e => { dzf.wil = e.target.value; rendre(true); }, t('wilaya'))), g);
+  remplir(g, p => {
+    let r = sb.from('annonces').select('*').eq('statut', 'active').eq('categorie', 'dzbranding');
+    if (dzf.rayon) r = r.eq('rayon', dzf.rayon);
+    if (dzf.wil) r = r.eq('wilaya', dzf.wil);
+    if (mots(dzf.q)) r = r.ilike('description', '%' + mots(dzf.q) + '%');
+    return r.order('created_at', { ascending:false }).range(p * PAR, p * PAR + PAR - 1);
+  }, carteMode, () => vide(t('videdz'), t('videdzp'), t('dzvendre'), 'publier-gros'));
+};
+
+P.une = async (v, arg) => {
+  const w = h('div', { class:'w etroit' }), moi = tour; v.append(bandeau(t('uneh'), t('unep')), w);
+  const [T, A] = await Promise.all([sb.from('tarifs_une').select('*'), inscrit() ? sb.from('annonces').select('*').eq('vendeur_id', user.id).eq('statut', 'active').order('created_at', { ascending:false }) : { data:[] }]);
+  if (moi !== tour) return;
+  const prix = Object.fromEntries((T.data || []).map(x => [x.emplacement, x.prix_semaine_da]));
+  ouvrirForm('une', () => ({ emplacement:arg === 'promo' ? 'promo' : 'grand1', semaines:'1', vers:'profil' }));
+  const err = h('p', { class:'err', role:'alert' }), tot = h('p', { style:'margin-top:12px;font-weight:600' }), vuep = h('div', { class:'vuep' }), web = h('div'), rem = h('div');
+  const total = () => prix[F.emplacement] ? prix[F.emplacement] * F.semaines : null;
+  const maj = () => {
+    tot.textContent = t('total') + ' : ' + (total() ? total().toLocaleString('fr-DZ') + ' ' + t('da') : t('surdem'));
+    if (inscrit() && (F.emplacement === 'promo') !== !!rem.firstChild) rem.replaceChildren(...(F.emplacement === 'promo' ? [champ(t('remise'), h('input', { inputmode:'numeric', maxlength:2, dir:'ltr', value:F.remise || '', oninput:e => { e.target.value = F.remise = chiffres(e.target.value).replace(/\D/g, ''); maj(); } }))] : []));
+    vuep.replaceChildren(...(F.vue ? [h('div', { class:'empl ' + formatDe(F.emplacement) }, cartePub({ titre:F.titre, texte:F.texte, remise:F.emplacement === 'promo' && F.remise, image_url:F.vue, lien:null }), h('span', { class:'sig' }, t('pub')))] : []));
+    vuep.querySelectorAll('a').forEach(a => a.removeAttribute('href'));
+  };
+  const recadrer = async () => { if (!F.fichier) return; const f = F; try { f.blob = await reduire(f.fichier, 1400, RATIO[formatDe(f.emplacement)]); f.vue = URL.createObjectURL(f.blob); err.textContent = ''; } catch (e) { err.textContent = e.message; } if (F === f) maj(); };
+  const plan = h('div', { class:'plan', role:'group', 'aria-label':t('choixe') });
+  Object.keys(EMPLT).forEach(e => plan.append(h('button', { type:'button', class:formatDe(e), 'data-e':e, 'aria-pressed':String(F.emplacement === e), onclick:() => { F.emplacement = e; [...plan.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.e === e))); maj(); recadrer(); } }, h('b', null, L(EMPLT[e])), prix[e] ? prix[e].toLocaleString('fr-DZ') + ' ' + t('da') + ' ' + t('parsem') : t('surdem'))));
+  w.append(h('div', { class:'champ' }, h('span', { class:'lab' }, t('choixe')), plan));
+  if (!inscrit()) { if (user !== undefined) w.append(serrure(t('uneh'))); return; }
+  const champWeb = () => web.replaceChildren(...(F.vers === 'web' ? [champ(t('adresse'), saisie('lien', { type:'url', placeholder:'https://', dir:'ltr', maxlength:500 }))] : []));
+  const ti = saisie('titre', { maxlength:70 }), tx = saisie('texte', { maxlength:110 }); ti.addEventListener('input', maj); tx.addEventListener('input', maj);
+  const dest = h('select', { value:F.vers, onchange:e => { F.vers = e.target.value; champWeb(); } }, h('option', { value:'profil' }, t('monprof')), (A.data || []).map(a => h('option', { value:a.id }, couper(a)[0])), h('option', { value:'web' }, t('lienweb')));
+  const b = h('button', { class:'btn plein', style:'margin-top:24px' }, t('envdem'));
+  w.append(boutons(t('duree'), 'semaines', { 1:D.sem1, 2:D.sem2, 4:D.sem4, 8:D.sem8 }, null, maj), tot,
+    h('div', { class:'champ' }, h('span', { class:'lab' }, t('imgpub')), h('input', { type:'file', accept:'image/*', class:'fich', id:'pub-f', onchange:e => { if (e.target.files[0]) { F.fichier = e.target.files[0]; recadrer(); } } }), h('label', { class:'btn teal', for:'pub-f' }, t('choisirph')), h('p', { class:'aide' }, t('imgaide')), vuep),
+    champ(t('titrepub'), ti), champ(t('textepub'), tx), rem, champ(t('versou'), dest), web, h('p', { class:'gris petit', style:'margin-top:18px' }, t('apresdem')), err, b);
+  champWeb(); maj();
+  b.onclick = async () => {
+    err.textContent = manque([['blob', t('imgpub')], ['titre', t('titrepub')]]) || (F.vers === 'web' && !/^https?:\/\/\S+\.\S+/i.test((F.lien || '').trim()) ? t('e_lien') : '') || (F.emplacement === 'promo' && F.remise && (+F.remise < 1 || +F.remise > 90) ? t('e_remise') : '');
+    if (err.textContent) return;
+    b.disabled = true; b.textContent = t('envoi');
+    try {
+      const ch = user.id + '/' + alea() + '.jpg', { error:e1 } = await sb.storage.from('publicites').upload(ch, F.blob, { contentType:'image/jpeg' });
+      if (e1) throw e1;
+      const { error } = await sb.from('publicites').insert({ auteur_id:user.id, emplacement:F.emplacement, semaines:+F.semaines, remise:F.emplacement === 'promo' && F.remise ? +F.remise : null, titre:F.titre.trim(), texte:(F.texte || '').trim() || null, image_url:sb.storage.from('publicites').getPublicUrl(ch).data.publicUrl, lien:F.vers === 'web' ? F.lien.trim() : null, annonce_id:['web','profil'].includes(F.vers) ? null : F.vers });
+      if (error) throw error;
+      fermerForm(); toast(t('demok')); aller('compte');
+    } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = t('envdem'); }
+  };
+};
+
+/* Page réservée à l'administratrice : demandes, mise en ligne, tarifs */
+P.gestion = async v => {
+  if (!reserve('gestion')) return;
+  if (!admin) { v.append(h('div', { class:'w' }, retour(), vide(t('introuvable')))); return; }
+  const w = h('div', { class:'w etroit' }), moi = tour, jour = aujourdhui(); v.append(bandeau(t('gestion')), w);
+  const [P0, T, R] = await Promise.all([sb.from('publicites').select('*').order('created_at', { ascending:false }), sb.from('tarifs_une').select('*'), sb.from('paiements_une').select('*')]);
+  if (moi !== tour) return;
+  if (P0.error) { w.append(h('p', { class:'err' }, msgErr(P0.error))); return; }
+  const { data:gens } = await sb.from('profiles').select(PCOL).in('id', [...new Set(P0.data.map(p => p.auteur_id))]);
+  if (moi !== tour) return;
+  const qui = Object.fromEntries((gens || []).map(p => [p.id, p])), prix = Object.fromEntries((T.data || []).map(x => [x.emplacement, x.prix_semaine_da])), paye = Object.fromEntries((R.data || []).map(x => [x.publicite_id, x.montant_da]));
+  const agir = async (p, ch) => { const { error } = await sb.from('publicites').update(ch).eq('id', p.id); toast(error ? msgErr(error) : t('fait')); if (!error) rendre(true); };
+  const carte = p => {
+    const m = qui[p.auteur_id], c = h('article', { class:'dem' }, h('img', { src:urlOK(p.image_url), alt:'' }), h('div', null, h('b', { style:'font-weight:600' }, p.titre), h('div', { class:'gris petit' }, L(EMPLT[p.emplacement]) + ', ' + p.semaines + ' × 7 j' + (p.debut ? ', ' + dateL(p.debut) + ' – ' + dateL(p.fin) : '')), m && h('div', { class:'petit' }, h('a', { href:'#membre-' + m.id }, m.nom)), p.lien && h('div', { class:'petit', style:'overflow-wrap:anywhere' }, h('a', { href:p.lien, target:'_blank', rel:'noopener' }, p.lien)), paye[p.id] != null && h('div', { class:'prix' }, paye[p.id].toLocaleString('fr-DZ') + ' ' + t('da'))));
+    if (p.statut === 'demande') {
+      const d = h('input', { type:'date', value:jour, min:jour }), mt = h('input', { inputmode:'numeric', dir:'ltr', value:prix[p.emplacement] ? String(prix[p.emplacement] * p.semaines) : '' }), e = h('p', { class:'err' });
+      c.append(h('div', { class:'large' }, m && contacts(m, p.titre), h('div', { class:'duo' }, champ(t('debut'), d), champ(t('montant'), mt)), e, h('div', { class:'actions' },
+        h('button', { class:'btn', onclick:async ev => { const n = chiffres(mt.value).replace(/\D/g, ''); if (!n || !d.value) { e.textContent = t('e_profil') + t('montant') + ', ' + t('debut') + '.'; return; } ev.target.disabled = true; const { error } = await sb.from('paiements_une').upsert({ publicite_id:p.id, montant_da:+n }); if (error) { e.textContent = msgErr(error); ev.target.disabled = false; return; } agir(p, { statut:'active', debut:d.value, fin:plusJours(d.value, 7 * p.semaines - 1) }); } }, t('activer')),
+        h('button', { class:'btn danger', onclick:() => agir(p, { statut:'refusee' }) }, t('refuser')))));
+    } else if (p.statut === 'active' && p.fin >= jour) c.append(h('div', { class:'large' }, h('button', { class:'btn danger', onclick:() => agir(p, { statut:'arretee' }) }, t('arreter'))));
+    else c.append(h('div', { class:'large gris petit' }, t(p.statut === 'active' ? 'st_finie' : 'st_' + p.statut)));
+    return c;
+  };
+  const partie = (k, l) => w.append(h('h2', { style:'margin-top:32px' }, t(k)), ...(l.length ? l.map(carte) : [h('p', { class:'gris', style:'margin-top:8px' }, t('aucune'))]));
+  partie('demrecues', P0.data.filter(p => p.statut === 'demande'));
+  partie('enligne', P0.data.filter(p => p.statut === 'active' && p.fin >= jour));
+  const tar = Object.fromEntries(Object.keys(EMPLT).map(e => [e, h('input', { inputmode:'numeric', dir:'ltr', value:prix[e] == null ? '' : String(prix[e]) })]));
+  w.append(h('h2', { style:'margin-top:32px' }, t('tarifs')), h('p', { class:'gris petit' }, t('tarvide')), h('div', { class:'duo' }, Object.keys(EMPLT).map(e => champ(L(EMPLT[e]), tar[e]))),
+    h('button', { class:'btn teal', style:'margin-top:16px', onclick:async () => { const rs = await Promise.all(Object.keys(EMPLT).map(e => { const n = chiffres(tar[e].value).replace(/\D/g, ''); return sb.from('tarifs_une').update({ prix_semaine_da:n ? +n : null }).eq('emplacement', e); })); const k = rs.find(x => x.error); toast(k ? msgErr(k.error) : t('tarifsok')); if (!k) rendre(true); } }, t('enrtar')));
+  partie('passees', P0.data.filter(p => ['refusee','arretee'].includes(p.statut) || p.statut === 'active' && p.fin < jour));
+  w.append(h('p', { style:'margin-top:26px;font-weight:600' }, t('encaisse') + ' : ' + Object.values(paye).reduce((a, x) => a + x, 0).toLocaleString('fr-DZ') + ' ' + t('da')));
+};
+const avisCategorie = () => h('div', { class:'avis' }, h('span', null, t('complet')), h('button', { class:'btn teal', onclick:() => aller('profil') }, t('completer')));
+
+P.annonces = v => {
+  const c = catDe(filtre.cat);
+  v.append(bandeau(c ? L(c.n) : t(mode === 'pros' ? 'pros' : 'annonces'), null, c && c.c));
+  const w = h('div', { class:'w' }); v.append(w);
+  const onglet = (m, k) => h('button', { role:'tab', 'aria-selected':String(mode === m), onclick:() => { mode = m; rendre(true); } }, t(k));
+  const q = h('input', { type:'search', class:'large', value:filtre.q, placeholder:t('ph'), 'aria-label':t('chercher'), enterkeyhint:'search', onchange:() => { filtre.q = q.value.trim(); rendre(true); } });
+  const set = k => e => { filtre[k] = e.target.value; if (k === 'cat') { filtre.statut = ''; filtre.serv = ''; } rendre(true); };
+  const cats = Object.fromEntries(CATS.filter(x => x.c !== 'emploi').map(x => [x.c, x.n]));
+  const fil = h('div', { class:'filtres' }, q, choisirDans(filtre.cat, options(cats, t('toutesc')), set('cat'), t('cat')), choisirDans(filtre.wil, optW(t('toutesw')), set('wil'), t('wilaya')));
+  if (mode === 'annonces') fil.append(choisirDans(filtre.etat, options(ETAT, t('toutetat')), set('etat'), t('etat'), 'large'));
+  else {
+    if (filtre.cat === 'services') fil.append(choisirDans(filtre.serv, options(SERVICE, t('toutserv')), set('serv'), t('typeserv'), 'large'));
+    const cles = c ? c.s : VENTE.concat('usine', 'atelier', 'couturier', 'ecole', 'association', 'autoent');
+    fil.append(choisirDans(filtre.statut, options(Object.fromEntries(cles.map(k => [k, STATUT[k]])), t('tousst')), set('statut'), t('statut'), 'large'));
+  }
+  w.append(h('div', { class:'onglets', role:'tablist' }, onglet('annonces', 'annonces'), onglet('pros', 'pros')));
+  if (mode === 'pros' && !inscrit()) { if (user !== undefined) w.append(serrure(t('lockpro'))); return; }
+  w.append(fil);
+  if (mode === 'annonces') { const g = h('div', { class:'grille' }); w.append(g); remplir(g, p => lireAnnonces(filtre, p), carteAnnonce, () => vide(t('videa'), t('videap'), t('publiera'), 'publier')); }
+  else { const g = h('div', { class:'gens' }); w.append(g); communes().then(() => remplir(g, p => lirePros(filtre, p), cartePers, () => vide(t('videp'), t('videpp')))); }
+};
+
+P.annonce = async (v, id) => {
+  const w = h('div', { class:'w' }, retour()), moi = tour; v.append(w);
+  const { data:a, error } = await sb.from('annonces').select('*').eq('id', id).maybeSingle();
+  if (moi !== tour) return;
+  if (error || !a) { w.append(vide(t('introuvable'), '', t('annonces'), 'annonces')); return; }
+  const [ti, tx] = couper(a), ph = (a.photos || []).map(urlOK).filter(Boolean);
+  const bas = h('div');
+  w.append(h('article', { class:'fiche' },
+    h('div', { class:'galerie', tabindex:0 }, ph.length ? ph.map(u => h('img', { src:u, alt:ti })) : ech(a.categorie)),
+    h('div', null, h('h1', { style:'font-size:clamp(25px,4vw,34px)' }, ti), h('div', { class:'prix' }, prixDe(a)),
+      h('div', { class:'gris' }, h('a', { href:a.categorie === 'dzbranding' ? '#dz-' + (a.rayon || 'autres') : '#cat-' + a.categorie }, a.categorie === 'dzbranding' ? 'DzBranding, ' + L(RAYON[a.rayon]) : nomC(a.categorie)), ', ' + nomW(a.wilaya) + ' ', ETAT[a.etat] && h('span', { class:'etat' }, L(ETAT[a.etat]))),
+      qMin(a) && h('p', { style:'margin-top:10px;font-weight:500' }, qMin(a)), tx && h('p', { class:'texte', style:'margin-top:16px' }, tx), bas)));
+  if (user === undefined) return;
+  if (!inscrit()) { bas.append(serrure()); return; }
+  if (a.vendeur_id === user.id) { bas.append(h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => aller('modifier-' + a.id) }, t('editer')), btnSuppr(() => supprAnnonce(a)))); return; }
+  const { data:p } = await sb.from('profiles').select(PCOL).eq('id', a.vendeur_id).maybeSingle();
+  if (moi === tour && p) bas.append(cartePers(p), contacts(p, ti));
+};
+async function supprAnnonce(a) {
+  const { error } = await sb.from('annonces').delete().eq('id', a.id);
+  if (error) { toast(msgErr(error)); return; }
+  const f = (a.photos || []).map(u => decodeURIComponent(String(u).split('/annonces-photos/')[1] || '')).filter(Boolean);
+  if (f.length) sb.storage.from('annonces-photos').remove(f);
+  toast(t('oksup')); aller('compte');
+}
+
+P.membre = async (v, id) => {
+  if (!inscrit()) { if (user !== undefined) v.append(h('div', { class:'w' }, serrure(t('lockpro')))); return; }
+  const moi = tour; await communes();
+  const { data:p, error } = await sb.from('profiles').select(PCOL).eq('id', id).maybeSingle();
+  if (moi !== tour) return;
+  if (error || !p) { v.append(h('div', { class:'w' }, retour(), vide(t('introuvable')))); return; }
+  const couv = ech(p.categorie, false, false); couv.classList.add('couv');
+  const ligne = (k, x, ltr) => x && h('div', null, h('dt', null, k), h('dd', null, ltr ? h('bdi', { dir:'ltr' }, x) : x));
+  const g = h('div', { class:'grille' });
+  v.append(couv, h('div', { class:'w' }, h('div', { class:'phead' }, avatar(p), h('h1', { style:'font-size:clamp(26px,4vw,36px)' }, p.nom, p.verifie && h('span', { class:'ver' }, t('verifie'))),
+      h('p', { class:'gris' }, [L(STATUT[p.statut_pro]), nomC(p.categorie)].filter(Boolean).join(', '))),
+    p.prestations && h('p', { class:'texte', style:'margin-top:14px;max-width:46em' }, p.prestations),
+    p.id !== user.id ? contacts(p) : h('div', { class:'actions' }, h('button', { class:'btn teal', style:'flex:0 1 auto', onclick:() => aller('profil') }, t('modifier'))),
+    h('dl', null, ligne(t('wilaya'), nomW(p.wilaya)), ligne(t('apc'), nomApc(p.wilaya, p.apc)), ligne(t('typeserv'), L(SERVICE[p.type_service])), ligne(L(REG[p.registre_type]) || t('reg'), p.registre_numero || L(REG[p.registre_type]), !!p.registre_numero), ligne(t('tel'), p.telephone, true), ligne('WhatsApp', p.whatsapp, true), ligne(t('email'), p.email, true)),
+    h('h2', { style:'margin:30px 0 16px' }, t('produits')), g));
+  remplir(g, pg => sb.from('annonces').select('*').eq('vendeur_id', id).eq('statut', 'active').order('created_at', { ascending:false }).range(pg * PAR, pg * PAR + PAR - 1), carteAnnonce, () => vide(t('videa')));
+};
+
+/* ---------- Emploi ---------- */
+function carteJob(j, aut, court) {
+  const p = aut[j.auteur_id];
+  const rec = j.recruteur_nom && [j.recruteur_nom, L(RTYPE[j.recruteur_type])].filter(Boolean).join(', ');
+  return h('article', { class:'job' }, h('h3', null, court ? h('a', { href:'#emploi', style:'color:inherit;text-decoration:none' }, j.titre) : j.titre),
+    h('div', { class:'meta' }, rec && h('span', null, rec), j.type === 'demande' && p && h('span', null, p.nom), h('span', null, [nomApc(j.wilaya, j.apc), nomW(j.wilaya)].filter(Boolean).join(', ')), j.experience && EXP[j.experience] && h('span', null, t('experience') + ' : ' + L(EXP[j.experience])), h('span', null, new Date(j.created_at).toLocaleDateString(lang === 'ar' ? 'ar-DZ' : lang === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long' }))),
+    !court && j.description && h('p', { class:'texte' }, j.description),
+    !court && !inscrit() && user !== undefined && h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => { souvenir('emploi'); aller(user ? 'profil' : 'connexion'); } }, user ? t('creer') : t('gratuit'))),
+    !court && p && j.auteur_id !== user.id && (() => { const c = contacts(p, j.titre); if (j.cv_path) c.prepend(btnCV(j.cv_path)); return c; })());
+}
+function btnCV(chemin) {
+  /* L'onglet est ouvert tout de suite, sinon le téléphone le bloque */
+  return h('button', { class:'btn or', onclick:async () => { const o = window.open('', '_blank'); const { data, error } = await sb.storage.from('cv').createSignedUrl(chemin, 120); if (error) { o && o.close(); toast(msgErr(error)); } else if (o) { o.opener = null; o.location = data.signedUrl; } else location.href = data.signedUrl; } }, t('voircv'));
+}
+P.emploi = v => {
+  v.append(bandeau(L(catDe('emploi').n), t('empp'), 'emploi'));
+  const w = h('div', { class:'w' }); v.append(w);
+  const o = (s, k) => h('button', { role:'tab', 'aria-selected':String(sensEmploi === s), onclick:() => { sensEmploi = s; rendre(true); } }, t(k));
+  w.append(h('div', { class:'onglets', role:'tablist' }, o('offre', 'offres'), o('demande', 'demandes')));
+  const dem = sensEmploi === 'demande', bouton = dem ? 'pubdem' : 'puboffre', route = dem ? 'publier-demande' : 'publier-offre';
+  if (dem && !inscrit()) { if (user !== undefined) w.append(serrure(t('lockdem'))); return; }
+  w.append(h('div', { class:'filtres' }, choisirDans(filtre.wil, optW(t('toutesw')), e => { filtre.wil = e.target.value; rendre(true); }, t('wilaya')), h('button', { class:'btn', onclick:() => aller(route) }, t(bouton))));
+  const g = h('div'), aut = {}; w.append(g);
+  remplir(g, async p => {
+    const r = await lireEmplois(sensEmploi, filtre.wil, p);
+    if (r.data && inscrit()) { await communes(); const ids = [...new Set(r.data.map(j => j.auteur_id))].filter(i => i && !aut[i]); if (ids.length) { const { data } = await sb.from('profiles').select(PCOL).in('id', ids); (data || []).forEach(x => aut[x.id] = x); } }
+    return r;
+  }, j => carteJob(j, aut), () => vide(t('videj'), '', t(bouton), route));
+};
+
+/* ---------- Connexion ---------- */
+P.connexion = v => {
+  if (user) { aller(profil ? 'compte' : 'profil'); return; }
+  const inapp = /FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent);
+  v.append(bandeau(t('conh')), h('div', { class:'w etroit' }, h('ul', null, ['appel1','appel2','appel3'].map(k => h('li', { style:'padding:4px 0' }, t(k)))), inapp && h('div', { class:'avis' }, t('inapp')),
+    h('button', { class:'btn plein', style:'margin-top:16px', onclick:async () => { const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:location.origin + location.pathname } }); if (error) toast(msgErr(error)); } }, t('google')), h('p', { class:'gris petit', style:'margin-top:12px' }, t('prive'))));
+};
+/* Pages réservées : renvoie true si on peut continuer */
+function reserve(r) { if (user === undefined) return false; if (!user) { souvenir(r); aller('connexion'); return false; } if (!profil) { souvenir(r); aller('profil'); return false; } return true; }
+
+/* ---------- Mon profil (création et modification) ---------- */
+P.profil = v => {
+  if (user === undefined) return; if (!user) { aller('connexion'); return; }
+  ouvrirForm('profil', () => { const m = user.user_metadata || {}; return profil ? { ...profil } : { nom:m.full_name || '', email:user.email || '', wilaya:'', categorie:'' }; });
+  const w = h('div', { class:'w etroit' }); v.append(bandeau(t(profil ? 'modifier' : 'creer')), w);
+  if (!F.categorie || F.changer) {
+    w.append(h('h2', { style:'margin:24px 0 16px' }, t('quefaites')), h('div', { class:'cats' }, CATS.map(c => h('button', { type:'button', 'aria-pressed':String(F.categorie === c.c), onclick:() => { if (F.categorie !== c.c) { F.statut_pro = ''; F.type_service = ''; } F.categorie = c.c; F.changer = false; rendre(); } }, vignette(c.c), L(c.n)))),
+      h('button', { class:'btn clair plein', style:'margin-top:22px', onclick:() => { F.categorie = 'visiteur'; F.statut_pro = ''; F.type_service = ''; F.changer = false; rendre(); } }, t('visiteur')));
     return;
   }
-  profil = data;
-  $('bloc-publier').classList.toggle('cache', data.activite === 'Visiteur');
-  if (data.wilaya) $('a-wilaya').value = data.wilaya;
-  document.getElementById('bonjour').textContent = data.nom;
-  montrer('ecran-accueil');
-  chargerAnnonces();
-}
-
-document.getElementById('btn-google').onclick = () =>
-  sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-
-document.getElementById('btn-profil').onclick = async () => {
-  const msg = document.getElementById('message-profil');
-  const nom = document.getElementById('nom').value.trim();
-  const telephone = document.getElementById('telephone').value.trim();
-  if (!nom || !telephone) { msg.textContent = t('e_profil'); return; }
-  const { data: { user } } = await sb.auth.getUser();
-  const { error } = await sb.from('profiles').insert({
-    id: user.id,
-    nom: nom,
-    wilaya: document.getElementById('wilaya').value,
-    activite: document.getElementById('activite').value,
-    telephone: telephone,
-    whatsapp: document.getElementById('whatsapp').value.trim() || null,
-    messenger: document.getElementById('messenger').value.trim() || null,
-    instagram: document.getElementById('instagram').value.trim() || null
-  });
-  if (error) { msg.textContent = t('erreur') + error.message; return; }
-  const { data: { session } } = await sb.auth.getSession();
-  afficher(session);
-};
-
-document.getElementById('btn-deconnexion').onclick = async () => {
-  await sb.auth.signOut();
-  profil = null;
-  montrer('ecran-connexion');
-};
-
-sb.auth.onAuthStateChange((evenement, session) => { setTimeout(() => afficher(session), 0); });
-
-/* ---------- Annonces avec photos ---------- */
-$('a-prix').oninput = e => {
-  e.target.value = e.target.value.replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).replace(/\D/g, '');
-};
-
-function versBase64(blob) {
-  return new Promise((ok, ko) => {
-    const r = new FileReader();
-    r.onload = () => ok(String(r.result).split(',')[1]);
-    r.onerror = ko;
-    r.readAsDataURL(blob);
-  });
-}
-
-let derniereAnalyse = '';
-async function suggerer(fichier) {
-  const st = $('ia-statut');
-  const cle = fichier.name + fichier.size + fichier.lastModified;
-  if (cle === derniereAnalyse) return;
-  derniereAnalyse = cle;
-  st.textContent = t('ia_cours');
-  try {
-    const petit = await reduire(fichier, 768);
-    const image = await versBase64(petit);
-    const { data, error } = await sb.functions.invoke('analyser-photo', { body: { image: image, lang: lang } });
-    if (error || !data || !data.titre) throw new Error('ia');
-    if (!$('a-titre').value.trim()) $('a-titre').value = String(data.titre).slice(0, 100);
-    if (!$('a-desc').value.trim() && data.description) $('a-desc').value = String(data.description).slice(0, 600);
-    if (data.categorie && CAT.some(c => c[0] === data.categorie)) $('a-cat').value = data.categorie;
-    st.textContent = t('ia_ok');
-  } catch (e) {
-    st.textContent = t('ia_non');
+  const vis = F.categorie === 'visiteur', c = catDe(F.categorie), dem = () => F.statut_pro === 'demandeur';
+  const err = h('p', { class:'err', role:'alert' }), num = h('div');
+  const boiteAv = h('span', { class:'av' });
+  const dessAv = () => boiteAv.replaceChildren(urlOK(F.apercu || F.avatar_url) ? h('img', { src:F.apercu || F.avatar_url, alt:'' }) : ic(vis ? 'pros' : c.c));
+  dessAv();
+  const fich = h('input', { type:'file', accept:'image/*', class:'fich', id:'av-f', onchange:async e => { const f = e.target.files[0]; if (!f) return; try { F.blob = await reduire(f, 512, 1); F.apercu = URL.createObjectURL(F.blob); err.textContent = ''; dessAv(); } catch (x) { err.textContent = x.message; } } });
+  const dessNum = () => { num.replaceChildren(); if (F.registre_type && F.registre_type !== 'particulier') num.append(champ(t('regn') + ' : ' + L(REG[F.registre_type]), saisie('registre_numero', { maxlength:60, dir:'ltr' }))); };
+  dessNum();
+  w.append(h('div', { class:'avis' }, h('b', null, vis ? t('visiteur') : L(c.n)), h('button', { class:'btn clair', onclick:() => { F.changer = true; rendre(); } }, t('changer'))),
+    h('div', { class:'phav' }, boiteAv, h('div', null, h('span', { class:'lab', style:'font-weight:500' }, t('photop')), h('p', { class:'gris petit', style:'margin:2px 0 8px' }, t('photoaide')), fich, h('label', { class:'btn teal', for:'av-f' }, t('choisirph')))));
+  if (!vis) {
+    w.append(boutons(t('statut'), 'statut_pro', STATUT, c.s));
+    if (F.categorie === 'services') w.append(boutons(t('typeserv'), 'type_service', SERVICE));
   }
-}
-
-const MAXP = 20;
-let PHOTOS = [];
-function afficherPhotos() {
-  const ap = $('apercu'); ap.innerHTML = '';
-  PHOTOS.forEach((f, i) => {
-    const w = document.createElement('div'); w.className = 'vignette';
-    const im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(f);
-    const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', t('retirer'));
-    x.onclick = () => { PHOTOS.splice(i, 1); if (!PHOTOS.length) { $('ia-statut').textContent = ''; derniereAnalyse = ''; } afficherPhotos(); };
-    w.append(im, x); ap.appendChild(w);
-  });
-  $('compteur-photos').textContent = PHOTOS.length + ' / ' + MAXP + (PHOTOS.length && PHOTOS.length < MAXP ? ' — ' + t('ajouter_plus') : '');
-  $('a-photos').disabled = PHOTOS.length >= MAXP;
-}
-
-$('a-photos').onchange = () => {
-  const avait = PHOTOS.length;
-  const nouveaux = [...$('a-photos').files];
-  $('a-photos').value = '';
-  for (const f of nouveaux) { if (PHOTOS.length < MAXP) PHOTOS.push(f); }
-  if (avait + nouveaux.length > MAXP) $('message-annonce').textContent = t('e_max');
-  afficherPhotos();
-  if (!avait && PHOTOS.length) suggerer(PHOTOS[0]);
-};
-
-function reduire(f, max) {
-  return new Promise((ok, ko) => {
-    const img = new Image();
-    img.onload = () => {
-      const s = Math.min(1, (max || 1280) / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(img.src);
-      c.toBlob(b => b ? ok(b) : ko(new Error('image')), 'image/jpeg', 0.8);
-    };
-    img.onerror = () => ko(new Error('image'));
-    img.src = URL.createObjectURL(f);
-  });
-}
-
-$('btn-annonce').onclick = async () => {
-  const msg = $('message-annonce'); msg.textContent = '';
-  const cat = $('a-cat').value, prix = $('a-prix').value;
-  const titre = $('a-titre').value.trim(), texte = $('a-desc').value.trim();
-  const fichiers = PHOTOS.slice();
-  if (!cat || !titre || !texte || !$('a-wilaya').value || fichiers.length < 1) { msg.textContent = t('e_ann'); return; }
-  if (fichiers.length > MAXP) { msg.textContent = t('e_max'); return; }
-  const bouton = $('btn-annonce'); bouton.disabled = true; msg.textContent = t('envoi');
-  try {
-    const { data: { user } } = await sb.auth.getUser();
-    const urls = [];
-    for (let i = 0; i < fichiers.length; i++) {
-      const blob = await reduire(fichiers[i]);
-      const chemin = user.id + '/' + Date.now() + '-' + i + '.jpg';
-      const { error } = await sb.storage.from('annonces-photos').upload(chemin, blob, { contentType: 'image/jpeg' });
+  w.append(champ(vis ? t('nomv') : t('nom'), saisie('nom', { maxlength:100, autocomplete:'organization' })));
+  if (!vis) w.append(boutons(t('reg'), 'registre_type', REG, null, dessNum), num);
+  w.append(champsLieu(),
+    h('div', { class:'duo' }, champ(t('tel'), saisie('telephone', { type:'tel', autocomplete:'tel', placeholder:'0550 12 34 56', dir:'ltr' })), champ(t('wa'), saisie('whatsapp', { type:'tel', placeholder:'0550 12 34 56', dir:'ltr' }))),
+    champ(t('email'), saisie('email', { type:'email', autocomplete:'email', dir:'ltr' })));
+  if (!vis) w.append(h('div', { class:'duo' }, champ(t('insta'), saisie('instagram', { placeholder:'@nom', dir:'ltr' })), champ(t('mess'), saisie('messenger', { dir:'ltr' }))), champ(t('prest'), zone('prestations', { maxlength:600 }), t('prestaide')));
+  const b = h('button', { class:'btn plein', style:'margin-top:24px' }, t('enreg'));
+  b.onclick = async () => {
+    const r = [['nom', t('nom')], ['wilaya', t('wilaya')], ['telephone', t('tel')]];
+    if (!vis) { r.unshift(['statut_pro', t('statut')]); r.push(['apc', t('apc')]); if (F.categorie === 'services') r.push(['type_service', t('typeserv')]); if (!dem()) { r.push(['registre_type', t('reg')]); if (F.registre_type && F.registre_type !== 'particulier') r.push(['registre_numero', t('regn')]); } }
+    err.textContent = manque(r) || (!telOK(F.telephone) || F.whatsapp && !telOK(F.whatsapp) ? t('e_tel') : F.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(F.email.trim()) ? t('e_mail') : '');
+    if (err.textContent) return;
+    b.disabled = true; b.textContent = t('envoi');
+    try {
+      let av = F.avatar_url || null;
+      if (F.blob) {
+        const ch = user.id + '/' + alea() + '.jpg', { error } = await sb.storage.from('avatars').upload(ch, F.blob, { contentType:'image/jpeg' });
+        if (error) throw error;
+        av = sb.storage.from('avatars').getPublicUrl(ch).data.publicUrl;
+      }
+      const n = k => String(F[k] || '').trim() || null;
+      const act = { ateliers:'Atelier', formations:'École de formation', visiteur:'Visiteur', emploi:dem() ? "Demandeur d'emploi" : 'Recruteur' }[F.categorie] || (['emballage','broderie','services'].includes(F.categorie) ? 'Fournisseur de services (emballage, étiquettes, impression sur textile)' : 'Vendeur');
+      const ligne = { nom:n('nom'), wilaya:n('wilaya'), apc:n('apc'), activite:act, categorie:F.categorie, statut_pro:n('statut_pro'), type_service:F.categorie === 'services' ? n('type_service') : null, registre_type:vis ? null : n('registre_type'), registre_numero:vis || F.registre_type === 'particulier' ? null : n('registre_numero'), telephone:chiffres(n('telephone')), whatsapp:n('whatsapp') && chiffres(n('whatsapp')), email:n('email'), instagram:n('instagram'), messenger:n('messenger'), prestations:n('prestations'), avatar_url:av };
+      const vieux = profil && profil.avatar_url;
+      const { error } = profil ? await sb.from('profiles').update(ligne).eq('id', user.id) : await sb.from('profiles').insert({ id:user.id, ...ligne });
       if (error) throw error;
-      urls.push(sb.storage.from('annonces-photos').getPublicUrl(chemin).data.publicUrl);
-    }
-    const ligne = {
-      vendeur_id: user.id, categorie: cat, prix_da: prix === '' ? 0 : parseInt(prix, 10),
-      wilaya: $('a-wilaya').value,
-      description: titre.replace(/\s*\n\s*/g, ' ') + '\n' + texte, photos: urls
-    };
-    if ($('a-etat').value) ligne.etat = $('a-etat').value;
-    const { error } = await sb.from('annonces').insert(ligne);
-    if (error) throw error;
-    $('a-prix').value = ''; $('a-titre').value = ''; $('a-desc').value = ''; PHOTOS = []; afficherPhotos(); $('ia-statut').textContent = ''; derniereAnalyse = '';
-    msg.textContent = t('ok');
-    chargerAnnonces();
-  } catch (e) {
-    msg.textContent = t('erreur') + (e.message || e);
-  }
-  bouton.disabled = false;
+      if (F.blob && vieux && vieux.includes('/avatars/')) sb.storage.from('avatars').remove([vieux.split('/avatars/')[1]]);
+      fermerForm(); await lireProfil(); toast(t('enregok')); aller(souvenir() || (vis ? 'accueil' : 'compte'));
+    } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = t('enreg'); }
+  };
+  w.append(h('p', { class:'gris petit', style:'margin-top:18px' }, t('prive')), err, b);
 };
 
-async function chargerCategories() {
-  const { data, error } = await sb.from('categories').select('code,libelle_fr,libelle_ar');
-  if (!error && data && data.length) {
-    CAT = data.map(c => [c.code, c.libelle_fr, c.libelle_ar, EN_CAT[c.code] || c.libelle_fr]);
-    appliquer();
+/* ---------- Publier ---------- */
+P.publier = (v, quoi) => {
+  if (!reserve('publier' + (quoi ? '-' + quoi : ''))) return;
+  if (quoi === 'offre' || quoi === 'demande') return formEmploi(v, quoi);
+  if (quoi === 'produit') return formAnnonce(v, null);
+  if (quoi === 'gros') return formAnnonce(v, null, true);
+  const opt = (r, c, k) => h('button', { type:'button', onclick:() => aller(r) }, vignette(c), t(k));
+  v.append(bandeau(t('quoi')), h('div', { class:'w etroit', style:'padding-top:24px' }, h('div', { class:'cats', style:'grid-template-columns:repeat(2,minmax(0,1fr))' }, opt('publier-produit', catDe(profil.categorie) && profil.categorie !== 'emploi' ? profil.categorie : 'tissus', 'unproduit'), h('button', { type:'button', onclick:() => aller('publier-gros') }, h('div', { class:'ech cran m-dzbranding ph' }, h('img', { src:'dz-femmes.jpg', alt:'', onerror:ev => ev.target.remove() })), t('gros')), opt('publier-offre', 'emploi', 'uneoffre'), opt('publier-demande', 'formations', 'unedemande'))));
+};
+P.modifier = async (v, id) => {
+  if (!reserve('compte')) return;
+  const moi = tour, { data:a } = await sb.from('annonces').select('*').eq('id', id).maybeSingle();
+  if (moi !== tour) return;
+  if (!a || a.vendeur_id !== user.id) { v.append(h('div', { class:'w' }, vide(t('introuvable')))); return; }
+  formAnnonce(v, a);
+};
+const MAXP = 20;
+function formAnnonce(v, a, gros) {
+  if (a) gros = a.categorie === 'dzbranding';
+  v.append(bandeau(gros ? 'DzBranding' : t(a ? 'modifiera' : 'publiera'), gros ? t(a ? 'modifiera' : 'dzp') : null));
+  if (gros) v.firstChild.style.background = '#470B24';
+  const w = h('div', { class:'w etroit' }); v.append(w);
+  if (profil.categorie === 'visiteur') { w.append(vide(t('visno'), '', t('completer'), 'profil')); return; }
+  ouvrirForm('annonce' + (a ? a.id : gros ? '-gros' : ''), () => { if (!a) return { ph:[], cat:gros ? 'dzbranding' : catDe(profil.categorie) && profil.categorie !== 'emploi' ? profil.categorie : '', wilaya:profil.wilaya || '' }; const [ti, tx] = couper(a); return { ph:(a.photos || []).slice(), titre:ti, desc:tx, cat:a.categorie, wilaya:a.wilaya, etat:a.etat || '', prix:a.prix_da ? String(a.prix_da) : '', rayon:a.rayon || '', qmin:a.quantite_min ? String(a.quantite_min) : '' }; });
+  const err = h('p', { class:'err', role:'alert' }), ia = h('p', { class:'gris petit', role:'status', style:'margin-top:8px' }), mini = h('div', { class:'mini' }), nb = h('span', { class:'gris petit' });
+  const G = F;   // le formulaire ouvert, même si on quitte la page pendant l'analyse
+  const dess = () => { nb.textContent = G.ph.length + ' / ' + MAXP; mini.replaceChildren(...G.ph.map((f, i) => h('div', null, h('img', { src:typeof f === 'string' ? urlOK(f) : (f.vue = f.vue || URL.createObjectURL(f)), alt:'' }), h('button', { type:'button', 'aria-label':t('retirer'), onclick:() => { G.ph.splice(i, 1); dess(); } }, '✕')))); };
+  dess();
+  const iT = saisie('titre', { maxlength:100 }), iD = zone('desc', { maxlength:1800 }), iC = liste('cat', options(Object.fromEntries(CATS.filter(c => c.c !== 'emploi').map(c => [c.c, c.n])), t('choisir')));
+  async function suggerer(f) {
+    ia.textContent = t('ia1');
+    try {
+      const img = await reduire(f, 768), b64 = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(img); });
+      const { data, error } = await sb.functions.invoke('analyser-photo', { body:{ image:b64, lang } });
+      if (error || !data || !data.titre) throw 0;
+      if (!(G.titre || '').trim()) iT.value = G.titre = String(data.titre).slice(0, 100);
+      if (!(G.desc || '').trim() && data.description) iD.value = G.desc = String(data.description).slice(0, 600);
+      if (!G.cat && catDe(data.categorie) && data.categorie !== 'emploi') iC.value = G.cat = data.categorie;
+      ia.textContent = t('ia2');
+    } catch (e) { ia.textContent = ''; }
   }
+  const fich = h('input', { type:'file', accept:'image/*', multiple:true, class:'fich', id:'ph-f', onchange:e => { const n = [...e.target.files], avait = G.ph.length; e.target.value = ''; err.textContent = avait + n.length > MAXP ? t('e_max') : ''; G.ph.push(...n.slice(0, MAXP - avait)); dess(); if (!avait && n[0]) suggerer(n[0]); } });
+  const prix = saisie('prix', { inputmode:'numeric', maxlength:9, autocomplete:'off', dir:'ltr' }); prix.oninput = () => { prix.value = F.prix = chiffres(prix.value).replace(/\D/g, ''); };
+  const b = h('button', { class:'btn plein', style:'margin-top:24px' }, t(a ? 'enrmod' : 'publiera'));
+  w.append(h('div', { class:'champ' }, h('span', { class:'lab' }, t('photos') + ' ', nb), fich, h('label', { class:'depot', for:'ph-f' }, ic('photo'), t('ajph')), mini, ia),
+    champ(t('titre'), iT), gros ? h('div', { class:'duo' }, champ(t('rayon'), liste('rayon', options(RAYON, t('choisir')))), champ(t('qmin'), h('input', { inputmode:'numeric', maxlength:6, dir:'ltr', value:F.qmin || '', placeholder:'50', oninput:e => { e.target.value = F.qmin = chiffres(e.target.value).replace(/\D/g, ''); } }))) : champ(t('cat'), iC), champ(t('desc'), iD, t('astuce')),
+    h('div', { class:'duo' }, champ(t('wilaya'), liste('wilaya', optW(t('choisir')))), champ(t(gros ? 'prixu' : 'prix'), prix)), champ(t('etat'), liste('etat', options(ETAT, t('nonprec')))), err, b);
+  b.onclick = async () => {
+    err.textContent = (G.ph.length ? '' : t('e_profil') + t('photos') + '. ') + manque([['titre', t('titre')], ...(gros ? [['rayon', t('rayon')], ['qmin', t('qmin')]] : [['cat', t('cat')]]), ['desc', t('desc')], ['wilaya', t('wilaya')]]);
+    if (err.textContent) return;
+    b.disabled = true;
+    try {
+      const urls = []; let i = 0;
+      for (const f of G.ph) {
+        b.textContent = t('envoi') + ' ' + (++i) + '/' + G.ph.length;
+        if (typeof f === 'string') { urls.push(f); continue; }
+        if (!f.url) { const blob = await reduire(f, 1280), ch = user.id + '/' + alea() + '.jpg', { error } = await sb.storage.from('annonces-photos').upload(ch, blob, { contentType:'image/jpeg' }); if (error) throw error; f.url = sb.storage.from('annonces-photos').getPublicUrl(ch).data.publicUrl; }
+        urls.push(f.url);
+      }
+      const ligne = { categorie:G.cat, prix_da:G.prix ? parseInt(G.prix, 10) : 0, wilaya:G.wilaya, description:G.titre.trim().replace(/\s*\n\s*/g, ' ') + '\n' + G.desc.trim(), photos:urls };
+      if (gros) { ligne.rayon = G.rayon; ligne.quantite_min = +G.qmin || 1; }
+      if (G.etat || a) ligne.etat = G.etat || null;
+      const { error } = a ? await sb.from('annonces').update(ligne).eq('id', a.id) : await sb.from('annonces').insert({ vendeur_id:user.id, ...ligne });
+      if (error) throw error;
+      fermerForm(); toast(t(a ? 'okmod' : 'okpub')); aller(a ? 'annonce-' + a.id : 'compte');
+    } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = t(a ? 'enrmod' : 'publiera'); }
+  };
+}
+function formEmploi(v, type) {
+  const off = type === 'offre';
+  ouvrirForm('emploi-' + type, () => ({ wilaya:profil.wilaya || '', apc:profil.apc || '', recruteur_nom:off ? profil.nom : '', recruteur_type:(profil.statut_pro || '').startsWith('rec_') ? profil.statut_pro.slice(4) : '' }));
+  const w = h('div', { class:'w etroit' }), err = h('p', { class:'err', role:'alert' }); v.append(bandeau(t(off ? 'uneoffre' : 'unedemande')), w);
+  if (off) w.append(champ(t('recnom'), saisie('recruteur_nom', { maxlength:100 })), boutons(t('rectype'), 'recruteur_type', RTYPE), champ(t('profrech'), saisie('titre', { maxlength:120, placeholder:t('profrechph') })), champ(t('detailsj'), zone('description', { maxlength:2000 }), t('astuce')));
+  else {
+    const nomf = h('span', { class:'petit gris' }, F.cv ? F.cv.name : '');
+    w.append(champ(t('typeemp'), saisie('titre', { maxlength:120, placeholder:t('profrechph') })), boutons(t('experience'), 'experience', EXP), champ(t('presente'), zone('description', { maxlength:2000 })),
+      h('div', { class:'champ' }, h('span', { class:'lab' }, t('cv')), h('input', { type:'file', accept:'application/pdf,image/jpeg,image/png', class:'fich', id:'cv-f', onchange:e => { const f = e.target.files[0]; if (!f) return; if (f.size > 5242880 || !['application/pdf','image/jpeg','image/png'].includes(f.type)) { err.textContent = t('e_cv'); return; } err.textContent = ''; F.cv = f; nomf.textContent = f.name; } }), h('label', { class:'btn teal', for:'cv-f' }, t('choisircv')), ' ', nomf, h('p', { class:'aide' }, t('cvaide'))));
+  }
+  const lib = t(off ? 'puboffre' : 'pubdem'), b = h('button', { class:'btn plein', style:'margin-top:24px' }, lib);
+  w.append(champsLieu(), h('p', { class:'gris petit', style:'margin-top:18px' }, t('prive')), err, b);
+  b.onclick = async () => {
+    err.textContent = manque(off ? [['recruteur_nom', t('recnom')], ['recruteur_type', t('rectype')], ['titre', t('profrech')], ['wilaya', t('wilaya')]] : [['titre', t('typeemp')], ['experience', t('experience')], ['wilaya', t('wilaya')]]);
+    if (err.textContent) return;
+    b.disabled = true; b.textContent = t('envoi');
+    try {
+      const n = k => String(F[k] || '').trim() || null; let cv = null;
+      if (F.cv) { cv = user.id + '/' + alea() + '.' + ({ 'application/pdf':'pdf', 'image/png':'png' }[F.cv.type] || 'jpg'); const { error } = await sb.storage.from('cv').upload(cv, F.cv, { contentType:F.cv.type }); if (error) throw error; }
+      const { error } = await sb.from('emplois').insert({ auteur_id:user.id, type, titre:n('titre'), description:n('description'), recruteur_nom:off ? n('recruteur_nom') : null, recruteur_type:off ? n('recruteur_type') : null, experience:off ? null : n('experience'), wilaya:n('wilaya'), apc:n('apc'), cv_path:cv });
+      if (error) throw error;
+      fermerForm(); sensEmploi = type; filtre.wil = ''; toast(t('okpub')); aller('emploi');
+    } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = lib; }
+  };
 }
 
-const TAILLE = 30;
-let page = 0, encore = false;
-async function chargerAnnonces(plus) {
-  if (!plus) page = 0;
-  let req = sb.from('annonces').select('*').eq('statut', 'active').order('created_at', { ascending: false }).range(page * TAILLE, page * TAILLE + TAILLE - 1);
-  const w = $('f-wilaya').value;
-  if (w) req = req.eq('wilaya', w);
-  const { data, error } = await req;
-  if (error) { $('liste').textContent = t('erreur') + error.message; return; }
-  if (!plus) vendeurs = {};
-  const ids = [...new Set(data.map(a => a.vendeur_id))].filter(id => !vendeurs[id]);
-  if (ids.length && profil) {
-    const r = await sb.from('profiles').select('id,nom,telephone,whatsapp,messenger,instagram,verifie').in('id', ids);
-    (r.data || []).forEach(p => vendeurs[p.id] = p);
-  }
-  annonces = plus ? annonces.concat(data) : data;
-  encore = data.length === TAILLE;
-  dessiner();
+/* ---------- Mon compte ---------- */
+P.compte = async v => {
+  if (!reserve('compte')) return;
+  const moi = tour, w = h('div', { class:'w etroit' }), an = h('div'), jo = h('div');
+  v.append(bandeau(t('moncompte')), w);
+  w.append(h('div', { class:'phav' }, avatar(profil), h('div', null, h('h2', null, profil.nom), h('p', { class:'gris' }, [L(STATUT[profil.statut_pro]), nomC(profil.categorie)].filter(Boolean).join(', ')), profil.categorie && profil.categorie !== 'visiteur' && h('a', { href:'#membre-' + user.id }, t('voirprofil')))),
+    ...(profil.categorie ? [] : [avisCategorie()]),
+    h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => aller('profil') }, t('modifier')), h('button', { class:'btn', onclick:() => aller('publier') }, t('publier')), h('button', { class:'btn or', onclick:() => aller('une') }, t('uneh')), admin && h('button', { class:'btn clair', onclick:() => aller('gestion') }, t('gestion'))),
+    h('h2', { style:'margin-top:34px' }, t('mesann')), an, jo,
+    h('button', { class:'btn clair plein', style:'margin-top:36px', onclick:async () => { await sb.auth.signOut(); aller('accueil'); } }, t('deco')));
+  const [A, J, U] = await Promise.all([sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false })]);
+  if (moi !== tour) return;
+  if (A.error) an.append(h('p', { class:'err' }, msgErr(A.error)));
+  else if (!A.data.length) an.append(h('p', { class:'gris', style:'margin-top:8px' }, t('rienpub')));
+  else an.append(...A.data.map(a => { const u = urlOK((a.photos || [])[0]); return h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, u ? h('img', { src:u, alt:'' }) : ech(a.categorie)), h('span', null, h('a', { href:'#annonce-' + a.id, style:'color:inherit;font-weight:500;text-decoration:none' }, couper(a)[0]), h('div', { class:'prix' }, prixDe(a))), h('button', { class:'btn clair', onclick:() => aller('modifier-' + a.id) }, t('editer'))); }));
+  if (U.data && U.data.length) jo.append(h('h2', { style:'margin-top:34px' }, t('mespub')), ...U.data.map(p => h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, h('img', { src:urlOK(p.image_url), alt:'' })), h('span', null, h('b', { style:'font-weight:500' }, p.titre), h('div', { class:'gris petit' }, L(EMPLT[p.emplacement]) + ', ' + t(p.statut === 'active' && p.fin < aujourdhui() ? 'st_finie' : 'st_' + p.statut) + (p.debut ? ', ' + dateL(p.debut) + ' – ' + dateL(p.fin) : ''))), ...(p.statut === 'demande' ? [btnSuppr(async () => { const { error } = await sb.from('publicites').delete().eq('id', p.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); })] : []))));
+  if (J.data && J.data.length) jo.append(h('h2', { style:'margin-top:34px' }, t('mesjob')), ...J.data.map(j => h('div', { class:'mes' }, h('span', null, h('b', { style:'font-weight:500' }, j.titre), h('div', { class:'gris petit' }, t(j.type === 'offre' ? 'uneoffre' : 'unedemande') + ', ' + nomW(j.wilaya))), btnSuppr(async () => { if (j.cv_path) await sb.storage.from('cv').remove([j.cv_path]); const { error } = await sb.from('emplois').delete().eq('id', j.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); }))));
+};
+
+/* =====================================================================
+   9. NAVIGATION ET DÉMARRAGE
+   ===================================================================== */
+function entete(page) {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('slogan').textContent = t('slogan'); $('lienune').textContent = t('uneh'); $('lang').value = lang;
+  const ici = page === 'annonces' ? (mode === 'pros' ? 'pros' : 'annonces') : page;
+  const lien = (r, k, i, cls) => { const a = h('a', { href:'#' + r, class:cls, 'aria-current':ici === r ? 'page' : null }, i && (cls ? h('span', null, ic(i)) : ic(i)), t(k)); return a; };
+  $('nav').replaceChildren(lien('accueil', 'accueil'), lien('annonces', 'annonces'), lien('pros', 'pros'), h('a', { href:'#dzbranding', 'aria-current':ici === 'dzbranding' ? 'page' : null }, 'DzBranding'), lien('emploi', 'emploi'), lien('publier', 'publier'));
+  $('bas').replaceChildren(lien('accueil', 'accueil', 'accueil'), lien('annonces', 'annonces', 'liste'), lien('publier', 'publier', 'plus', 'plus'), lien('pros', 'proscourt', 'pros'), lien('emploi', 'emploi', 'emploi'));
+  $('compte').replaceChildren(user === undefined ? '' : user ? h('a', { class:'moi', href:profil ? '#compte' : '#profil', 'aria-label':t('moncompte') }, profil ? avatar(profil) : ic('pros')) : h('a', { class:'btn or entrer', href:'#connexion' }, t('entrer')));
 }
-$('f-wilaya').onchange = () => chargerAnnonces();
-
-function nomDe(liste, valeur, off) { const x = liste.find(i => i[0] === valeur); return x ? x[IDX[lang] + (off || 0)] : (valeur || ''); }
-function numWA(n) { return String(n).replace(/\D/g, '').replace(/^0/, '213'); }
-function lien(base, v) { v = String(v || '').trim(); if (!v) return null; if (/^https?:\/\//i.test(v)) return v; return base + encodeURIComponent(v.replace(/^@/, '')); }
-function ajouterLien(parent, href, texte) { if (!href) return; const x = document.createElement('a'); x.href = href; x.target = '_blank'; x.rel = 'noopener'; x.textContent = texte; parent.appendChild(x); }
-
-function dessiner() {
-  const l = $('liste'); l.innerHTML = '';
-  if (!annonces.length) { const p = document.createElement('p'); p.className = 'vide'; p.textContent = t('vide'); l.appendChild(p); return; }
-  annonces.forEach(a => {
-    const v = vendeurs[a.vendeur_id] || {};
-    const c = document.createElement('article'); c.className = 'annonce';
-    const ph = document.createElement('div'); ph.className = 'photos';
-    (a.photos || []).forEach(u => { const im = document.createElement('img'); im.src = u; im.alt = nomDe(CAT, a.categorie, 1); im.loading = 'lazy'; ph.appendChild(im); });
-    const co = document.createElement('div'); co.className = 'corps';
-    const lignes = String(a.description || '').split('\n');
-    const titreA = lignes.length > 1 ? lignes[0] : '';
-    const texteA = lignes.length > 1 ? lignes.slice(1).join('\n').trim() : String(a.description || '');
-    const h = document.createElement('strong'); h.textContent = titreA || nomDe(CAT, a.categorie, 1);
-    const e = document.createElement('span'); e.className = 'etat'; e.textContent = nomDe(ETAT, a.etat, 1); e.style.marginInlineStart = '8px';
-    const p = document.createElement('div'); p.className = 'prix'; p.textContent = a.prix_da ? Number(a.prix_da).toLocaleString('fr-DZ') + ' ' + t('da') : t('adiscuter');
-    const s = document.createElement('small'); s.textContent = (titreA ? nomDe(CAT, a.categorie, 1) + ' · ' : '') + nomDe(W, a.wilaya);
-    co.append(h); if (a.etat) co.append(e); co.append(p, s);
-    if (texteA) { const d = document.createElement('div'); d.style.whiteSpace = 'pre-line'; d.textContent = texteA; co.appendChild(d); }
-    if (profil) {
-    if (v.nom) { const n = document.createElement('small'); n.textContent = v.nom; if (v.verifie) { const b = document.createElement('span'); b.className = 'badge'; b.textContent = '✓ ' + t('verifie'); n.appendChild(b); } co.appendChild(n); }
-    const ct = document.createElement('div');
-    if (v.telephone) ajouterLien(ct, 'tel:' + v.telephone.replace(/[^\d+]/g, ''), t('appeler'));
-    if (v.whatsapp) ajouterLien(ct, 'https://wa.me/' + numWA(v.whatsapp), t('whatsapp'));
-    ajouterLien(ct, lien('https://instagram.com/', v.instagram), 'Instagram');
-    ajouterLien(ct, lien('https://m.me/', v.messenger), 'Messenger');
-    co.appendChild(ct);
-    } else {
-      const lk = document.createElement('button'); lk.className = 'secondaire';
-      lk.style.cssText = 'margin-top:10px;padding:10px;font-size:15px';
-      lk.textContent = '🔒 ' + t('lock');
-      lk.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-      co.appendChild(lk);
-    }
-    c.append(ph, co); l.appendChild(c);
-  });
-  if (encore) {
-    const plusBtn = document.createElement('button'); plusBtn.className = 'secondaire'; plusBtn.textContent = t('voirplus');
-    plusBtn.onclick = () => { page++; chargerAnnonces(true); };
-    l.appendChild(plusBtn);
-  }
+function rendre(garder) {
+  tour++;
+  const x = decodeURIComponent(location.hash.slice(1)); if (/access_token|error=/.test(x)) return;
+  let [, page, arg] = x.match(/^([a-z]+)(?:-(.+))?$/) || [, 'accueil'];
+  if (page === 'cat') { if (catDe(arg)) { if (filtre.cat !== arg) Object.assign(filtre, { cat:arg, q:'', statut:'', serv:'', etat:'' }); page = 'annonces'; } else page = 'accueil'; }
+  else if (page === 'dz') { dzf.rayon = RAYON[arg] ? arg : ''; page = 'dzbranding'; }
+  else if (page === 'dzbranding' && !garder) dzf.rayon = '';
+  else if (page === 'pros' || (page === 'annonces' && !garder)) mode = page;
+  if (page === 'pros') page = 'annonces';
+  if (!Object.hasOwn(P, page)) page = 'accueil';
+  if (!['profil', 'publier', 'modifier', 'connexion', 'une'].includes(page)) fermerForm();
+  const v = $('vue'), y = scrollY; v.replaceChildren(); entete(page); P[page](v, arg);
+  scrollTo(0, garder === true ? y : 0);
 }
+addEventListener('hashchange', () => rendre());
+$('lang').onchange = e => { lang = e.target.value; try { localStorage.setItem('lang', lang); } catch (x) {} rendre(true); };
 
-appliquer(); chargerCategories();
+async function lireProfil() {
+  const { data, error } = await sb.from('profiles').select(PCOL).eq('id', user.id).maybeSingle();
+  if (error) toast(msgErr(error));
+  profil = data || null;
+  const r = profil && await sb.from('profiles').select('admin').eq('id', user.id).maybeSingle(); admin = !!(r && r.data && r.data.admin);
+  return !error;
+}
+async function session(s) {
+  const id = s ? s.user.id : null;
+  if (user !== undefined && (user ? user.id : null) === id) return;   // simple renouvellement : ne rien effacer
+  if (!s) { user = null; profil = null; admin = false; rendre(true); return; }
+  user = s.user; const ok = await lireProfil();
+  const r = souvenir();
+  if (ok && !profil) { if (r) souvenir(r); aller('profil'); }
+  else if (r) aller(r); else { if (/access_token/.test(location.hash) || location.hash === '#connexion') history.replaceState(null, '', location.pathname); rendre(true); }
+}
+rendre();
+sb.auth.onAuthStateChange((ev, s) => { setTimeout(() => session(s), 0); });
 </script>
 </body>
 </html>
