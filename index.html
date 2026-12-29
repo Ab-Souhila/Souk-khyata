@@ -208,6 +208,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 .bandeau .w{width:100%;position:relative}
 .bandeau.ech::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.6}
 .bandeau.uni{background:var(--nuit)}.bandeau.uni h1{text-shadow:none}
+.guide{margin-top:22px;font-size:18px;line-height:1.5}.guide b{color:var(--teal)}
 .onglets{display:flex;border-bottom:1px solid var(--trait);margin-top:14px}
 .onglets button{flex:1;max-width:240px;min-height:50px;border:0;background:none;color:var(--gris);border-bottom:3px solid transparent;font-weight:500}
 .onglets button[aria-selected=true]{color:var(--encre);border-color:var(--terra)}
@@ -372,6 +373,11 @@ gratuit:["S'inscrire gratuitement",'سجّل مجانًا','Sign up free'],
 toutesw:['Toutes les wilayas','كل الولايات','All wilayas'], toutesc:['Toutes les catégories','كل الفئات','All categories'], tousst:['Tous les statuts','كل الصفات','All statuses'], toutetat:['Neuf et occasion','جديد ومستعمل','New and used'], toutserv:['Tous les services','كل الخدمات','All services'],
 charge:['Chargement…','جارٍ التحميل…','Loading…'], plus:['Voir plus','عرض المزيد','Show more'],
 videa:['Aucune annonce ici pour le moment','لا توجد إعلانات هنا حاليًا','No listings here yet'], videap:['Publiez la première : elle sera vue en tête de liste.','انشر الإعلان الأول ليظهر في أعلى القائمة.','Post the first one and it will appear at the top.'],
+vendeurs:['Vendeurs','البائعون','Sellers'], prestas:['Prestataires','مقدّمو الخدمات','Providers'], videvendeurs:['Aucun vendeur trouvé','لم يُعثر على بائعين','No sellers found'], videprestas:['Aucun prestataire trouvé','لم يُعثر على مقدّمي خدمات','No providers found'],
+quoi:['Que cherchez-vous ?','عمّ تبحث؟','What are you looking for?'],
+guidevendeurs:["Choisissez les annonces ou l'annuaire des vendeurs, puis précisez votre recherche.",'اختر الإعلانات أو دليل البائعين، ثم حدّد بحثك.','Choose the listings or the seller directory, then refine your search.'],
+guideprestas:["Choisissez les annonces ou l'annuaire des prestataires, puis précisez votre recherche.",'اختر الإعلانات أو دليل مقدّمي الخدمات، ثم حدّد بحثك.','Choose the listings or the provider directory, then refine your search.'],
+guidepros:["Choisissez les annonces ou l'annuaire des professionnels, puis précisez votre recherche.",'اختر الإعلانات أو دليل المحترفين، ثم حدّد بحثك.','Choose the listings or the professional directory, then refine your search.'],
 videp:['Aucun professionnel trouvé','لم يُعثر على محترفين','No professionals found'], videpp:['Essayez une autre wilaya ou une autre catégorie.','جرّب ولاية أو فئة أخرى.','Try another wilaya or category.'],
 publiera:['Publier une annonce','انشر إعلانًا','Post a listing'], modifiera:["Modifier l'annonce",'تعديل الإعلان','Edit listing'],
 retour:['Retour','رجوع','Back'], discuter:['Prix à discuter','السعر قابل للتفاوض','Price on request'], da:['DA','دج','DZD'],
@@ -840,7 +846,7 @@ const avisVisiteur = () => h('div', { class:'avis' }, h('span', null, t('visit')
 const avisUne = () => h('div', { class:'avis' }, h('span', null, t('attirer')), h('button', { class:'btn', onclick:() => aller('une') }, t('attirerb')));
 
 P.annonces = v => {
-  const c = catDe(filtre.cat);
+  const c = catDe(filtre.cat), gens = !c ? 'pros' : ['services', 'formations'].includes(c.c) ? 'prestas' : 'vendeurs';   // nom de l'annuaire selon la catégorie
   v.append(bandeau(c ? L(c.n) : t(mode === 'pros' ? 'pros' : 'annonces'), null, c && c.c));
   const w = h('div', { class:'w' }); v.append(w);
   const onglet = (m, k) => h('button', { role:'tab', 'aria-selected':String(mode === m), onclick:() => { mode = m; rendre(true); } }, t(k));
@@ -854,11 +860,11 @@ P.annonces = v => {
     const cles = c ? c.s : VENTE.concat('usine', 'atelier', 'couturier', 'ecole', 'association', 'autoent');
     fil.append(choisirDans(filtre.statut, options(Object.fromEntries(cles.map(k => [k, STATUT[k]])), t('tousst')), set('statut'), t('statut'), 'large'));
   }
-  w.append(h('div', { class:'onglets', role:'tablist' }, onglet('annonces', 'annonces'), onglet('pros', 'pros')));
+  w.append(h('p', { class:'guide' }, h('b', null, t('quoi')), ' ', t('guide' + gens)), h('div', { class:'onglets', role:'tablist' }, onglet('annonces', 'annonces'), onglet('pros', gens)));
   if (mode === 'pros' && !inscrit()) { if (user !== undefined) w.append(serrure(t('lockpro'))); return; }
   w.append(fil);
   if (mode === 'annonces') { const g = h('div', { class:'grille' }); w.append(g); remplir(g, p => lireAnnonces(filtre, p), carteAnnonce, () => vide(t('videa'), t('videap'), t('publiera'), 'publier')); }
-  else { const g = h('div', { class:'gens' }); w.append(g); communes().then(() => remplir(g, p => lirePros(filtre, p), cartePers, () => vide(t('videp'), t('videpp')))); }
+  else { const g = h('div', { class:'gens' }); w.append(g); communes().then(() => remplir(g, p => lirePros(filtre, p), cartePers, () => vide(t(c ? 'vide' + gens : 'videp'), t('videpp')))); }
 };
 
 P.annonce = async (v, id) => {
