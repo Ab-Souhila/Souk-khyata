@@ -236,6 +236,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 #compte{position:relative}#compte .pt{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--terra);color:#fff;pointer-events:none}
 .feuille{border:1px solid var(--trait);border-radius:8px;padding:24px 20px;margin-top:20px}.feuille .duo{margin:18px 0;row-gap:14px}.feuille table{width:100%;border-collapse:collapse}.feuille td{padding:10px 0;border-top:1px solid var(--trait);vertical-align:top}.feuille td:last-child{text-align:end;font-weight:500}.feuille .tot td{font-size:21px;font-weight:700;color:var(--terra)}
 @media print{header,footer,.bas,.actions,.retour,#toast,.cachei{display:none!important}body{padding:0}.feuille{border:0;padding:0}}
+.mdp{position:relative}.mdp input{padding-inline-end:52px}.mdp button{position:absolute;inset-inline-end:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--gris);display:grid;place-items:center}.mdp button[aria-pressed=true]{color:var(--teal)}.mdp svg{width:24px;height:24px}
+.ou{display:flex;align-items:center;gap:14px;margin:24px 0 18px;color:var(--gris)}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--trait)}
+.lien{border:0;background:none;padding:10px 0;min-height:44px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:500}
 .vide{padding:34px 18px;text-align:center;background:var(--lin);border-radius:8px}
 .vide h3{margin-bottom:6px}.vide .btn{margin-top:16px}
 .plusde{text-align:center;margin-top:26px}
@@ -446,6 +449,40 @@ rv_traitees:["Aucune demande traitée pour le moment.","لا توجد طلبات
 rv_programmees:["Aucune publication programmée. Choisissez une date de mise en ligne dans le formulaire de publication.","لا توجد منشورات مبرمجة. اختر تاريخ النشر في استمارة النشر.","No scheduled posts. Pick a go-live date in the posting form."],
 avisedit:["Modifier","تعديل","Edit"],
 voirachats:["Mes achats en tant que client","مشترياتي كزبون","My purchases as a client"],
+enrmdp:["Enregistrer le mot de passe","حفظ كلمة المرور","Save the password"],
+cx_ou:["ou","أو","or"],
+cx_h:["Connectez-vous","سجّل الدخول","Sign in"],
+cx_court:["Connexion","الدخول","Sign in"],
+cx_mail:["Votre e-mail","بريدك الإلكتروني","Your email"],
+cx_mdp:["Mot de passe","كلمة المرور","Password"],
+cx_btn:["Se connecter","دخول","Sign in"],
+cx_oubli:["Mot de passe oublié ?","نسيت كلمة المرور؟","Forgot your password?"],
+cx_voir:["Afficher le mot de passe","إظهار كلمة المرور","Show password"],
+cx_pas:["Vous n'avez pas encore de compte ?","ليس لديك حساب بعد؟","No account yet?"],
+cx_insc:["Inscrivez-vous","سجّل الآن","Sign up"],
+cx_deja:["Vous avez déjà un compte ?","لديك حساب بالفعل؟","Already have an account?"],
+in_h:["Inscrivez-vous","سجّل الآن","Sign up"],
+in_pro:["Vous êtes professionnel ?","هل أنت محترف؟","Are you a professional?"],
+in_vis:["Vous êtes visiteur ou acheteur ?","هل أنت زائر أو مشترٍ؟","Are you a visitor or buyer?"],
+in_mail:["Ou avec votre e-mail","أو ببريدك الإلكتروني","Or with your email"],
+in_creer:["Créer mon compte","إنشاء حسابي","Create my account"],
+in_mdpa:["8 caractères au minimum.","8 أحرف على الأقل.","At least 8 characters."],
+ce_champs:["Écrivez votre e-mail et votre mot de passe.","اكتب بريدك الإلكتروني وكلمة المرور.","Enter your email and password."],
+ce_court:["Le mot de passe doit avoir au moins 8 caractères.","يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل.","The password needs at least 8 characters."],
+ce_faux:["E-mail ou mot de passe incorrect. Si vous vous êtes inscrit avec Google, utilisez « Continuer avec Google ».","البريد أو كلمة المرور غير صحيحة. إذا سجّلت بحساب Google فاستعمل «المتابعة بحساب Google».","Wrong email or password. If you signed up with Google, use \"Continue with Google\"."],
+ce_conf:["Confirmez d'abord votre e-mail : ouvrez le lien que nous vous avons envoyé.","أكّد بريدك أولًا: افتح الرابط الذي أرسلناه إليك.","Confirm your email first: open the link we sent you."],
+ce_existe:["Un compte existe déjà avec cet e-mail. Connectez-vous.","يوجد حساب بهذا البريد. سجّل الدخول.","An account already exists with this email. Sign in."],
+ce_envoi:["Nous ne pouvons pas envoyer d'e-mail à cette adresse pour le moment. Utilisez « Continuer avec Google ».","لا يمكننا إرسال بريد إلى هذا العنوان حاليًا. استعمل «المتابعة بحساب Google».","We cannot send an email to this address right now. Use \"Continue with Google\"."],
+ce_trop:["Trop d'essais. Attendez quelques minutes.","محاولات كثيرة. انتظر بضع دقائق.","Too many attempts. Wait a few minutes."],
+ce_lien:["Ce lien n'est plus valable. Demandez-en un nouveau.","هذا الرابط لم يعد صالحًا. اطلب رابطًا جديدًا.","This link is no longer valid. Request a new one."],
+co_conf:["Ouvrez votre boîte e-mail et cliquez sur le lien pour confirmer votre compte.","افتح بريدك واضغط على الرابط لتأكيد حسابك.","Open your inbox and click the link to confirm your account."],
+co_reset:["Si un compte existe avec cet e-mail, un lien pour choisir un nouveau mot de passe vient d'être envoyé.","إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط لاختيار كلمة مرور جديدة.","If an account exists with this email, a link to choose a new password has been sent."],
+mp_h:["Choisir mon mot de passe","اختيار كلمة المرور","Choose my password"],
+mp_p:["Vous pourrez ensuite vous connecter avec votre e-mail et ce mot de passe, en plus de Google.","يمكنك بعدها الدخول ببريدك وكلمة المرور هذه، إضافة إلى Google.","You can then sign in with your email and this password, as well as Google."],
+mp_new:["Nouveau mot de passe","كلمة المرور الجديدة","New password"],
+mp_ok:["Mot de passe enregistré","تم حفظ كلمة المرور","Password saved"],
+mp_re:["Pour changer votre mot de passe, déconnectez-vous puis reconnectez-vous.","لتغيير كلمة المرور، اخرج ثم سجّل الدخول من جديد.","To change your password, sign out and sign in again."],
+mp_meme:["Choisissez un mot de passe différent de l'ancien.","اختر كلمة مرور مختلفة عن القديمة.","Choose a password different from the old one."],
 tableau:["Tableau de bord du profil","لوحة تحكم الملف","Profile dashboard"],
 tabcourt:["Tableau de bord","لوحة التحكم","Dashboard"],
 tb_demandes:["Demandes et devis","الطلبات وعروض الأسعار","Requests and quotes"],
@@ -748,8 +785,8 @@ function compterVue(type, id) {
 /* Un visiteur non inscrit passe par l'inscription, puis revient sur l'annonce */
 function contacter(id) {
   if (inscrit()) { aller('annonce-' + id); return; }
-  souvenir('annonce-' + id, 'apres');
-  if (user) aller('profil-visiteur'); else { souvenir('profil-visiteur'); aller('connexion'); }
+  souvenir(); souvenir('annonce-' + id, 'apres');
+  if (user) aller('profil-visiteur'); else { aller('inscription-visiteur'); }
 }
 async function blocStats(V) {
   const { data:N } = await sb.rpc('notes_vendeurs', { p_ids:[user.id] }), pr = V.find(x => x.type === 'profil'), nb = n => Number(n || 0).toLocaleString('fr-DZ'), n = N && N[0];
@@ -791,7 +828,7 @@ function contacts(p, sujet) {
 }
 function serrure(titre) {
   return h('div', { class:'serrure' }, h('h3', null, titre || t('lockh')), h('p', { class:'gris' }, t('lockp')),
-    h('button', { class:'btn', onclick:() => { souvenir(location.hash.slice(1)); aller(user ? 'profil' : 'connexion'); } }, user ? t('creer') : t('gratuit')));
+    h('button', { class:'btn', onclick:() => { souvenir(location.hash.slice(1)); aller(user ? 'profil' : 'inscription'); } }, user ? t('creer') : t('gratuit')));
 }
 const vide = (a, b, txt, r) => h('div', { class:'vide' }, h('h3', null, a), b && h('p', { class:'gris' }, b), txt && h('button', { class:'btn', onclick:() => aller(r) }, txt));
 const retour = () => h('button', { class:'retour', onclick:() => history.length > 1 ? history.back() : aller('accueil') }, ic('retour'), t('retour'));
@@ -897,7 +934,7 @@ P.accueil = v => {
   v.append(h('section', { class:'bloc' }, h('div', { class:'w' }, h('div', { class:'tete' }, h('h2', null, t('dernieres')), h('a', { href:'#annonces', onclick:() => Object.assign(filtre, { cat:'', wil:'', q:'', etat:'' }) }, t('toutvoir'))), der)));
   const secJ = h('section', { class:'bloc cache' }, h('div', { class:'w' }, h('div', { class:'tete' }, h('h2', null, t('offresrec')), h('a', { href:'#emploi' }, t('toutvoir'))), jobs));
   v.append(secJ);
-  if (!inscrit()) v.append(h('div', { class:'appel' }, h('div', { class:'w' }, h('div', null, h('h2', null, t('appelh')), h('ul', null, ['appel1','appel2','appel3'].map(k => h('li', null, t(k))))), h('button', { class:'btn or', onclick:() => aller(user ? 'profil' : 'connexion') }, user ? t('creer') : t('gratuit')))));
+  if (!inscrit()) v.append(h('div', { class:'appel' }, h('div', { class:'w' }, h('div', null, h('h2', null, t('appelh')), h('ul', null, ['appel1','appel2','appel3'].map(k => h('li', null, t(k))))), h('button', { class:'btn or', onclick:() => aller(user ? 'profil' : 'inscription') }, user ? t('creer') : t('gratuit')))));
   remplir(der, () => lireAnnonces({}, 0, 8), carteAnnonce, () => vide(t('videa'), t('videap'), t('publiera'), 'publier'));
   const moi = tour;
   lireEmplois('offre', '', 0, 3).then(({ data }) => { if (moi === tour && data && data.length) { secJ.classList.remove('cache'); jobs.append(...data.map(j => carteJob(j, {}, true))); } });
@@ -1068,8 +1105,8 @@ P.gestion = async v => {
   partie('passees', P0.data.filter(p => ['refusee','arretee'].includes(p.statut) || p.statut === 'active' && p.fin < jour));
   w.append(h('p', { style:'margin-top:26px;font-weight:600' }, t('encaisse') + ' : ' + Object.values(paye).reduce((a, x) => a + (x.test ? 0 : x.montant_da), 0).toLocaleString('fr-DZ') + ' ' + t('da')));
 };
-const avisCategorie = () => h('div', { class:'avis' }, h('span', null, t('complet')), h('button', { class:'btn teal', onclick:() => { if (!user) souvenir('profil-pro'); aller(user ? 'profil-pro' : 'connexion'); } }, t('completer')));
-const avisVisiteur = () => h('div', { class:'avis' }, h('span', null, t('visit')), h('button', { class:'btn', onclick:() => { if (!user) souvenir('profil-visiteur'); aller(user ? 'profil-visiteur' : 'connexion'); } }, t('visitb')));
+const avisCategorie = () => h('div', { class:'avis' }, h('span', null, t('complet')), h('button', { class:'btn teal', onclick:() => { aller(user ? 'profil-pro' : 'inscription-pro'); } }, t('completer')));
+const avisVisiteur = () => h('div', { class:'avis' }, h('span', null, t('visit')), h('button', { class:'btn', onclick:() => { aller(user ? 'profil-visiteur' : 'inscription-visiteur'); } }, t('visitb')));
 const avisUne = () => h('div', { class:'avis' }, h('span', null, t('attirer')), h('button', { class:'btn', onclick:() => aller('une') }, t('attirerb')));
 
 P.annonces = v => {
@@ -1157,7 +1194,7 @@ function carteJob(j, aut, court) {
   return h('article', { class:'job' }, h('h3', null, court ? h('a', { href:'#emploi', style:'color:inherit;text-decoration:none' }, j.titre) : j.titre),
     h('div', { class:'meta' }, rec && h('span', null, rec), j.type === 'demande' && p && h('span', null, p.nom), h('span', null, [nomApc(j.wilaya, j.apc), nomW(j.wilaya)].filter(Boolean).join(', ')), j.experience && EXP[j.experience] && h('span', null, t('experience') + ' : ' + L(EXP[j.experience])), h('span', null, new Date(j.created_at).toLocaleDateString(lang === 'ar' ? 'ar-DZ' : lang === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long' }))),
     !court && j.description && h('p', { class:'texte' }, j.description),
-    !court && !inscrit() && user !== undefined && h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => { souvenir('emploi'); aller(user ? 'profil' : 'connexion'); } }, user ? t('creer') : t('gratuit'))),
+    !court && !inscrit() && user !== undefined && h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => { souvenir('emploi'); aller(user ? 'profil' : 'inscription'); } }, user ? t('creer') : t('gratuit'))),
     !court && p && j.auteur_id !== user.id && (() => { const c = contacts(p, j.titre); if (j.cv_path) c.prepend(btnCV(j.cv_path)); return c; })());
 }
 function btnCV(chemin) {
@@ -1181,11 +1218,67 @@ P.emploi = v => {
 };
 
 /* ---------- Connexion ---------- */
+const ICI = () => location.origin + location.pathname;
+const inapp = () => /FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent) && h('div', { class:'avis' }, t('inapp'));
+const btnGoogle = cls => h('button', { type:'button', class:'btn plein ' + (cls || ''), style:'margin-top:16px', onclick:async () => { const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:ICI() } }); if (error) toast(msgErr(error)); } }, t('google'));
+const ou = x => h('div', { class:'ou' }, x || t('cx_ou'));
+function errAuth(e) {
+  const c = e.code || '';
+  return /invalid_credentials/.test(c) ? t('ce_faux') : /email_not_confirmed/.test(c) ? t('ce_conf') : /user_already_exists|email_exists/.test(c) ? t('ce_existe') : /not_authorized|address_invalid|email_provider_disabled|signup_disabled/.test(c) || /sending|not authorized/i.test(e.message || '') ? t('ce_envoi') : /rate_limit/.test(c) || e.status === 429 ? t('ce_trop') : /weak_password/.test(c) ? t('ce_court') : /reauthentication/.test(c) ? t('mp_re') : /same_password/.test(c) ? t('mp_meme') : msgErr(e);
+}
+/* E-mail et mot de passe : la valeur part directement chez Supabase, elle n'est jamais gardée ici */
+function champMdp(label, auto, aide) {
+  const i = h('input', { type:'password', autocomplete:auto, maxlength:72, dir:'ltr', name:'password' }), o = h('button', { type:'button', 'aria-label':t('cx_voir'), 'aria-pressed':'false', onclick:() => { const v = i.type === 'password'; i.type = v ? 'text' : 'password'; o.setAttribute('aria-pressed', String(v)); } });
+  o.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const c = champ(label, i, aide), b = h('div', { class:'mdp' }); i.replaceWith(b); b.append(i, o);
+  return [c, i];
+}
+function formAuth(nouveau, role) {
+  const m = h('input', { type:'email', autocomplete:'email', inputmode:'email', maxlength:120, dir:'ltr', name:'email' }), [cm, p] = champMdp(t('cx_mdp'), nouveau ? 'new-password' : 'current-password', nouveau && t('in_mdpa')), err = h('p', { class:'err', role:'alert' }), b = h('button', { class:'btn plein', type:'submit', style:'margin-top:18px' }, t(nouveau ? 'in_creer' : 'cx_btn'));
+  const f = h('form', { novalidate:true, onsubmit:async ev => {
+    ev.preventDefault(); const email = m.value.trim(); err.textContent = '';
+    if (!/^\S+@\S+\.\S+$/.test(email) || !p.value) { err.textContent = t('ce_champs'); return; }
+    if (nouveau && p.value.length < 8) { err.textContent = t('ce_court'); return; }
+    b.disabled = true;
+    const { data, error } = nouveau ? await sb.auth.signUp({ email, password:p.value, options:{ emailRedirectTo:ICI(), data:{ role } } }) : await sb.auth.signInWithPassword({ email, password:p.value });
+    b.disabled = false;
+    if (error) { err.textContent = errAuth(error); return; }
+    if (nouveau && !data.session) { if (data.user && data.user.identities && !data.user.identities.length) err.textContent = t('ce_existe'); else f.replaceWith(h('div', { class:'avis', role:'status' }, t('co_conf'))); }
+  } }, champ(t('cx_mail'), m), cm, err, b);
+  if (!nouveau) f.append(h('button', { type:'button', class:'lien', onclick:async ev => {
+    const email = m.value.trim(); err.textContent = ''; if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = t('cx_mail') + ' ?'; m.focus(); return; }
+    ev.target.disabled = true; const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo:ICI() }); ev.target.disabled = false;
+    if (error) err.textContent = errAuth(error); else ev.target.replaceWith(h('div', { class:'avis', role:'status' }, t('co_reset')));
+  } }, t('cx_oubli')));
+  return f;
+}
 P.connexion = v => {
   if (user) { aller(profil ? 'compte' : 'profil'); return; }
-  const inapp = /FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent);
-  v.append(bandeau(t('conh')), h('div', { class:'w etroit' }, h('ul', null, ['appel1','appel2','appel3'].map(k => h('li', { style:'padding:4px 0' }, t(k)))), inapp && h('div', { class:'avis' }, t('inapp')),
-    h('button', { class:'btn plein', style:'margin-top:16px', onclick:async () => { const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:location.origin + location.pathname } }); if (error) toast(msgErr(error)); } }, t('google')), h('p', { class:'gris petit', style:'margin-top:12px' }, t('prive'))));
+  v.append(bandeau(t('cx_h')), h('div', { class:'w etroit' }, inapp(), formAuth(false), ou(), btnGoogle('teal'),
+    h('div', { class:'avis', style:'margin-top:30px' }, h('span', null, t('cx_pas')), h('button', { class:'btn', onclick:() => aller('inscription') }, t('cx_insc')))));
+};
+/* Inscription : d'abord le choix du profil, puis Google ou e-mail */
+P.inscription = (v, role) => {
+  if (user) { aller(profil ? 'compte' : 'profil'); return; }
+  const w = h('div', { class:'w etroit' }), deja = h('p', { style:'margin-top:26px' }, t('cx_deja') + ' ', h('a', { href:'#connexion' }, t('cx_h')));
+  if (role !== 'pro' && role !== 'visiteur') {
+    const c = (r, a, b) => h('button', { type:'button', onclick:() => aller('inscription-' + r) }, h('b', null, t(a)), t(b));
+    v.append(bandeau(t('in_h')), w); w.append(h('div', { class:'deux', style:'margin-top:26px' }, c('pro', 'in_pro', 'jeprop'), c('visiteur', 'in_vis', 'jevisp')), deja); return;
+  }
+  const r = souvenir(); if (r && !/^profil-/.test(r)) souvenir(r, 'apres'); souvenir('profil-' + role);
+  v.append(bandeau(t('in_h'), t(role === 'pro' ? 'jepro' : 'jevis')), w);
+  w.append(h('button', { class:'retour', onclick:() => aller('inscription') }, ic('retour'), t('retour')), inapp() || '', btnGoogle('teal'), ou(t('in_mail')), formAuth(true, role), h('p', { class:'gris petit', style:'margin-top:16px' }, t('prive')), deja);
+};
+/* Nouveau mot de passe : après « oublié », ou pour un compte créé avec Google */
+P.motdepasse = v => {
+  if (!user) { if (user === null) aller('connexion'); return; }
+  const [c, p] = champMdp(t('mp_new'), 'new-password', t('in_mdpa')), err = h('p', { class:'err', role:'alert' }), b = h('button', { class:'btn plein', type:'submit', style:'margin-top:18px' }, t('enrmdp'));
+  v.append(bandeau(t('mp_h')), h('div', { class:'w etroit' }, h('form', { novalidate:true, onsubmit:async ev => {
+    ev.preventDefault(); err.textContent = ''; if (p.value.length < 8) { err.textContent = t('ce_court'); return; }
+    b.disabled = true; const { error } = await sb.auth.updateUser({ password:p.value }); b.disabled = false;
+    if (error) { err.textContent = errAuth(error); return; }
+    toast(t('mp_ok')); aller(profil ? 'compte' : 'profil');
+  } }, h('p', { style:'margin-top:20px' }, t('mp_p')), h('p', { class:'gris', style:'margin-top:8px' }, t('cx_mail') + ' : ', h('bdi', { dir:'ltr' }, user.email || '')), h('input', { type:'hidden', autocomplete:'username', value:user.email || '' }), c, err, b)));
 };
 /* Pages réservées : renvoie true si on peut continuer */
 function reserve(r) { if (user === undefined) return false; if (!user) { souvenir(r); aller('connexion'); return false; } if (!profil) { souvenir(r); aller(/^publier/.test(r) ? 'profil-pro' : 'profil'); return false; } return true; }
@@ -1383,7 +1476,8 @@ P.compte = v => {
   w.append(h('div', { class:'phav' }, avatar(profil), h('div', null, h('h2', null, profil.nom), h('p', { class:'gris' }, [L(STATUT[profil.statut_pro]), nomC(profil.categorie)].filter(Boolean).join(', ')), estPro() && h('a', { href:'#membre-' + user.id }, t('voirprofil')))),
     h('div', { class:'actions' }, h('button', { class:'btn', style:'flex-basis:100%', onclick:() => aller('tableau') }, t('tableau') + ' ', ...(aFaire ? [h('span', { class:'pt' }, String(aFaire))] : [])), h('button', { class:'btn teal', onclick:() => aller('profil') }, t('modifier')), ...(profil.categorie === 'visiteur' ? [] : [h('button', { class:'btn or', onclick:() => aller('publier') }, t('publier'))])),
     estPro() ? avisUne() : avisCategorie(), st,
-    h('button', { class:'btn clair plein', style:'margin-top:36px', onclick:async () => { await sb.auth.signOut(); aller('accueil'); } }, t('deco')));
+    h('button', { class:'lien', style:'margin-top:26px', onclick:() => aller('motdepasse') }, t('mp_h')),
+    h('button', { class:'btn clair plein', style:'margin-top:14px', onclick:async () => { await sb.auth.signOut(); aller('connexion'); } }, t('deco')));
   if (estPro()) sb.rpc('mes_vues').then(({ data }) => blocStats(data || [])).then(x => { if (moi === tour) st.append(x); });
 };
 
@@ -1534,7 +1628,7 @@ function entete(page) {
   const lien = (r, k, i, cls) => { const a = h('a', { href:'#' + r, class:cls, 'aria-current':ici === r ? 'page' : null }, i && (cls ? h('span', null, ic(i)) : ic(i)), t(k)); return a; };
   $('nav').replaceChildren(lien('accueil', 'accueil'), lien('annonces', 'annonces'), lien('pros', 'pros'), h('a', { href:'#dzbranding', 'aria-current':ici === 'dzbranding' ? 'page' : null }, 'DzBranding'), lien('emploi', 'emploi'), lien('publier', 'publier'));
   $('bas').replaceChildren(lien('accueil', 'accueil', 'accueil'), lien('annonces', 'annonces', 'liste'), lien('publier', 'publier', 'plus', 'plus'), lien('pros', 'proscourt', 'pros'), lien('emploi', 'emploi', 'emploi'));
-  $('compte').replaceChildren(user === undefined ? '' : user ? h('a', { class:'moi', href:profil ? '#compte' : '#profil', 'aria-label':t('moncompte') }, profil ? avatar(profil) : ic('pros')) : h('a', { class:'btn or entrer', href:'#connexion' }, t('entrer')));
+  $('compte').replaceChildren(user === undefined ? '' : user ? h('a', { class:'moi', href:profil ? '#compte' : '#profil', 'aria-label':t('moncompte') }, profil ? avatar(profil) : ic('pros')) : h('a', { class:'btn or entrer', href:'#connexion' }, t('cx_court')));
   pastille();
 }
 function rendre(garder) {
@@ -1567,17 +1661,21 @@ async function session(s) {
   if (user !== undefined && (user ? user.id : null) === id) return;   // simple renouvellement : ne rien effacer
   if (!s) { user = null; profil = null; admin = false; rendre(true); return; }
   user = s.user; const ok = await lireProfil();
-  const r = souvenir(); let suite;
+  let r = souvenir(), suite; const role = (user.user_metadata || {}).role;
+  if (!r && ok && !profil && (role === 'pro' || role === 'visiteur')) r = 'profil-' + role;   // inscription confirmée depuis un autre onglet
   if (ok && !profil) { if (/^profil-/.test(r)) aller(r); else { if (r) souvenir(r); aller(/^publier/.test(r) ? 'profil-pro' : 'profil'); } }
-  else if (r === 'profil-visiteur' && profil && (suite = souvenir(undefined, 'apres'))) aller(suite);
+  else if (/^profil-/.test(r) && profil && (suite = souvenir(undefined, 'apres'))) aller(suite);
   else if (r === 'profil-pro' && estPro() || r === 'profil-visiteur' && profil && profil.categorie) aller('accueil');
-  else if (r) aller(r); else { if (/access_token/.test(location.hash) || location.hash === '#connexion') history.replaceState(null, '', location.pathname); rendre(true); }
+  else if (r) aller(r); else { if (/access_token/.test(location.hash) || /^#(connexion|inscription)/.test(location.hash)) history.replaceState(null, '', location.pathname); rendre(true); }
 }
 const retourP = new URLSearchParams(location.search).get('paiement');
 if (retourP) { history.replaceState(null, '', location.pathname); souvenir('tableau-pubs'); }
+const lienKO = /[#&]error=/.test(location.hash);   // lien d'e-mail expiré
+if (lienKO) history.replaceState(null, '', location.pathname + '#connexion');
 rendre();
+if (lienKO) toast(t('ce_lien'));
 if (retourP) toast(t(retourP === 'ok' ? 'payok' : 'payko'));
-sb.auth.onAuthStateChange((ev, s) => { setTimeout(() => session(s), 0); });
+sb.auth.onAuthStateChange((ev, s) => { setTimeout(async () => { await session(s); if (ev === 'PASSWORD_RECOVERY') aller('motdepasse'); }, 0); });
 </script>
 </body>
 </html>
