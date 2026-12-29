@@ -222,6 +222,20 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 .etoiles{display:flex;gap:2px}.etoiles button{border:0;background:none;width:46px;height:46px;font-size:34px;line-height:1;color:#B9C4BF;padding:0}.etoiles button.on{color:#B07A12}
 .un-avis{padding:14px 0;border-bottom:1px solid var(--trait)}.un-avis .btn{margin-top:8px}
 .artv{display:flex;flex-direction:column;min-width:0}.artv .art{flex:1}.artv .btn{margin-top:12px;padding-inline:10px}
+.tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--trait);border-radius:8px;overflow:hidden;margin-top:20px;background:var(--trait);gap:1px}
+.tuiles a{background:#fff;padding:12px 14px;text-decoration:none;color:inherit;border-bottom:3px solid #fff;line-height:1.35}
+.tuiles a:hover{background:var(--lin)}.tuiles a[aria-current]{border-color:var(--terra);background:var(--lin)}
+.tuiles b{display:block;font-weight:600;font-size:15px}.tuiles i{font:700 26px/1.25 var(--titre);color:var(--teal);margin-inline-end:6px}.tuiles span{font-size:14px;color:var(--gris)}
+.tuiles a:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:900px){.tuiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tuiles a:last-child:nth-child(odd){grid-column:auto}.tuiles a:last-child:nth-child(3n+2){grid-column:span 2}}
+.cmd{padding:18px 0;border-bottom:1px solid var(--trait)}.cmd h3{font-size:19px}.cmd .infos{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px;font-size:15px}
+.st{display:inline-block;border-radius:5px;padding:2px 9px;font-size:14px;font-weight:500;background:var(--lin);color:var(--encre);margin-bottom:6px}
+.st.agir{background:var(--terra);color:#fff}.st.att{background:#FBE3B8;color:#4A3205}.st.ok{background:#D5EBDD;color:#0C4A2C}
+.faits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;font-size:15px}.faits span{display:block;font-size:13px;color:var(--gris)}
+.pt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--terra);font-size:13px;font-weight:700;padding:0 6px}
+#compte{position:relative}#compte .pt{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--terra);color:#fff;pointer-events:none}
+.feuille{border:1px solid var(--trait);border-radius:8px;padding:24px 20px;margin-top:20px}.feuille .duo{margin:18px 0;row-gap:14px}.feuille table{width:100%;border-collapse:collapse}.feuille td{padding:10px 0;border-top:1px solid var(--trait);vertical-align:top}.feuille td:last-child{text-align:end;font-weight:500}.feuille .tot td{font-size:21px;font-weight:700;color:var(--terra)}
+@media print{header,footer,.bas,.actions,.retour,#toast,.cachei{display:none!important}body{padding:0}.feuille{border:0;padding:0}}
 .vide{padding:34px 18px;text-align:center;background:var(--lin);border-radius:8px}
 .vide h3{margin-bottom:6px}.vide .btn{margin-top:16px}
 .plusde{text-align:center;margin-top:26px}
@@ -395,6 +409,85 @@ dzvoirann:["Voir mon annonce","عرض إعلاني","View my listing"],
 contacter:["Contacter le vendeur","تواصل مع البائع","Contact the seller"],
 lockct:["Inscrivez-vous pour contacter le vendeur","سجّل للتواصل مع البائع","Sign up to contact the seller"],
 nphotos:["photos","صور","photos"],
+tableau:["Tableau de bord du profil","لوحة تحكم الملف","Profile dashboard"],
+tabcourt:["Tableau de bord","لوحة التحكم","Dashboard"],
+tb_demandes:["Demandes et devis","الطلبات وعروض الأسعار","Requests and quotes"],
+tb_commandes:["Commandes","الطلبيات","Orders"],
+tb_publications:["Publications","المنشورات","Posts"],
+tb_pubs:["Publicités à la une","إعلانات الواجهة","Featured ads"],
+tb_achats:["Mes achats","مشترياتي","My purchases"],
+tb_admin:["Administration","الإدارة","Administration"],
+ts_demandes:["à traiter","للمعالجة","to handle"],
+ts_commandes:["en attente de paiement","في انتظار الدفع","awaiting payment"],
+ts_publications:["en ligne","منشورة","live"],
+ts_pubs:["en cours","جارية","running"],
+ts_achats:["en cours","جارية","in progress"],
+ts_admin:["publicités à valider","إعلانات للموافقة","ads to approve"],
+cs_demande:["Nouvelle demande","طلب جديد","New request"],
+cs_devis:["Devis envoyé, en attente du client","أُرسل العرض، في انتظار رد الزبون","Quote sent, awaiting the client"],
+cs_expire:["Devis expiré","عرض منتهي الصلاحية","Quote expired"],
+cs_acceptee:["Devis validé, en attente de paiement","تمت الموافقة، في انتظار الدفع","Quote approved, awaiting payment"],
+cs_payee:["Payée, à livrer","مدفوعة، في انتظار التسليم","Paid, to be delivered"],
+cs_livree:["Livrée","تم التسليم","Delivered"],
+cs_refusee:["Refusée par le vendeur","رفضها البائع","Declined by the seller"],
+cs_annulee:["Annulée","ملغاة","Cancelled"],
+cc_demande:["Envoyée, devis attendu","أُرسل، في انتظار العرض","Sent, awaiting a quote"],
+cc_devis:["Devis reçu, à valider","وصل العرض، للموافقة","Quote received, to approve"],
+dv_demander:["Demander un devis","اطلب عرض سعر","Request a quote"],
+dv_env:["Envoyer ma demande de devis","إرسال طلب العرض","Send my quote request"],
+dv_qte:["Quantité souhaitée","الكمية المطلوبة","Quantity wanted"],
+dv_msg:["Précisions : tailles, couleurs, livraison (facultatif)","تفاصيل: المقاسات، الألوان، التوصيل (اختياري)","Details: sizes, colours, delivery (optional)"],
+dv_ok:["Demande envoyée. Suivez-la dans votre tableau de bord.","تم إرسال الطلب. تابعه في لوحة التحكم.","Request sent. Follow it in your dashboard."],
+dv_min:["Quantité minimum :","الحد الأدنى للكمية:","Minimum quantity:"],
+dv_deja:["Vous avez déjà une demande en attente pour cette annonce.","لديك طلب معلّق لهذا الإعلان.","You already have a pending request for this listing."],
+dv_faire:["Préparer le devis","إعداد العرض","Prepare the quote"],
+dv_refaire:["Modifier le devis","تعديل العرض","Edit the quote"],
+dv_total:["Montant total en DA","المبلغ الإجمالي بالدينار","Total amount in DZD"],
+dv_delai:["Délai de livraison","أجل التسليم","Delivery time"],
+dv_delaiph:["7 jours","7 أيام","7 days"],
+dv_valable:["Devis valable jusqu'au","العرض صالح إلى غاية","Quote valid until"],
+dv_note:["Conditions ou message (facultatif)","الشروط أو رسالة (اختياري)","Terms or message (optional)"],
+dv_envoyer:["Envoyer le devis au client","إرسال العرض للزبون","Send the quote to the client"],
+dv_voir:["Voir le devis","عرض السعر","View the quote"],
+dv_mod:["Le vendeur a modifié ce devis. Relisez-le avant de valider.","عدّل البائع هذا العرض. راجعه قبل الموافقة.","The seller changed this quote. Read it again before approving."],
+ac_refuser:["Refuser la demande","رفض الطلب","Decline the request"],
+ac_annuler:["Annuler","إلغاء","Cancel"],
+ac_accepter:["Valider le devis","الموافقة على العرض","Approve the quote"],
+ac_payee:["Paiement reçu","تم استلام الدفع","Payment received"],
+ac_livree:["Commande livrée","تم تسليم الطلبية","Order delivered"],
+ac_sur:["Confirmer ?","تأكيد؟","Confirm?"],
+directp:["Le paiement se fait directement entre le client et le vendeur, sans passer par Souk Khyata.","يتم الدفع مباشرة بين الزبون والبائع، دون المرور عبر سوق الخياطة.","Payment is made directly between the client and the seller, not through Souk Khyata."],
+dv_num:["Devis n°","عرض سعر رقم","Quote no."],
+dv_vendeur:["Vendeur","البائع","Seller"],
+dv_client:["Client","الزبون","Client"],
+dv_art:["Article","المنتج","Item"],
+dv_qt:["Quantité","الكمية","Quantity"],
+dv_date:["Date du devis","تاريخ العرض","Quote date"],
+dv_etat:["Statut","الحالة","Status"],
+dv_imp:["Imprimer ou enregistrer en PDF","طباعة أو حفظ PDF","Print or save as PDF"],
+dv_unit:["Soit par pièce","أي للقطعة","Per piece"],
+toutst:["Tous les statuts","كل الحالات","All statuses"],
+demrecu:["demandes reçues au total","مجموع الطلبات الواردة","requests received in total"],
+riend:["Aucune demande pour le moment. Les clients vous demandent un devis depuis vos annonces.","لا توجد طلبات بعد. يطلب الزبائن عرض السعر من إعلاناتك.","No requests yet. Clients ask for a quote from your listings."],
+rienc:["Aucune commande pour le moment. Une commande apparaît ici quand un client valide votre devis.","لا توجد طلبيات بعد. تظهر الطلبية هنا عندما يوافق الزبون على عرضك.","No orders yet. An order appears here when a client approves your quote."],
+riena:["Vous n'avez encore demandé aucun devis. Ouvrez une annonce, puis « Demander un devis ».","لم تطلب أي عرض بعد. افتح إعلانًا ثم «اطلب عرض سعر».","You have not asked for a quote yet. Open a listing, then \"Request a quote\"."],
+rienu:["Aucune publicité pour le moment.","لا توجد إعلانات بعد.","No ads yet."],
+prog:["Programmée","مبرمجة","Scheduled"],
+progs:["Programmées, pas encore en ligne","مبرمجة، لم تُنشر بعد","Scheduled, not live yet"],
+enl:["En ligne","منشورة","Live"],
+progle:["En ligne le","تُنشر في","Live on"],
+pubquand:["Date de mise en ligne (facultatif)","تاريخ النشر (اختياري)","Go-live date (optional)"],
+pubquanda:["Laissez vide pour publier tout de suite.","اتركه فارغًا للنشر فورًا.","Leave empty to post right away."],
+dzprog:["Votre annonce est programmée","إعلانك مبرمج","Your listing is scheduled"],
+budget:["Budget","الميزانية","Budget"],
+periode:["Période","الفترة","Period"],
+vuesk:["Vues","المشاهدات","Views"],
+reste:["Se termine le","ينتهي في","Ends on"],
+finiele:["Terminée le","انتهى في","Ended on"],
+encours:["En cours","جارية","Running"],
+commele:["Commence le","يبدأ في","Starts on"],
+adefinir:["À définir","تُحدَّد لاحقًا","To be set"],
+jrest:["jours restants","أيام متبقية","days left"],
 stats:["Mes statistiques","إحصائياتي","My statistics"], marquec:["Marque","العلامة","Brand"],
 stpers:["Personnes ayant visité votre profil","أشخاص زاروا ملفك","People who visited your profile"],
 stvues:["Vues de vos annonces","مشاهدات إعلاناتك","Views of your listings"],
@@ -461,7 +554,7 @@ attirer:["Attirez plus de clients : publiez votre offre dans l'espace « À la u
 quietes:['Vous êtes…','أنت…','You are…'], jepro:['Je suis professionnel','أنا محترف','I am a professional'], jeprop:["Vendeur, atelier, prestataire, école, recruteur ou candidat : un profil avec photo et la publication de vos produits et annonces.",'بائع، ورشة، مقدّم خدمات، مدرسة، موظِّف أو طالب عمل: ملف مع صورة ونشر منتجاتك وإعلاناتك.','Seller, workshop, provider, school, recruiter or candidate: a profile with photo, and posting of your products and ads.'], jevis:['Je suis visiteur ou acheteur','أنا زائر أو مشترٍ','I am a visitor or buyer'], jevisp:['Vos coordonnées suffisent, sans photo, pour voir les vendeurs et les contacter.','معلومات الاتصال تكفي، دون صورة، لرؤية البائعين والتواصل معهم.','Your contact details are enough, no photo, to see sellers and contact them.'],
 modep:['Mode de paiement','طريقة الدفع','Payment method'], carte:['Carte CIB ou Edahabia, en ligne','بطاقة CIB أو الذهبية، عبر الإنترنت','CIB or Edahabia card, online'], autrep:["Autre moyen, à convenir avec l'administration",'طريقة أخرى بالاتفاق مع الإدارة','Other method, to be agreed with the administration'],
 carteaide:["Vous payez sur la page sécurisée de notre prestataire, après la validation. Souk Khyata ne voit jamais votre numéro de carte.",'تدفع في الصفحة الآمنة لمزود الدفع بعد الموافقة. سوق الخياطة لا يرى رقم بطاقتك أبدًا.','You pay on our provider’s secure page, after approval. Souk Khyata never sees your card number.'], cartebientot:["Le paiement par carte n'est pas encore activé. L'administration vous contactera pour le règlement.",'الدفع بالبطاقة غير مفعّل بعد. ستتواصل معك الإدارة بخصوص التسديد.','Card payment is not active yet. The administration will contact you about payment.'], cartetest:['Mode test : aucune somme réelle ne sera prélevée.','وضع تجريبي: لن يُخصم أي مبلغ حقيقي.','Test mode: no real money will be taken.'],
-st_acceptee:['Acceptée, à payer','مقبولة، في انتظار الدفع','Approved, to be paid'], accepter:['Valider la demande','الموافقة على الطلب','Approve request'], payer:['Payer par carte','ادفع بالبطاقة','Pay by card'], attpay:['Validées, en attente de paiement','مقبولة، في انتظار الدفع','Approved, awaiting payment'], parcarte:['payé par carte','مدفوع بالبطاقة','paid by card'], essai:['essai','تجربة','test'], payok:['Paiement reçu. Votre publicité sera en ligne dans un instant.','تم استلام الدفع. سيُنشر إعلانك بعد لحظات.','Payment received. Your ad will be live in a moment.'], payko:["Le paiement n'a pas abouti. Vous pouvez réessayer depuis « Mon compte ».",'لم يكتمل الدفع. يمكنك إعادة المحاولة من «حسابي».','The payment did not go through. You can try again from "My account".'], payerr:["La page de paiement ne s'ouvre pas pour le moment. Réessayez plus tard.",'تعذّر فتح صفحة الدفع حاليًا. حاول لاحقًا.','The payment page cannot be opened right now. Try again later.'],
+st_acceptee:['Acceptée, à payer','مقبولة، في انتظار الدفع','Approved, to be paid'], accepter:['Valider la demande','الموافقة على الطلب','Approve request'], payer:['Payer par carte','ادفع بالبطاقة','Pay by card'], attpay:['Validées, en attente de paiement','مقبولة، في انتظار الدفع','Approved, awaiting payment'], parcarte:['payé par carte','مدفوع بالبطاقة','paid by card'], essai:['essai','تجربة','test'], payok:['Paiement reçu. Votre publicité sera en ligne dans un instant.','تم استلام الدفع. سيُنشر إعلانك بعد لحظات.','Payment received. Your ad will be live in a moment.'], payko:["Le paiement n'a pas abouti. Vous pouvez réessayer depuis votre tableau de bord.",'لم يكتمل الدفع. يمكنك إعادة المحاولة من لوحة التحكم.','The payment did not go through. You can try again from your dashboard.'], payerr:["La page de paiement ne s'ouvre pas pour le moment. Réessayez plus tard.",'تعذّر فتح صفحة الدفع حاليًا. حاول لاحقًا.','The payment page cannot be opened right now. Try again later.'],
 alaune:['À la une','في الواجهة','Featured'], pub:['Publicité','إعلان ممول','Ad'], pause:['Pause','إيقاف','Pause'], lecture:['Défiler','تشغيل','Play'],
 libre:['Votre publicité ici','إعلانك هنا','Your ad here'], reserver:['Réserver cet emplacement','احجز هذه المساحة','Book this space'],
 uneh:['Annoncez à la une','أعلن في الواجهة','Advertise on the front page'], unep:["Quatre emplacements en haut de l'accueil et un espace promo dans DzBranding, vus par tous les visiteurs. Ce service est payant et ne fait pas partie de l'abonnement.",'أربع مساحات في أعلى الصفحة الرئيسية ومساحة عروض في DzBranding يراها كل الزوار. هذه الخدمة مدفوعة ومنفصلة عن الاشتراك.','Four spaces at the top of the home page and a promo space in DzBranding, seen by every visitor. This is a paid service, separate from the subscription.'],
@@ -469,7 +562,7 @@ choixe:["Choisissez l'emplacement",'اختر المساحة','Choose the space']
 duree:['Durée','المدة','Duration'], sem1:['1 semaine','أسبوع','1 week'], sem2:['2 semaines','أسبوعان','2 weeks'], sem4:['4 semaines','4 أسابيع','4 weeks'], sem8:['8 semaines','8 أسابيع','8 weeks'], total:['Total','المجموع','Total'],
 imgpub:['Image de la publicité','صورة الإعلان','Ad image'], imgaide:["Elle est recadrée au centre. Évitez d'y écrire du texte près des bords.",'تُقص الصورة من الوسط. تجنّب النص قرب الحواف.','It is cropped to the centre. Avoid text near the edges.'], titrepub:['Titre (70 caractères maximum)','العنوان (70 حرفًا كحد أقصى)','Title (70 characters maximum)'], textepub:['Texte court (facultatif)','نص قصير (اختياري)','Short text (optional)'],
 versou:['Au clic, ouvrir','عند النقر، افتح','On click, open'], monprof:['Mon profil','ملفي','My profile'], lienweb:['Un site ou une page web','موقع أو صفحة ويب','A website or page'], adresse:['Adresse du site','عنوان الموقع','Website address'], e_lien:["L'adresse doit commencer par https://",'يجب أن يبدأ العنوان بـ https://','The address must start with https://'],
-envdem:['Envoyer ma demande','إرسال الطلب','Send my request'], demok:['Demande envoyée. Elle sera vérifiée par l’administration, puis vous pourrez payer.','تم إرسال الطلب. ستراجعه الإدارة ثم يمكنك الدفع.','Request sent. The administration will review it, then you can pay.'], apresdem:["1. L'administration vérifie votre demande. 2. Vous payez depuis « Mon compte ». 3. Votre publicité est mise en ligne.",'١. تراجع الإدارة طلبك. ٢. تدفع من «حسابي». ٣. يُنشر إعلانك.','1. The administration reviews your request. 2. You pay from "My account". 3. Your ad goes live.'],
+envdem:['Envoyer ma demande','إرسال الطلب','Send my request'], demok:['Demande envoyée. Elle sera vérifiée par l’administration, puis vous pourrez payer.','تم إرسال الطلب. ستراجعه الإدارة ثم يمكنك الدفع.','Request sent. The administration will review it, then you can pay.'], apresdem:["1. L'administration vérifie votre demande. 2. Vous payez depuis votre tableau de bord. 3. Votre publicité est mise en ligne.",'١. تراجع الإدارة طلبك. ٢. تدفع من لوحة التحكم. ٣. يُنشر إعلانك.','1. The administration reviews your request. 2. You pay from your dashboard. 3. Your ad goes live.'],
 mespub:['Mes publicités à la une','إعلاناتي في الواجهة','My featured ads'], st_demande:['En attente de validation','في انتظار موافقة الإدارة','Awaiting approval'], st_active:['Programmée ou en ligne','مبرمجة أو منشورة','Scheduled or live'], st_refusee:['Refusée','مرفوضة','Declined'], st_arretee:['Arrêtée','متوقفة','Stopped'], st_finie:['Terminée','منتهية','Finished'],
 gestion:['Gérer « À la une »','إدارة الواجهة','Manage featured ads'], demrecues:['Demandes reçues','الطلبات الواردة','Requests received'], enligne:['En ligne ou programmées','منشورة أو مبرمجة','Live or scheduled'], passees:['Terminées, arrêtées ou refusées','منتهية أو متوقفة أو مرفوضة','Finished, stopped or declined'], tarifs:['Tarifs par semaine, en DA','الأسعار في الأسبوع بالدينار','Weekly prices, in DZD'], tarifsok:['Tarifs enregistrés','تم حفظ الأسعار','Prices saved'], enrtar:['Enregistrer les tarifs','حفظ الأسعار','Save prices'], tarvide:['Laissez vide pour afficher « Tarif sur demande ».','اتركه فارغًا لعرض «السعر عند الطلب».','Leave empty to show "Price on request".'],
 debut:['Début','البداية','Start'], montant:['Montant à payer (DA)','المبلغ المطلوب (دج)','Amount to pay (DZD)'], activer:['Déjà payé, mettre en ligne','مدفوع مسبقًا، انشر','Already paid, go live'], refuser:['Refuser','رفض','Decline'], arreter:['Arrêter','إيقاف','Stop'], aucune:['Rien pour le moment.','لا شيء حاليًا.','Nothing yet.'], fait:["C'est fait",'تم','Done'], encaisse:['Total encaissé','المبلغ المحصّل','Total received'],
@@ -584,11 +677,12 @@ function avatar(p) {
   e.append(u ? h('img', { src:u, alt:'', loading:'lazy' }) : (String(p && p.nom || '?').trim()[0] || '?').toUpperCase());
   return e;
 }
+const programmee = a => !!(a.publie_le && a.publie_le > aujourdhui());
 function carteAnnonce(a) {
   const ph = (a.photos || []).map(urlOK).filter(Boolean), [ti] = couper(a);
   return h('a', { class:'art', href:'#annonce-' + a.id },
     h('div', { class:'vue' }, ph.length ? h('img', { src:ph[0], alt:'', loading:'lazy' }) : ech(a.categorie), a.etat && ETAT[a.etat] && h('span', { class:'etat' }, L(ETAT[a.etat])), ph.length > 1 && h('span', { class:'nb' }, String(ph.length))),
-    h('b', null, ti), h('div', { class:'prix' }, prixDe(a)), h('div', { class:'gris petit' }, nomW(a.wilaya)));
+    programmee(a) && h('span', { class:'st att', style:'margin-top:6px' }, t('prog')), h('b', null, ti), h('div', { class:'prix' }, prixDe(a)), h('div', { class:'gris petit' }, nomW(a.wilaya)));
 }
 function cartePers(p) {
   return h('a', { class:'pers', href:'#membre-' + p.id }, avatar(p),
@@ -774,6 +868,7 @@ P.accueil = v => {
 /* ---------- À la une ---------- */
 const formatDe = e => e === 'promo' ? 'promo' : e.startsWith('grand') ? 'grand' : 'moyen';
 const RATIO = { grand:2, moyen:10 / 7, promo:5 / 4 };
+const pubsVues = new Set(), oeil = new IntersectionObserver(l => l.forEach(x => { if (!x.isIntersecting) return; oeil.unobserve(x.target); const id = x.target.dataset.pub; if (!pubsVues.has(id)) { pubsVues.add(id); compterVue('pub', id); } }), { threshold:.6 });
 function cartePub(p) {
   const web = p.lien && /^https?:\/\//i.test(p.lien) ? p.lien : null;
   return h('a', { class:'pub', href:p.annonce_id ? '#annonce-' + p.annonce_id : web || '#membre-' + p.auteur_id, target:!p.annonce_id && web ? '_blank' : null, rel:web ? 'noopener sponsored' : null },
@@ -792,6 +887,7 @@ function lancerPubs(sec, boites, b, libelle, siLibre) {
       if (!l.length) { boite.append(siLibre()); return; }
       const piste = h('div', { class:'piste' }, l.map(cartePub)), pts = h('div', { class:'pts', 'aria-hidden':'true' }, l.map((x, i) => h('i', { class:i ? null : 'on' })));
       boite.append(piste, h('span', { class:'sig' }, t('pub')));
+      [...piste.children].forEach((x, i) => { x.dataset.pub = l[i].id; oeil.observe(x); });
       if (l.length < 2) return;
       boite.append(pts);
       const o = { i:0, attend:0 };
@@ -894,7 +990,7 @@ P.une = async (v, arg) => {
       if (e1) throw e1;
       const { error } = await sb.from('publicites').insert({ auteur_id:user.id, mode_paiement:F.mode, emplacement:F.emplacement, semaines:+F.semaines, remise:F.emplacement === 'promo' && F.remise ? +F.remise : null, titre:F.titre.trim(), texte:(F.texte || '').trim() || null, image_url:sb.storage.from('publicites').getPublicUrl(ch).data.publicUrl, lien:F.vers === 'web' ? F.lien.trim() : null, annonce_id:['web','profil'].includes(F.vers) ? null : F.vers });
       if (error) throw error;
-      fermerForm(); toast(t('demok')); aller('compte');
+      fermerForm(); toast(t('demok')); aller('tableau-pubs');
     } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = t('envdem'); }
   };
 };
@@ -903,7 +999,7 @@ P.une = async (v, arg) => {
 P.gestion = async v => {
   if (!reserve('gestion')) return;
   if (!admin) { v.append(h('div', { class:'w' }, retour(), vide(t('introuvable')))); return; }
-  const w = h('div', { class:'w etroit' }), moi = tour, jour = aujourdhui(); v.append(bandeau(t('gestion')), w);
+  const w = h('div', { class:'w etroit' }), moi = tour, jour = aujourdhui(); v.append(bandeau(t('gestion')), w); w.append(h('button', { class:'retour', onclick:() => aller('tableau') }, ic('retour'), t('tabcourt')));
   const [P0, T, R] = await Promise.all([sb.from('publicites').select('*').order('created_at', { ascending:false }), sb.from('tarifs_une').select('*'), sb.from('paiements_une').select('*')]);
   if (moi !== tour) return;
   if (P0.error) { w.append(h('p', { class:'err' }, msgErr(P0.error))); return; }
@@ -918,7 +1014,7 @@ P.gestion = async v => {
       const d = h('input', { type:'date', value:p.debut && p.debut > jour ? p.debut : jour, min:jour }), mt = h('input', { inputmode:'numeric', dir:'ltr', value:p.montant_du ? String(p.montant_du) : prix[p.emplacement] ? String(prix[p.emplacement] * p.semaines) : '' }), e = h('p', { class:'err' });
       c.append(h('div', { class:'large' }, m && contacts(m, p.titre), h('div', { class:'duo' }, champ(t('debut'), d), champ(t('montant'), mt)), e, h('div', { class:'actions' },
         p.statut === 'demande' && h('button', { class:'btn', onclick:() => { const n = lire(); if (n) agir(p, { statut:'acceptee', montant_du:n, debut:d.value }); } }, t('accepter')),
-        h('button', { class:'btn clair', onclick:async ev => { const n = lire(); if (!n) return; ev.target.disabled = true; const { error } = await sb.from('paiements_une').upsert({ publicite_id:p.id, montant_da:n }); if (error) { e.textContent = msgErr(error); ev.target.disabled = false; return; } agir(p, { statut:'active', debut:d.value, fin:plusJours(d.value, 7 * p.semaines - 1) }); } }, t('activer')),
+        h('button', { class:'btn clair', onclick:async ev => { const n = lire(); if (!n) return; ev.target.disabled = true; const { error } = await sb.from('paiements_une').upsert({ publicite_id:p.id, montant_da:n }); if (error) { e.textContent = msgErr(error); ev.target.disabled = false; return; } agir(p, { statut:'active', montant_du:n, debut:d.value, fin:plusJours(d.value, 7 * p.semaines - 1) }); } }, t('activer')),
         h('button', { class:'btn danger', onclick:() => agir(p, { statut:'refusee' }) }, t('refuser')))));
     } else if (p.statut === 'active' && p.fin >= jour) c.append(h('div', { class:'large' }, h('button', { class:'btn danger', onclick:() => agir(p, { statut:'arretee' }) }, t('arreter'))));
     else c.append(h('div', { class:'large gris petit' }, t(p.statut === 'active' ? 'st_finie' : 'st_' + p.statut)));
@@ -977,14 +1073,14 @@ P.annonce = async (v, id) => {
   if (!inscrit()) { bas.append(h('div', { class:'serrure' }, h('h3', null, t('lockct')), h('p', { class:'gris' }, t('lockp')), h('button', { class:'btn', onclick:() => contacter(a.id) }, t('contacter')))); return; }
   if (a.vendeur_id === user.id) { bas.append(h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => aller('modifier-' + a.id) }, t('editer')), btnSuppr(() => supprAnnonce(a)))); return; }
   const [{ data:p }, C] = await Promise.all([sb.from('profiles').select(PCOL).eq('id', a.vendeur_id).maybeSingle(), a.categorie === 'dzbranding' ? sb.from('contacts_annonce').select('*').eq('annonce_id', a.id).maybeSingle() : {}]);
-  if (moi === tour && p) bas.append(cartePers(p), contacts(C.data ? { ...p, telephone:C.data.telephone, whatsapp:C.data.whatsapp } : p, ti), h('p', { style:'margin-top:14px' }, h('a', { href:'#membre-' + p.id }, t('avisvoir'))));
+  if (moi === tour && p) bas.append(cartePers(p), contacts(C.data ? { ...p, telephone:C.data.telephone, whatsapp:C.data.whatsapp } : p, ti), h('p', { style:'margin-top:14px' }, h('a', { href:'#membre-' + p.id }, t('avisvoir'))), blocDevis(a));
 };
 async function supprAnnonce(a) {
   const { error } = await sb.from('annonces').delete().eq('id', a.id);
   if (error) { toast(msgErr(error)); return; }
   const f = (a.photos || []).map(u => decodeURIComponent(String(u).split('/annonces-photos/')[1] || '')).filter(Boolean);
   if (f.length) sb.storage.from('annonces-photos').remove(f);
-  toast(t('oksup')); aller('compte');
+  toast(t('oksup')); aller('tableau-publications');
 }
 
 P.membre = async (v, id) => {
@@ -1011,7 +1107,8 @@ P.membre = async (v, id) => {
 /* Confirmation après une annonce en gros : le vendeur peut enchaîner */
 P.publie = (v, id) => {
   if (!reserve('compte')) return;
-  v.append(bandeau('DzBranding'), h('div', { class:'w etroit', style:'padding-top:30px' }, h('h2', null, t('dzok')), h('div', { class:'actions' }, h('button', { class:'btn', onclick:() => aller('publier-gros') }, t('dzautre')), h('button', { class:'btn teal', onclick:() => aller('annonce-' + id) }, t('dzvoirann')), h('button', { class:'btn clair', onclick:() => aller('compte') }, t('moncompte')))));
+  const prog = id.startsWith('prog.'); id = id.replace('prog.', '');
+  v.append(bandeau('DzBranding'), h('div', { class:'w etroit', style:'padding-top:30px' }, h('h2', null, t(prog ? 'dzprog' : 'dzok')), h('div', { class:'actions' }, h('button', { class:'btn', onclick:() => aller('publier-gros') }, t('dzautre')), h('button', { class:'btn teal', onclick:() => aller('annonce-' + id) }, t('dzvoirann')), h('button', { class:'btn clair', onclick:() => aller('tableau-publications') }, t('tabcourt')))));
   v.firstChild.style.background = '#470B24';
 };
 
@@ -1145,7 +1242,7 @@ function formAnnonce(v, a, gros) {
   if (gros) v.firstChild.style.background = '#470B24';
   const w = h('div', { class:'w etroit' }); v.append(w);
   if (profil.categorie === 'visiteur') { const x = vide(t('visno'), '', t('completer'), 'profil-pro'); x.querySelector('button').onclick = () => { souvenir(location.hash.slice(1)); aller('profil-pro'); }; w.append(x); return; }
-  ouvrirForm('annonce' + (a ? a.id : gros ? '-gros' : ''), () => { if (!a) return { ph:[], cat:gros ? 'dzbranding' : catDe(profil.categorie) && profil.categorie !== 'emploi' ? profil.categorie : '', wilaya:profil.wilaya || '', ...(gros ? { tel:profil.telephone || '', wa:profil.whatsapp || '', ...dernierGros } : {}) }; const [ti, tx] = couper(a); return { ph:(a.photos || []).slice(), titre:ti, desc:tx, cat:a.categorie, wilaya:a.wilaya, etat:a.etat || '', prix:a.prix_da ? String(a.prix_da) : '', rayon:a.rayon || '', qmin:a.quantite_min ? String(a.quantite_min) : '', marque:a.marque || '', livraison:a.livraison || '', tel:(a.contact || profil).telephone || '', wa:(a.contact || profil).whatsapp || '' }; });
+  ouvrirForm('annonce' + (a ? a.id : gros ? '-gros' : ''), () => { if (!a) return { ph:[], cat:gros ? 'dzbranding' : catDe(profil.categorie) && profil.categorie !== 'emploi' ? profil.categorie : '', wilaya:profil.wilaya || '', ...(gros ? { tel:profil.telephone || '', wa:profil.whatsapp || '', ...dernierGros } : {}) }; const [ti, tx] = couper(a); return { ph:(a.photos || []).slice(), titre:ti, desc:tx, cat:a.categorie, wilaya:a.wilaya, etat:a.etat || '', prix:a.prix_da ? String(a.prix_da) : '', rayon:a.rayon || '', qmin:a.quantite_min ? String(a.quantite_min) : '', marque:a.marque || '', livraison:a.livraison || '', publie:programmee(a) ? a.publie_le : '', tel:(a.contact || profil).telephone || '', wa:(a.contact || profil).whatsapp || '' }; });
   const err = h('p', { class:'err', role:'alert' }), ia = h('p', { class:'gris petit', role:'status', style:'margin-top:8px' }), mini = h('div', { class:'mini' }), nb = h('span', { class:'gris petit' });
   const G = F;   // le formulaire ouvert, même si on quitte la page pendant l'analyse
   const dess = () => { nb.textContent = G.ph.length + ' / ' + MAXP; mini.replaceChildren(...G.ph.map((f, i) => h('div', null, h('img', { src:typeof f === 'string' ? urlOK(f) : (f.vue = f.vue || URL.createObjectURL(f)), alt:'' }), h('button', { type:'button', 'aria-label':t('retirer'), onclick:() => { G.ph.splice(i, 1); dess(); } }, '✕')))); };
@@ -1174,6 +1271,7 @@ function formAnnonce(v, a, gros) {
     champ(t('livr'), saisie('livraison', { maxlength:160, placeholder:t('livrph') })), blocPh, err, b);
   else w.append(blocPh, champ(t('titre'), iT), champ(t('cat'), iC), champ(t('desc'), iD, t('astuce')),
     h('div', { class:'duo' }, champ(t('wilaya'), liste('wilaya', optW(t('choisir')))), champ(t('prix'), prix)), champ(t('etat'), liste('etat', options(ETAT, t('nonprec')))), err, b);
+  if (!a || programmee(a)) { const dem = plusJours(aujourdhui(), 1); err.before(champ(t('pubquand'), h('input', { type:'date', min:dem, value:F.publie || '', oninput:e => { F.publie = e.target.value; } }), t('pubquanda'))); }
   b.onclick = async () => {
     err.textContent = (G.ph.length ? '' : t('e_profil') + t('photos') + '. ') + manque(gros ? [['rayon', t('rayon')], ['marque', t('marque')], ['titre', t('colnom')], ['desc', t('desc')], ['qmin', t('qmin')], ['wilaya', t('wilaya')], ['tel', t('cttel')], ['livraison', t('livr')]] : [['titre', t('titre')], ['cat', t('cat')], ['desc', t('desc')], ['wilaya', t('wilaya')]]);
     if (err.textContent) return;
@@ -1188,6 +1286,7 @@ function formAnnonce(v, a, gros) {
       }
       const ligne = { categorie:G.cat, prix_da:G.prix ? parseInt(G.prix, 10) : 0, wilaya:G.wilaya, description:G.titre.trim().replace(/\s*\n\s*/g, ' ') + '\n' + G.desc.trim(), photos:urls };
       if (gros) { ligne.rayon = G.rayon; ligne.quantite_min = +G.qmin || 1; ligne.marque = G.marque.trim(); ligne.livraison = G.livraison.trim(); }
+      if (!a || programmee(a)) ligne.publie_le = G.publie || null;
       if (G.etat || a) ligne.etat = G.etat || null;
       const id = a ? a.id : G.idc;   // idc : annonce déjà créée si l'enregistrement du contact a échoué
       const { data:cree, error } = id ? await sb.from('annonces').update(ligne).eq('id', id) : await sb.from('annonces').insert({ vendeur_id:user.id, ...ligne }).select('id').single();
@@ -1196,9 +1295,9 @@ function formAnnonce(v, a, gros) {
         const c = { annonce_id:id || (G.idc = cree.id), telephone:G.tel.trim(), whatsapp:(G.wa || '').trim() || null }, { error:e2 } = await sb.from('contacts_annonce').upsert(c);
         if (e2) throw e2;
         dernierGros = { marque:G.marque, livraison:G.livraison, tel:G.tel, wa:G.wa, wilaya:G.wilaya };
-        if (!a) { fermerForm(); toast(t('okpub')); aller('publie-' + c.annonce_id); return; }
+        if (!a) { fermerForm(); toast(t('okpub')); aller('publie-' + (programmee(ligne) ? 'prog.' : '') + c.annonce_id); return; }
       }
-      fermerForm(); toast(t(a ? 'okmod' : 'okpub')); aller(a ? 'annonce-' + a.id : 'compte');
+      fermerForm(); toast(t(a ? 'okmod' : 'okpub')); aller(a ? 'annonce-' + a.id : 'tableau-publications');
     } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = t(a ? 'enrmod' : 'publiera'); }
   };
 }
@@ -1239,24 +1338,134 @@ async function payerUne(p, b) {
 }
 
 /* ---------- Mon compte ---------- */
-P.compte = async v => {
+P.compte = v => {
   if (!reserve('compte')) return;
-  const moi = tour, w = h('div', { class:'w etroit' }), an = h('div'), jo = h('div'), st = h('div');
+  const w = h('div', { class:'w etroit' }), st = h('div'), moi = tour;
   v.append(bandeau(t('moncompte')), w);
-  w.append(h('div', { class:'phav' }, avatar(profil), h('div', null, h('h2', null, profil.nom), h('p', { class:'gris' }, [L(STATUT[profil.statut_pro]), nomC(profil.categorie)].filter(Boolean).join(', ')), profil.categorie && profil.categorie !== 'visiteur' && h('a', { href:'#membre-' + user.id }, t('voirprofil')))),
-    estPro() ? avisUne() : avisCategorie(),
-    h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => aller('profil') }, t('modifier')), h('button', { class:'btn', onclick:() => aller('publier') }, t('publier')), h('button', { class:'btn or', onclick:() => aller('une') }, t('uneh')), admin && h('button', { class:'btn clair', onclick:() => aller('gestion') }, t('gestion'))),
-    st, h('h2', { style:'margin-top:34px' }, t('mesann')), an, jo,
+  w.append(h('div', { class:'phav' }, avatar(profil), h('div', null, h('h2', null, profil.nom), h('p', { class:'gris' }, [L(STATUT[profil.statut_pro]), nomC(profil.categorie)].filter(Boolean).join(', ')), estPro() && h('a', { href:'#membre-' + user.id }, t('voirprofil')))),
+    h('div', { class:'actions' }, h('button', { class:'btn', style:'flex-basis:100%', onclick:() => aller('tableau') }, t('tableau') + ' ', ...(aFaire ? [h('span', { class:'pt' }, String(aFaire))] : [])), h('button', { class:'btn teal', onclick:() => aller('profil') }, t('modifier')), ...(profil.categorie === 'visiteur' ? [] : [h('button', { class:'btn or', onclick:() => aller('publier') }, t('publier'))])),
+    estPro() ? avisUne() : avisCategorie(), st,
     h('button', { class:'btn clair plein', style:'margin-top:36px', onclick:async () => { await sb.auth.signOut(); aller('accueil'); } }, t('deco')));
-  const [A, J, U, R] = await Promise.all([sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), estPro() ? sb.rpc('mes_vues') : {}]);
+  if (estPro()) sb.rpc('mes_vues').then(({ data }) => blocStats(data || [])).then(x => { if (moi === tour) st.append(x); });
+};
+
+/* ---------- Tableau de bord : devis, commandes, publications, publicités ---------- */
+let aFaire = 0;
+const dav = n => Number(n || 0).toLocaleString('fr-DZ') + ' ' + t('da');
+const expire = c => c.statut === 'devis' && c.valable < aujourdhui();
+const aTraiter = c => c.vendeur_id === user.id ? c.statut === 'demande' : c.statut === 'devis' && !expire(c);
+function pastille() {
+  const e = $('compte'), x = e.querySelector('.pt'); if (x) x.remove();
+  if (user && profil && aFaire) e.append(h('span', { class:'pt', 'aria-label':aFaire + ' ' + t('ts_demandes') }, String(aFaire)));
+}
+/* Bouton à confirmer par un second appui */
+function btnSur(texte, cls, action) {
+  const b = h('button', { class:'btn ' + cls, type:'button' }, texte);
+  b.onclick = async () => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = t('ac_sur'); setTimeout(() => { delete b.dataset.ok; b.textContent = texte; }, 5000); return; } b.disabled = true; await action(); b.disabled = false; };
+  return b;
+}
+async function avancer(c, action, x) {
+  const { error } = await sb.rpc('avancer_commande', { p_id:c.id, p_action:action, ...x });
+  if (error) { toast(/devis_modifie/.test(error.message) ? t('dv_mod') : msgErr(error)); if (/devis_modifie|etape/.test(error.message)) rendre(true); return false; }
+  toast(t('fait')); rendre(true); return true;
+}
+function blocDevis(a) {
+  const s = h('section', { style:'margin-top:26px' }), min = a.quantite_min || 1;
+  const q = h('input', { inputmode:'numeric', maxlength:7, dir:'ltr', value:String(min), oninput:e => { e.target.value = chiffres(e.target.value).replace(/\D/g, ''); } }), m = h('textarea', { rows:3, maxlength:600 }), err = h('p', { class:'err', role:'alert' });
+  s.append(h('h2', null, t('dv_demander')), champ(t('dv_qte'), q, min > 1 ? t('dv_min') + ' ' + min.toLocaleString('fr-DZ') : null), champ(t('dv_msg'), m), err, h('button', { class:'btn teal plein', style:'margin-top:14px', onclick:async ev => {
+    if (+q.value < min) { err.textContent = t('dv_min') + ' ' + min.toLocaleString('fr-DZ'); return; }
+    const b = ev.target; b.disabled = true; err.textContent = '';
+    const { error } = await sb.rpc('demander_devis', { p_annonce:a.id, p_quantite:+q.value, p_message:m.value.trim() || null });
+    b.disabled = false;
+    if (error) { err.textContent = /deja/.test(error.message) ? t('dv_deja') : msgErr(error); return; }
+    toast(t('dv_ok')); aller('tableau-achats');
+  } }, t('dv_env')));
+  return s;
+}
+function formDevis(c, prix) {
+  const j = aujourdhui(), mt = h('input', { inputmode:'numeric', maxlength:9, dir:'ltr', value:String(c.montant_da || (prix ? prix * c.quantite : '')), oninput:e => { e.target.value = chiffres(e.target.value).replace(/\D/g, ''); } });
+  const de = h('input', { maxlength:100, value:c.delai || '', placeholder:t('dv_delaiph') }), va = h('input', { type:'date', min:j, value:c.valable && c.valable >= j ? c.valable : plusJours(j, 15) }), no = h('textarea', { rows:3, maxlength:600, value:c.note || '' }), err = h('p', { class:'err', role:'alert' });
+  return h('div', null, h('div', { class:'duo' }, champ(t('dv_total'), mt), champ(t('dv_delai'), de)), champ(t('dv_valable'), va), champ(t('dv_note'), no), err, h('button', { class:'btn plein', style:'margin-top:14px', onclick:async ev => {
+    if (!+mt.value || !va.value || va.value < j) { err.textContent = t('e_profil') + t('dv_total') + ', ' + t('dv_valable') + '.'; return; }
+    const b = ev.target; b.disabled = true; await avancer(c, 'devis', { p_montant:+mt.value, p_delai:de.value, p_note:no.value, p_valable:va.value }); b.disabled = false;
+  } }, t('dv_envoyer')));
+}
+function carteCommande(c, autre, prix) {
+  const vend = c.vendeur_id === user.id, x = expire(c), s = x ? 'expire' : c.statut, cle = !vend && (s === 'demande' || s === 'devis') ? 'cc_' + s : 'cs_' + s;
+  const ton = aTraiter(c) || vend && s === 'payee' ? 'agir' : ['devis', 'demande', 'acceptee', 'payee'].includes(s) ? 'att' : s === 'livree' ? 'ok' : '', act = h('div', { class:'actions' }), zone = h('div');
+  const ouvrir = k => h('button', { class:'btn' + (k === 'dv_faire' ? '' : ' clair'), onclick:ev => { ev.target.remove(); zone.append(formDevis(c, prix)); } }, t(k));
+  if (vend) {
+    if (s === 'demande') act.append(ouvrir('dv_faire'), btnSur(t('ac_refuser'), 'danger', () => avancer(c, 'refuser')));
+    if (c.statut === 'devis') act.append(ouvrir('dv_refaire'));
+    if (s === 'acceptee') act.append(btnSur(t('ac_payee'), '', () => avancer(c, 'payee')), btnSur(t('ac_annuler'), 'danger', () => avancer(c, 'annuler')));
+    if (s === 'payee') act.append(btnSur(t('ac_livree'), '', () => avancer(c, 'livree')));
+  } else {
+    if (s === 'devis') act.append(btnSur(t('ac_accepter') + ' (' + dav(c.montant_da) + ')', '', () => avancer(c, 'accepter', { p_montant:c.montant_da })));
+    if (['demande', 'devis', 'acceptee'].includes(c.statut)) act.append(btnSur(t('ac_annuler'), 'danger', () => avancer(c, 'annuler')));
+  }
+  if (c.montant_da) act.append(h('button', { class:'btn clair', onclick:() => aller('devis-' + c.id) }, t('dv_voir')));
+  if (autre && autre.whatsapp && !['refusee', 'annulee'].includes(s)) act.append(h('a', { class:'btn teal', target:'_blank', rel:'noopener', href:'https://wa.me/' + numWA(autre.whatsapp) + '?text=' + encodeURIComponent(t('wamsg') + c.titre) }, 'WhatsApp'));
+  return h('article', { class:'cmd' }, h('span', { class:'st ' + ton }, t(cle)), h('h3', null, c.annonce_id ? h('a', { href:'#annonce-' + c.annonce_id, style:'color:inherit;text-decoration:none' }, c.titre) : c.titre),
+    h('div', { class:'infos' }, autre && h('a', { href:'#membre-' + autre.id }, autre.nom), h('span', null, c.quantite.toLocaleString('fr-DZ') + ' ' + t('pieces')), c.montant_da && h('b', { style:'color:var(--terra)' }, dav(c.montant_da)), h('span', { class:'gris' }, 'n° ' + c.numero + ', ' + dateL(c.created_at.slice(0, 10))), c.statut === 'devis' && h('span', { class:'gris' }, t('dv_valable') + ' ' + dateL(c.valable))),
+    c.message && h('p', { class:'texte', style:'margin-top:8px' }, c.message), s === 'acceptee' && h('p', { class:'gris petit', style:'margin-top:8px' }, t('directp')), act, zone);
+}
+let filtreCmd = '';
+P.tableau = async (v, arg) => {
+  if (!reserve('tableau' + (arg ? '-' + arg : ''))) return;
+  const moi = tour, w = h('div', { class:'w etroit' }), pub = profil.categorie !== 'visiteur';
+  v.append(bandeau(t('tableau'), profil.nom), w); w.append(h('p', { class:'gris', style:'margin-top:20px' }, t('charge')));
+  const [C, A, U, V, J, G] = await Promise.all([sb.from('commandes').select('*').order('created_at', { ascending:false }), sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.rpc('mes_vues'), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), admin ? sb.from('publicites').select('id').eq('statut', 'demande') : { data:[] }]);
   if (moi !== tour) return;
-  const V = R.data || [], vuesDe = id => { const x = V.find(y => y.cible === id); return x ? x.vues : 0; };
-  if (estPro()) blocStats(V).then(x => st.append(x));
-  if (A.error) an.append(h('p', { class:'err' }, msgErr(A.error)));
-  else if (!A.data.length) an.append(h('p', { class:'gris', style:'margin-top:8px' }, t('rienpub')));
-  else an.append(...A.data.map(a => { const u = urlOK((a.photos || [])[0]); return h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, u ? h('img', { src:u, alt:'' }) : ech(a.categorie)), h('span', null, h('a', { href:'#annonce-' + a.id, style:'color:inherit;font-weight:500;text-decoration:none' }, couper(a)[0]), h('div', { class:'prix' }, prixDe(a)), estPro() && h('div', { class:'gris petit' }, Number(vuesDe(a.id)).toLocaleString('fr-DZ') + ' ' + t('nvues'))), h('button', { class:'btn clair', onclick:() => aller('modifier-' + a.id) }, t('editer'))); }));
-  if (U.data && U.data.length) jo.append(h('h2', { style:'margin-top:34px' }, t('mespub')), ...U.data.map(p => h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, h('img', { src:urlOK(p.image_url), alt:'' })), h('span', null, h('b', { style:'font-weight:500' }, p.titre), h('div', { class:'gris petit' }, L(EMPLT[p.emplacement]) + ', ' + t(p.statut === 'active' && p.fin < aujourdhui() ? 'st_finie' : 'st_' + p.statut) + (p.debut ? ', ' + dateL(p.debut) + ' – ' + dateL(p.fin) : ''))), ...(p.statut === 'acceptee' && p.mode_paiement === 'carte' ? [h('button', { class:'btn', onclick:ev => payerUne(p, ev.target) }, t('payer') + ' (' + (p.montant_du || 0).toLocaleString('fr-DZ') + ' ' + t('da') + ')')] : p.statut === 'demande' ? [btnSuppr(async () => { const { error } = await sb.from('publicites').delete().eq('id', p.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); })] : []))));
-  if (J.data && J.data.length) jo.append(h('h2', { style:'margin-top:34px' }, t('mesjob')), ...J.data.map(j => h('div', { class:'mes' }, h('span', null, h('b', { style:'font-weight:500' }, j.titre), h('div', { class:'gris petit' }, t(j.type === 'offre' ? 'uneoffre' : 'unedemande') + ', ' + nomW(j.wilaya))), btnSuppr(async () => { if (j.cv_path) await sb.storage.from('cv').remove([j.cv_path]); const { error } = await sb.from('emplois').delete().eq('id', j.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); }))));
+  w.replaceChildren();
+  const ko = [C, A, U].find(x => x.error); if (ko) { w.append(h('p', { class:'err' }, msgErr(ko.error))); return; }
+  const recues = C.data.filter(c => c.vendeur_id === user.id), achats = C.data.filter(c => c.client_id === user.id), dem = recues.filter(c => ['demande', 'devis', 'refusee', 'annulee'].includes(c.statut)), cmd = recues.filter(c => ['acceptee', 'payee', 'livree'].includes(c.statut));
+  const vues = id => Number(((V.data || []).find(x => x.cible === id) || {}).vues || 0), jour = aujourdhui(), enCours = p => p.statut === 'active' && p.debut <= jour && p.fin >= jour;
+  aFaire = C.data.filter(aTraiter).length; pastille();
+  const nb = { demandes:recues.filter(aTraiter).length, commandes:cmd.filter(c => c.statut === 'acceptee').length, publications:A.data.filter(a => a.statut === 'active' && !programmee(a)).length, pubs:U.data.filter(enCours).length, achats:achats.filter(c => ['demande', 'devis', 'acceptee', 'payee'].includes(c.statut)).length };
+  const cles = pub ? Object.keys(nb) : ['achats']; if (!cles.includes(arg)) arg = pub ? 'demandes' : 'achats';
+  if (cles.length > 1 || admin) w.append(h('nav', { class:'tuiles', 'aria-label':t('tableau') }, cles.map(k => h('a', { href:'#tableau-' + k, 'aria-current':k === arg ? 'page' : null }, h('b', null, t('tb_' + k)), h('i', null, String(nb[k])), h('span', null, t('ts_' + k)))), admin && h('a', { href:'#gestion' }, h('b', null, t('tb_admin')), h('i', null, String((G.data || []).length)), h('span', null, t('ts_admin')))));
+  const titre = k => h('h2', { style:'margin-top:30px' }, t(k)), rien = k => h('p', { class:'gris', style:'margin-top:10px' }, t(k));
+  if (['demandes', 'commandes', 'achats'].includes(arg)) {
+    const tout = arg === 'demandes' ? dem : arg === 'commandes' ? cmd : achats, ids = [...new Set(tout.map(c => arg === 'achats' ? c.vendeur_id : c.client_id))];
+    const { data:gens } = ids.length ? await sb.from('profiles').select(PCOL).in('id', ids) : { data:[] }; if (moi !== tour) return;
+    const qui = Object.fromEntries((gens || []).map(p => [p.id, p])), px = Object.fromEntries(A.data.map(a => [a.id, a.prix_da])), stDe = c => expire(c) ? 'expire' : c.statut, sts = [...new Set(tout.map(stDe))];
+    if (!sts.includes(filtreCmd)) filtreCmd = '';
+    w.append(titre('tb_' + arg)); if (arg === 'demandes' && recues.length) w.append(h('p', { class:'gris' }, recues.length + ' ' + t('demrecu')));
+    if (sts.length > 1) w.append(h('div', { class:'choix', style:'margin-top:14px' }, ['', ...sts].map(k => h('button', { type:'button', 'aria-pressed':String(filtreCmd === k), onclick:() => { filtreCmd = k; rendre(true); } }, (k ? t(arg === 'achats' && ['demande', 'devis'].includes(k) ? 'cc_' + k : 'cs_' + k) : t('toutst')) + ' (' + (k ? tout.filter(c => stDe(c) === k).length : tout.length) + ')'))));
+    const l = tout.filter(c => !filtreCmd || stDe(c) === filtreCmd);
+    w.append(...(l.length ? l.map(c => carteCommande(c, qui[arg === 'achats' ? c.vendeur_id : c.client_id], px[c.annonce_id])) : [rien({ demandes:'riend', commandes:'rienc', achats:'riena' }[arg])]));
+  }
+  if (arg === 'publications') {
+    const ligne = a => { const u = urlOK((a.photos || [])[0]); return h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, u ? h('img', { src:u, alt:'' }) : ech(a.categorie)), h('span', null, h('a', { href:'#annonce-' + a.id, style:'color:inherit;font-weight:500;text-decoration:none' }, couper(a)[0]), h('div', { class:'prix' }, prixDe(a)), h('div', { class:'gris petit' }, programmee(a) ? t('progle') + ' ' + dateL(a.publie_le) : vues(a.id).toLocaleString('fr-DZ') + ' ' + t('nvues'))), h('button', { class:'btn clair', onclick:() => aller('modifier-' + a.id) }, t('editer'))); };
+    const prog = A.data.filter(programmee), enl = A.data.filter(a => !programmee(a));
+    w.append(h('div', { class:'actions' }, h('button', { class:'btn', style:'flex:0 1 auto', onclick:() => aller('publier') }, t('publier'))), titre('enl'), ...(enl.length ? enl.map(ligne) : [rien('rienpub')]));
+    if (prog.length) w.append(titre('progs'), ...prog.map(ligne));
+    if (J.data && J.data.length) w.append(titre('mesjob'), ...J.data.map(j => h('div', { class:'mes' }, h('span', null, h('b', { style:'font-weight:500' }, j.titre), h('div', { class:'gris petit' }, t(j.type === 'offre' ? 'uneoffre' : 'unedemande') + ', ' + nomW(j.wilaya))), btnSuppr(async () => { if (j.cv_path) await sb.storage.from('cv').remove([j.cv_path]); const { error } = await sb.from('emplois').delete().eq('id', j.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); }))));
+  }
+  if (arg === 'pubs') {
+    const fait = (k, x) => h('div', null, h('span', null, t(k)), x);
+    w.append(h('div', { class:'actions' }, h('button', { class:'btn', style:'flex:0 1 auto', onclick:() => aller('une') }, t('uneh'))), titre('mespub'), ...(U.data.length ? U.data.map(p => {
+      const fini = p.statut === 'active' && p.fin < jour, av = p.statut === 'active' && p.debut > jour, k = fini ? 'st_finie' : enCours(p) ? 'encours' : av ? 'prog' : 'st_' + p.statut;
+      return h('article', { class:'cmd' }, h('div', { style:'display:flex;gap:14px' }, h('img', { src:urlOK(p.image_url), alt:'', style:'width:84px;height:84px;object-fit:cover;border-radius:6px;flex:none' }), h('div', null, h('span', { class:'st ' + (enCours(p) ? 'ok' : ['demande', 'acceptee'].includes(p.statut) || av ? 'att' : '') }, t(k)), h('h3', null, p.titre), h('div', { class:'gris petit' }, L(EMPLT[p.emplacement]) + ', ' + p.semaines + ' × 7 j'))),
+        h('div', { class:'faits' }, fait('budget', p.montant_du ? dav(p.montant_du) : t('adefinir')), fait('vuesk', vues(p.id).toLocaleString('fr-DZ')), fait(fini ? 'finiele' : av ? 'commele' : enCours(p) ? 'reste' : 'periode', p.statut === 'active' ? dateL(av ? p.debut : p.fin) + (enCours(p) ? ' (' + (Math.round((new Date(p.fin) - new Date(jour)) / 864e5) + 1) + ' ' + t('jrest') + ')' : '') : '–')),
+        p.statut === 'acceptee' && p.mode_paiement === 'carte' && h('div', { class:'actions' }, h('button', { class:'btn', onclick:ev => payerUne(p, ev.target) }, t('payer') + ' (' + dav(p.montant_du) + ')')),
+        p.statut === 'demande' && h('div', { class:'actions' }, btnSuppr(async () => { const { error } = await sb.from('publicites').delete().eq('id', p.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); })));
+    }) : [rien('rienu')]));
+  }
+};
+/* Le devis, à imprimer ou enregistrer en PDF */
+P.devis = async (v, id) => {
+  if (!reserve('devis-' + id)) return;
+  const moi = tour, w = h('div', { class:'w etroit' }, retour()); v.append(w);
+  const { data:c } = await sb.from('commandes').select('*').eq('id', id).maybeSingle(); if (moi !== tour) return;
+  if (!c || !c.montant_da) { w.append(vide(t('introuvable'))); return; }
+  const { data:g } = await sb.from('profiles').select(PCOL).in('id', [c.vendeur_id, c.client_id]); if (moi !== tour) return;
+  const qui = i => (g || []).find(p => p.id === i) || {}, fiche = (k, p, reg) => h('div', null, h('div', { class:'gris petit' }, t(k)), h('b', { style:'font-weight:600' }, p.nom || ''), h('div', null, nomW(p.wilaya)), p.telephone && h('div', null, h('bdi', { dir:'ltr' }, p.telephone)), reg && p.registre_numero && h('div', { class:'petit' }, L(REG[p.registre_type]) + ' : ', h('bdi', { dir:'ltr' }, p.registre_numero)));
+  const li = (k, x, cls) => x && h('tr', { class:cls }, h('td', null, t(k)), h('td', null, x));
+  w.append(h('article', { class:'feuille' }, h('h1', { style:'font-size:30px' }, t('dv_num') + ' ' + c.numero), h('div', { class:'duo' }, fiche('dv_vendeur', qui(c.vendeur_id), true), fiche('dv_client', qui(c.client_id))),
+    h('table', null, h('tbody', null, li('dv_art', c.titre), li('dv_qt', c.quantite.toLocaleString('fr-DZ') + ' ' + t('pieces')), li('dv_unit', (c.montant_da / c.quantite).toLocaleString('fr-DZ', { maximumFractionDigits:2 }) + ' ' + t('da')), li('dv_delai', c.delai), li('dv_date', new Date(c.devis_le).toLocaleDateString('fr-DZ')), li('dv_valable', c.valable && new Date(c.valable + 'T12:00').toLocaleDateString('fr-DZ')), li('dv_etat', t(expire(c) ? 'cs_expire' : 'cs_' + c.statut)), li('dv_total', dav(c.montant_da), 'tot'))),
+    c.note && h('p', { class:'texte', style:'margin-top:16px' }, c.note), h('p', { class:'gris petit', style:'margin-top:16px' }, t('directp'))),
+    h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => print() }, t('dv_imp')), h('button', { class:'btn clair', onclick:() => aller(c.vendeur_id === user.id ? 'tableau-' + (['acceptee', 'payee', 'livree'].includes(c.statut) ? 'commandes' : 'demandes') : 'tableau-achats') }, t('tabcourt'))));
 };
 
 /* =====================================================================
@@ -1270,6 +1479,7 @@ function entete(page) {
   $('nav').replaceChildren(lien('accueil', 'accueil'), lien('annonces', 'annonces'), lien('pros', 'pros'), h('a', { href:'#dzbranding', 'aria-current':ici === 'dzbranding' ? 'page' : null }, 'DzBranding'), lien('emploi', 'emploi'), lien('publier', 'publier'));
   $('bas').replaceChildren(lien('accueil', 'accueil', 'accueil'), lien('annonces', 'annonces', 'liste'), lien('publier', 'publier', 'plus', 'plus'), lien('pros', 'proscourt', 'pros'), lien('emploi', 'emploi', 'emploi'));
   $('compte').replaceChildren(user === undefined ? '' : user ? h('a', { class:'moi', href:profil ? '#compte' : '#profil', 'aria-label':t('moncompte') }, profil ? avatar(profil) : ic('pros')) : h('a', { class:'btn or entrer', href:'#connexion' }, t('entrer')));
+  pastille();
 }
 function rendre(garder) {
   tour++;
@@ -1293,6 +1503,7 @@ async function lireProfil() {
   if (error) toast(msgErr(error));
   profil = data || null;
   const r = profil && await sb.from('profiles').select('admin').eq('id', user.id).maybeSingle(); admin = !!(r && r.data && r.data.admin);
+  if (profil) sb.from('commandes').select('id,statut,vendeur_id,client_id,valable').in('statut', ['demande', 'devis']).then(({ data:l }) => { aFaire = (l || []).filter(aTraiter).length; pastille(); });
   return !error;
 }
 async function session(s) {
@@ -1307,7 +1518,7 @@ async function session(s) {
   else if (r) aller(r); else { if (/access_token/.test(location.hash) || location.hash === '#connexion') history.replaceState(null, '', location.pathname); rendre(true); }
 }
 const retourP = new URLSearchParams(location.search).get('paiement');
-if (retourP) { history.replaceState(null, '', location.pathname); souvenir('compte'); }
+if (retourP) { history.replaceState(null, '', location.pathname); souvenir('tableau-pubs'); }
 rendre();
 if (retourP) toast(t(retourP === 'ok' ? 'payok' : 'payko'));
 sb.auth.onAuthStateChange((ev, s) => { setTimeout(() => session(s), 0); });
