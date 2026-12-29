@@ -215,6 +215,13 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 .filtres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
 .filtres .large{grid-column:1/-1}
 @media(min-width:900px){.filtres{grid-template-columns:2fr 1fr 1fr 1fr}.filtres .large{grid-column:auto}}
+.note{color:var(--gris);font-size:15px;white-space:nowrap}.note i{font-style:normal;color:#B07A12;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--trait);margin-top:14px}
+.stats div{padding:14px 12px}.stats div+div{border-inline-start:1px solid var(--trait)}
+.stats b{display:block;font:700 26px/1.2 var(--titre);color:var(--teal)}.stats span{display:block;font-size:14px;line-height:1.35;color:var(--gris)}
+.etoiles{display:flex;gap:2px}.etoiles button{border:0;background:none;width:46px;height:46px;font-size:34px;line-height:1;color:#B9C4BF;padding:0}.etoiles button.on{color:#B07A12}
+.un-avis{padding:14px 0;border-bottom:1px solid var(--trait)}.un-avis .btn{margin-top:8px}
+.artv{display:flex;flex-direction:column;min-width:0}.artv .art{flex:1}.artv .btn{margin-top:12px;padding-inline:10px}
 .vide{padding:34px 18px;text-align:center;background:var(--lin);border-radius:8px}
 .vide h3{margin-bottom:6px}.vide .btn{margin-top:16px}
 .plusde{text-align:center;margin-top:26px}
@@ -373,6 +380,38 @@ gratuit:["S'inscrire gratuitement",'سجّل مجانًا','Sign up free'],
 toutesw:['Toutes les wilayas','كل الولايات','All wilayas'], toutesc:['Toutes les catégories','كل الفئات','All categories'], tousst:['Tous les statuts','كل الصفات','All statuses'], toutetat:['Neuf et occasion','جديد ومستعمل','New and used'], toutserv:['Tous les services','كل الخدمات','All services'],
 charge:['Chargement…','جارٍ التحميل…','Loading…'], plus:['Voir plus','عرض المزيد','Show more'],
 videa:['Aucune annonce ici pour le moment','لا توجد إعلانات هنا حاليًا','No listings here yet'], videap:['Publiez la première : elle sera vue en tête de liste.','انشر الإعلان الأول ليظهر في أعلى القائمة.','Post the first one and it will appear at the top.'],
+marque:["Nom de la marque","اسم العلامة","Brand name"],
+colnom:["Nom de la collection ou de l'article","اسم المجموعة أو المنتج","Collection or item name"],
+livr:["Livraison via","التوصيل عبر","Delivery via"],
+livrph:["Nom du transporteur, ou retrait sur place","اسم شركة التوصيل، أو الاستلام من المكان","Carrier name, or pick-up"],
+qminph:["Vente en gros à partir de…","البيع بالجملة ابتداءً من…","Wholesale from…"],
+cttel:["Contact téléphone","هاتف التواصل","Contact phone"],
+ctwa:["Contact WhatsApp","واتساب التواصل","Contact WhatsApp"],
+dzform:["Remplissez une annonce par article ou par collection. Vous pouvez en publier autant que vous voulez.","املأ إعلانًا لكل منتج أو مجموعة. يمكنك نشر العدد الذي تريده.","Fill in one listing per item or collection. You can post as many as you like."],
+dzprive:["Vos numéros sont visibles uniquement par les membres inscrits.","أرقامك تظهر للأعضاء المسجلين فقط.","Your numbers are only visible to registered members."],
+dzok:["Votre annonce est en ligne","إعلانك منشور الآن","Your listing is live"],
+dzautre:["Publier un autre article ou une autre collection","نشر منتج أو مجموعة أخرى","Post another item or collection"],
+dzvoirann:["Voir mon annonce","عرض إعلاني","View my listing"],
+contacter:["Contacter le vendeur","تواصل مع البائع","Contact the seller"],
+lockct:["Inscrivez-vous pour contacter le vendeur","سجّل للتواصل مع البائع","Sign up to contact the seller"],
+nphotos:["photos","صور","photos"],
+stats:["Mes statistiques","إحصائياتي","My statistics"], marquec:["Marque","العلامة","Brand"],
+stpers:["Personnes ayant visité votre profil","أشخاص زاروا ملفك","People who visited your profile"],
+stvues:["Vues de vos annonces","مشاهدات إعلاناتك","Views of your listings"],
+stnote:["Note moyenne","متوسط التقييم","Average rating"],
+nvues:["vues","مشاهدة","views"],
+staide:["Une même personne compte une seule fois par jour. Vos propres visites ne comptent pas.","يُحتسب الشخص مرة واحدة في اليوم، ولا تُحتسب زياراتك.","Each person counts once a day. Your own visits are not counted."],
+avis:["Avis","التقييمات","Reviews"],
+navis:["avis","تقييم","reviews"],
+avisrien:["Aucun avis pour le moment","لا توجد تقييمات بعد","No reviews yet"],
+avisdon:["Donner mon avis","أضف تقييمك","Leave a review"],
+avismod:["Modifier mon avis","تعديل تقييمي","Edit my review"],
+aviscom:["Commentaire (facultatif)","تعليق (اختياري)","Comment (optional)"],
+avisenv:["Publier mon avis","نشر تقييمي","Post my review"],
+avisok:["Merci, votre avis est publié","شكرًا، تم نشر تقييمك","Thank you, your review is posted"],
+avise:["Choisissez de 1 à 5 étoiles.","اختر من 1 إلى 5 نجوم.","Choose 1 to 5 stars."],
+etoiles:["étoiles sur 5","نجوم من 5","stars out of 5"],
+avisvoir:["Voir les avis ou donner le vôtre","عرض التقييمات أو إضافة تقييمك","See reviews or leave yours"],
 vendeurs:['Vendeurs','البائعون','Sellers'], prestas:['Prestataires','مقدّمو الخدمات','Providers'], videvendeurs:['Aucun vendeur trouvé','لم يُعثر على بائعين','No sellers found'], videprestas:['Aucun prestataire trouvé','لم يُعثر على مقدّمي خدمات','No providers found'],
 lockvendeurs:['Inscrivez-vous pour voir les vendeurs','سجّل لرؤية البائعين','Sign up to see the sellers'], lockprestas:['Inscrivez-vous pour voir les prestataires','سجّل لرؤية مقدّمي الخدمات','Sign up to see the providers'],
 cherchez:['Que cherchez-vous ?','عمّ تبحث؟','What are you looking for?'],
@@ -535,7 +574,7 @@ let tour = 0;                                    // évite d'afficher une répon
 const aller = r => { if (location.hash === '#' + r) rendre(); else location.hash = r; };
 const inscrit = () => !!(user && profil);
 const estPro = () => !!(profil && profil.categorie && profil.categorie !== 'visiteur');
-function souvenir(v) { try { if (v === undefined) { const x = sessionStorage.getItem('retour'); sessionStorage.removeItem('retour'); return x; } sessionStorage.setItem('retour', v); } catch (e) {} }
+function souvenir(v, k = 'retour') { try { if (v === undefined) { const x = sessionStorage.getItem(k); sessionStorage.removeItem(k); return x; } sessionStorage.setItem(k, v); } catch (e) {} }
 
 /* =====================================================================
    6. MORCEAUX RÉUTILISÉS
@@ -555,8 +594,58 @@ function cartePers(p) {
   return h('a', { class:'pers', href:'#membre-' + p.id }, avatar(p),
     h('span', null, h('b', null, p.nom), p.verifie && h('span', { class:'ver' }, t('verifie')),
       h('div', { class:'gris petit' }, [L(STATUT[p.statut_pro]), nomC(p.categorie)].filter(Boolean).join(', ')),
-      h('div', { class:'gris petit' }, [nomApc(p.wilaya, p.apc), nomW(p.wilaya)].filter(Boolean).join(', ')),
+      h('div', { class:'gris petit' }, [nomApc(p.wilaya, p.apc), nomW(p.wilaya)].filter(Boolean).join(', ')), note(p.id),
       p.prestations && h('div', { class:'desc' }, p.prestations)));
+}
+/* Note moyenne d'un vendeur : les demandes d'une même page sont groupées */
+let notesAtt = {};
+const etoilesT = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+function note(id) {
+  const e = h('span', { class:'note' });
+  if (!Object.keys(notesAtt).length) setTimeout(async () => {
+    const l = notesAtt; notesAtt = {};
+    const { data } = await sb.rpc('notes_vendeurs', { p_ids:Object.keys(l) });
+    (data || []).forEach(n => l[n.vendeur_id].forEach(x => x.append(h('i', { 'aria-hidden':'true' }, etoilesT(n.moyenne)), ' ' + Number(n.moyenne).toLocaleString('fr-DZ') + ' (' + n.nombre + ' ' + t('navis') + ')')));
+  }, 0);
+  (notesAtt[id] = notesAtt[id] || []).push(e);
+  return e;
+}
+function compterVue(type, id) {
+  let a = null; try { a = localStorage.getItem('appareil'); if (!a) localStorage.setItem('appareil', a = alea()); } catch (e) {}
+  sb.rpc('compter_vue', { p_type:type, p_cible:id, p_appareil:a }).then(() => {}, () => {});
+}
+/* Un visiteur non inscrit passe par l'inscription, puis revient sur l'annonce */
+function contacter(id) {
+  if (inscrit()) { aller('annonce-' + id); return; }
+  souvenir('annonce-' + id, 'apres');
+  if (user) aller('profil-visiteur'); else { souvenir('profil-visiteur'); aller('connexion'); }
+}
+async function blocStats(V) {
+  const { data:N } = await sb.rpc('notes_vendeurs', { p_ids:[user.id] }), pr = V.find(x => x.type === 'profil'), nb = n => Number(n || 0).toLocaleString('fr-DZ'), n = N && N[0];
+  return h('section', { style:'margin-top:26px' }, h('h2', null, t('stats')), h('div', { class:'stats' }, h('div', null, h('b', null, nb(pr && pr.personnes)), h('span', null, t('stpers'))), h('div', null, h('b', null, nb(V.filter(x => x.type === 'annonce').reduce((a, x) => a + Number(x.vues), 0))), h('span', null, t('stvues'))), h('div', null, h('b', null, n ? Number(n.moyenne).toLocaleString('fr-DZ') + ' / 5' : '–'), h('span', null, t('stnote') + (n ? ' (' + n.nombre + ' ' + t('navis') + ')' : '')))), h('p', { class:'gris petit', style:'margin-top:8px' }, t('staide')));
+}
+async function blocAvis(p) {
+  const s = h('section', { style:'margin-top:34px;max-width:46em' }, h('h2', null, t('avis') + ' ', note(p.id)));
+  const { data, error } = await sb.from('avis').select('*').eq('vendeur_id', p.id).order('created_at', { ascending:false }).range(0, 99);
+  if (error) { s.append(h('p', { class:'err' }, msgErr(error))); return s; }
+  const { data:qui } = data.length ? await sb.from('profiles').select('id,nom').in('id', data.map(a => a.auteur_id)) : { data:[] }, noms = Object.fromEntries((qui || []).map(x => [x.id, x.nom])), mien = data.find(a => a.auteur_id === user.id);
+  if (p.id !== user.id) {
+    let n = mien ? mien.note : 0;
+    const et = h('div', { class:'etoiles', role:'group', 'aria-label':t('avis') }), com = h('textarea', { rows:3, maxlength:600, value:mien && mien.commentaire || '' }), err = h('p', { class:'err', role:'alert' });
+    const bs = [1, 2, 3, 4, 5].map(i => h('button', { type:'button', 'aria-label':i + ' ' + t('etoiles'), onclick:() => { n = i; des(); } }, '★')), des = () => bs.forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', String(i + 1 === n)); });
+    et.append(...bs); des();
+    s.append(h('h3', { style:'margin-top:16px' }, t(mien ? 'avismod' : 'avisdon')), et, champ(t('aviscom'), com), err, h('button', { class:'btn teal', style:'margin-top:12px', onclick:async ev => {
+      if (!n) { err.textContent = t('avise'); return; }
+      ev.target.disabled = true; const l = { note:n, commentaire:com.value.trim() || null };
+      const { error } = mien ? await sb.from('avis').update(l).eq('id', mien.id) : await sb.from('avis').insert({ vendeur_id:p.id, ...l });
+      if (error) { err.textContent = msgErr(error); ev.target.disabled = false; return; }
+      toast(t('avisok')); if (s.isConnected) s.replaceWith(await blocAvis(p));
+    } }, t('avisenv')));
+  }
+  if (!data.length) s.append(h('p', { class:'gris', style:'margin-top:14px' }, t('avisrien')));
+  s.append(...data.map(a => h('div', { class:'un-avis' }, h('b', { style:'font-weight:600' }, noms[a.auteur_id] || ''), ' ', h('span', { class:'note' }, h('i', { role:'img', 'aria-label':a.note + ' ' + t('etoiles') }, etoilesT(a.note)), ' ' + dateL(a.created_at.slice(0, 10))), a.commentaire && h('p', { class:'texte' }, a.commentaire),
+    (a.auteur_id === user.id || admin) && btnSuppr(async () => { const { error } = await sb.from('avis').delete().eq('id', a.id); toast(error ? msgErr(error) : t('oksup')); if (s.isConnected) s.replaceWith(await blocAvis(p)); }))));
+  return s;
 }
 function contacts(p, sujet) {
   const d = h('div', { class:'actions' });
@@ -745,9 +834,12 @@ function blocDz(page) {
 }
 const qMin = a => a.quantite_min ? t('apartir') + ' ' + Number(a.quantite_min).toLocaleString('fr-DZ') + ' ' + t('pieces') : '';
 function carteMode(a) {
-  const c = carteAnnonce(a);
+  const c = carteAnnonce(a), n = c.querySelector('.nb');
+  if (n) n.textContent += ' ' + t('nphotos');
+  c.querySelector('b').after(h('div', { class:'petit' }, [a.marque, L(RAYON[a.rayon])].filter(Boolean).join(', ')));
   if (a.quantite_min) c.lastChild.before(h('div', { class:'petit' }, qMin(a)));
-  return c;
+  c.append(note(a.vendeur_id));
+  return h('div', { class:'artv' }, c, !(user && a.vendeur_id === user.id) && h('button', { class:'btn', onclick:() => contacter(a.id) }, t('contacter')));
 }
 P.dzbranding = v => {
   const w = h('div', { class:'w', style:'padding-top:10px' }), g = h('div', { class:'mode' });
@@ -758,7 +850,7 @@ P.dzbranding = v => {
     let r = sb.from('annonces').select('*').eq('statut', 'active').eq('categorie', 'dzbranding');
     if (dzf.rayon) r = r.eq('rayon', dzf.rayon);
     if (dzf.wil) r = r.eq('wilaya', dzf.wil);
-    if (mots(dzf.q)) r = r.ilike('description', '%' + mots(dzf.q) + '%');
+    if (mots(dzf.q)) r = r.or('description.ilike.%' + mots(dzf.q) + '%,marque.ilike.%' + mots(dzf.q) + '%');
     return r.order('created_at', { ascending:false }).range(p * PAR, p * PAR + PAR - 1);
   }, carteMode, () => vide(t('videdz'), t('videdzp'), t('dzvendre'), 'publier-gros'));
 };
@@ -879,12 +971,13 @@ P.annonce = async (v, id) => {
     h('div', { class:'galerie', tabindex:0 }, ph.length ? ph.map(u => h('img', { src:u, alt:ti })) : ech(a.categorie)),
     h('div', null, h('h1', { style:'font-size:clamp(25px,4vw,34px)' }, ti), h('div', { class:'prix' }, prixDe(a)),
       h('div', { class:'gris' }, h('a', { href:a.categorie === 'dzbranding' ? '#dz-' + (a.rayon || 'autres') : '#cat-' + a.categorie }, a.categorie === 'dzbranding' ? 'DzBranding, ' + L(RAYON[a.rayon]) : nomC(a.categorie)), ', ' + nomW(a.wilaya) + ' ', ETAT[a.etat] && h('span', { class:'etat' }, L(ETAT[a.etat]))),
-      qMin(a) && h('p', { style:'margin-top:10px;font-weight:500' }, qMin(a)), tx && h('p', { class:'texte', style:'margin-top:16px' }, tx), bas)));
+      a.marque && h('p', { style:'margin-top:10px' }, t('marquec') + ' : ', h('b', { style:'font-weight:600' }, a.marque)), qMin(a) && h('p', { style:'margin-top:10px;font-weight:500' }, qMin(a)), a.livraison && h('p', { style:'margin-top:10px' }, t('livr') + ' : ' + a.livraison), tx && h('p', { class:'texte', style:'margin-top:16px' }, tx), bas)));
   if (user === undefined) return;
-  if (!inscrit()) { bas.append(serrure()); return; }
+  compterVue('annonce', a.id);
+  if (!inscrit()) { bas.append(h('div', { class:'serrure' }, h('h3', null, t('lockct')), h('p', { class:'gris' }, t('lockp')), h('button', { class:'btn', onclick:() => contacter(a.id) }, t('contacter')))); return; }
   if (a.vendeur_id === user.id) { bas.append(h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => aller('modifier-' + a.id) }, t('editer')), btnSuppr(() => supprAnnonce(a)))); return; }
-  const { data:p } = await sb.from('profiles').select(PCOL).eq('id', a.vendeur_id).maybeSingle();
-  if (moi === tour && p) bas.append(cartePers(p), contacts(p, ti));
+  const [{ data:p }, C] = await Promise.all([sb.from('profiles').select(PCOL).eq('id', a.vendeur_id).maybeSingle(), a.categorie === 'dzbranding' ? sb.from('contacts_annonce').select('*').eq('annonce_id', a.id).maybeSingle() : {}]);
+  if (moi === tour && p) bas.append(cartePers(p), contacts(C.data ? { ...p, telephone:C.data.telephone, whatsapp:C.data.whatsapp } : p, ti), h('p', { style:'margin-top:14px' }, h('a', { href:'#membre-' + p.id }, t('avisvoir'))));
 };
 async function supprAnnonce(a) {
   const { error } = await sb.from('annonces').delete().eq('id', a.id);
@@ -910,6 +1003,16 @@ P.membre = async (v, id) => {
     h('dl', null, ligne(t('wilaya'), nomW(p.wilaya)), ligne(t('apc'), nomApc(p.wilaya, p.apc)), ligne(t('typeserv'), L(SERVICE[p.type_service])), ligne(L(REG[p.registre_type]) || t('reg'), p.registre_numero || L(REG[p.registre_type]), !!p.registre_numero), ligne(t('tel'), p.telephone, true), ligne('WhatsApp', p.whatsapp, true), ligne(t('email'), p.email, true)),
     h('h2', { style:'margin:30px 0 16px' }, t('produits')), g));
   remplir(g, pg => sb.from('annonces').select('*').eq('vendeur_id', id).eq('statut', 'active').order('created_at', { ascending:false }).range(pg * PAR, pg * PAR + PAR - 1), carteAnnonce, () => vide(t('videa')));
+  if (p.id !== user.id) compterVue('profil', p.id);
+  const boite = v.lastChild;
+  if (p.id === user.id && estPro()) { const { data:V } = await sb.rpc('mes_vues'), st = await blocStats(V || []); if (moi !== tour) return; boite.querySelector('dl').before(st); }
+  if (p.categorie !== 'visiteur') { const av = await blocAvis(p); if (moi === tour) boite.append(av); }
+};
+/* Confirmation après une annonce en gros : le vendeur peut enchaîner */
+P.publie = (v, id) => {
+  if (!reserve('compte')) return;
+  v.append(bandeau('DzBranding'), h('div', { class:'w etroit', style:'padding-top:30px' }, h('h2', null, t('dzok')), h('div', { class:'actions' }, h('button', { class:'btn', onclick:() => aller('publier-gros') }, t('dzautre')), h('button', { class:'btn teal', onclick:() => aller('annonce-' + id) }, t('dzvoirann')), h('button', { class:'btn clair', onclick:() => aller('compte') }, t('moncompte')))));
+  v.firstChild.style.background = '#470B24';
 };
 
 /* ---------- Emploi ---------- */
@@ -950,7 +1053,7 @@ P.connexion = v => {
     h('button', { class:'btn plein', style:'margin-top:16px', onclick:async () => { const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:location.origin + location.pathname } }); if (error) toast(msgErr(error)); } }, t('google')), h('p', { class:'gris petit', style:'margin-top:12px' }, t('prive'))));
 };
 /* Pages réservées : renvoie true si on peut continuer */
-function reserve(r) { if (user === undefined) return false; if (!user) { souvenir(r); aller('connexion'); return false; } if (!profil) { souvenir(r); aller('profil'); return false; } return true; }
+function reserve(r) { if (user === undefined) return false; if (!user) { souvenir(r); aller('connexion'); return false; } if (!profil) { souvenir(r); aller(/^publier/.test(r) ? 'profil-pro' : 'profil'); return false; } return true; }
 
 /* ---------- Mon profil (création et modification) ---------- */
 P.profil = (v, arg) => {
@@ -1011,7 +1114,7 @@ P.profil = (v, arg) => {
       const { error } = profil ? await sb.from('profiles').update(ligne).eq('id', user.id) : await sb.from('profiles').insert({ id:user.id, ...ligne });
       if (error) throw error;
       if (F.blob && vieux && vieux.includes('/avatars/')) sb.storage.from('avatars').remove([vieux.split('/avatars/')[1]]);
-      fermerForm(); await lireProfil(); toast(t('enregok')); aller(souvenir() || (vis ? 'accueil' : 'compte'));
+      fermerForm(); await lireProfil(); toast(t('enregok')); aller(souvenir() || souvenir(undefined, 'apres') || (vis ? 'accueil' : 'compte'));
     } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = t('enreg'); }
   };
   w.append(h('p', { class:'gris petit', style:'margin-top:18px' }, t('prive')), err, b);
@@ -1031,16 +1134,18 @@ P.modifier = async (v, id) => {
   const moi = tour, { data:a } = await sb.from('annonces').select('*').eq('id', id).maybeSingle();
   if (moi !== tour) return;
   if (!a || a.vendeur_id !== user.id) { v.append(h('div', { class:'w' }, vide(t('introuvable')))); return; }
+  if (a.categorie === 'dzbranding') { const { data:c } = await sb.from('contacts_annonce').select('*').eq('annonce_id', a.id).maybeSingle(); if (moi !== tour) return; a.contact = c; }
   formAnnonce(v, a);
 };
+let dernierGros = null;   // marque, contact et livraison repris pour l'annonce suivante
 const MAXP = 20;
 function formAnnonce(v, a, gros) {
   if (a) gros = a.categorie === 'dzbranding';
   v.append(bandeau(gros ? 'DzBranding' : t(a ? 'modifiera' : 'publiera'), gros ? t(a ? 'modifiera' : 'dzp') : null));
   if (gros) v.firstChild.style.background = '#470B24';
   const w = h('div', { class:'w etroit' }); v.append(w);
-  if (profil.categorie === 'visiteur') { w.append(vide(t('visno'), '', t('completer'), 'profil-pro')); return; }
-  ouvrirForm('annonce' + (a ? a.id : gros ? '-gros' : ''), () => { if (!a) return { ph:[], cat:gros ? 'dzbranding' : catDe(profil.categorie) && profil.categorie !== 'emploi' ? profil.categorie : '', wilaya:profil.wilaya || '' }; const [ti, tx] = couper(a); return { ph:(a.photos || []).slice(), titre:ti, desc:tx, cat:a.categorie, wilaya:a.wilaya, etat:a.etat || '', prix:a.prix_da ? String(a.prix_da) : '', rayon:a.rayon || '', qmin:a.quantite_min ? String(a.quantite_min) : '' }; });
+  if (profil.categorie === 'visiteur') { const x = vide(t('visno'), '', t('completer'), 'profil-pro'); x.querySelector('button').onclick = () => { souvenir(location.hash.slice(1)); aller('profil-pro'); }; w.append(x); return; }
+  ouvrirForm('annonce' + (a ? a.id : gros ? '-gros' : ''), () => { if (!a) return { ph:[], cat:gros ? 'dzbranding' : catDe(profil.categorie) && profil.categorie !== 'emploi' ? profil.categorie : '', wilaya:profil.wilaya || '', ...(gros ? { tel:profil.telephone || '', wa:profil.whatsapp || '', ...dernierGros } : {}) }; const [ti, tx] = couper(a); return { ph:(a.photos || []).slice(), titre:ti, desc:tx, cat:a.categorie, wilaya:a.wilaya, etat:a.etat || '', prix:a.prix_da ? String(a.prix_da) : '', rayon:a.rayon || '', qmin:a.quantite_min ? String(a.quantite_min) : '', marque:a.marque || '', livraison:a.livraison || '', tel:(a.contact || profil).telephone || '', wa:(a.contact || profil).whatsapp || '' }; });
   const err = h('p', { class:'err', role:'alert' }), ia = h('p', { class:'gris petit', role:'status', style:'margin-top:8px' }), mini = h('div', { class:'mini' }), nb = h('span', { class:'gris petit' });
   const G = F;   // le formulaire ouvert, même si on quitte la page pendant l'analyse
   const dess = () => { nb.textContent = G.ph.length + ' / ' + MAXP; mini.replaceChildren(...G.ph.map((f, i) => h('div', null, h('img', { src:typeof f === 'string' ? urlOK(f) : (f.vue = f.vue || URL.createObjectURL(f)), alt:'' }), h('button', { type:'button', 'aria-label':t('retirer'), onclick:() => { G.ph.splice(i, 1); dess(); } }, '✕')))); };
@@ -1061,11 +1166,16 @@ function formAnnonce(v, a, gros) {
   const fich = h('input', { type:'file', accept:'image/*', multiple:true, class:'fich', id:'ph-f', onchange:e => { const n = [...e.target.files], avait = G.ph.length; e.target.value = ''; err.textContent = avait + n.length > MAXP ? t('e_max') : ''; G.ph.push(...n.slice(0, MAXP - avait)); dess(); if (!avait && n[0]) suggerer(n[0]); } });
   const prix = saisie('prix', { inputmode:'numeric', maxlength:9, autocomplete:'off', dir:'ltr' }); prix.oninput = () => { prix.value = F.prix = chiffres(prix.value).replace(/\D/g, ''); };
   const b = h('button', { class:'btn plein', style:'margin-top:24px' }, t(a ? 'enrmod' : 'publiera'));
-  w.append(h('div', { class:'champ' }, h('span', { class:'lab' }, t('photos') + ' ', nb), fich, h('label', { class:'depot', for:'ph-f' }, ic('photo'), t('ajph')), mini, ia),
-    champ(t('titre'), iT), gros ? h('div', { class:'duo' }, champ(t('rayon'), liste('rayon', options(RAYON, t('choisir')))), champ(t('qmin'), h('input', { inputmode:'numeric', maxlength:6, dir:'ltr', value:F.qmin || '', placeholder:'50', oninput:e => { e.target.value = F.qmin = chiffres(e.target.value).replace(/\D/g, ''); } }))) : champ(t('cat'), iC), champ(t('desc'), iD, t('astuce')),
-    h('div', { class:'duo' }, champ(t('wilaya'), liste('wilaya', optW(t('choisir')))), champ(t(gros ? 'prixu' : 'prix'), prix)), champ(t('etat'), liste('etat', options(ETAT, t('nonprec')))), err, b);
+  const blocPh = h('div', { class:'champ' }, h('span', { class:'lab' }, t('photos') + ' ', nb), fich, h('label', { class:'depot', for:'ph-f' }, ic('photo'), t('ajph')), mini, ia), telDe = k => saisie(k, { type:'tel', inputmode:'tel', maxlength:20, dir:'ltr' });
+  if (gros) w.append(h('p', { style:'margin-top:20px' }, t('dzform')), champ(t('rayon'), liste('rayon', options(RAYON, t('choisir')))),
+    h('div', { class:'duo' }, champ(t('marque'), saisie('marque', { maxlength:80 })), champ(t('colnom'), iT)), champ(t('desc'), iD, t('astuce')),
+    h('div', { class:'duo' }, champ(t('qmin'), h('input', { inputmode:'numeric', maxlength:6, dir:'auto', value:F.qmin || '', placeholder:t('qminph'), oninput:e => { e.target.value = F.qmin = chiffres(e.target.value).replace(/\D/g, ''); } })), champ(t('prixu'), prix)),
+    champ(t('wilaya'), liste('wilaya', optW(t('choisir')))), h('div', { class:'duo' }, champ(t('cttel'), telDe('tel')), champ(t('ctwa'), telDe('wa'))), h('p', { class:'aide gris petit' }, t('dzprive')),
+    champ(t('livr'), saisie('livraison', { maxlength:160, placeholder:t('livrph') })), blocPh, err, b);
+  else w.append(blocPh, champ(t('titre'), iT), champ(t('cat'), iC), champ(t('desc'), iD, t('astuce')),
+    h('div', { class:'duo' }, champ(t('wilaya'), liste('wilaya', optW(t('choisir')))), champ(t('prix'), prix)), champ(t('etat'), liste('etat', options(ETAT, t('nonprec')))), err, b);
   b.onclick = async () => {
-    err.textContent = (G.ph.length ? '' : t('e_profil') + t('photos') + '. ') + manque([['titre', t('titre')], ...(gros ? [['rayon', t('rayon')], ['qmin', t('qmin')]] : [['cat', t('cat')]]), ['desc', t('desc')], ['wilaya', t('wilaya')]]);
+    err.textContent = (G.ph.length ? '' : t('e_profil') + t('photos') + '. ') + manque(gros ? [['rayon', t('rayon')], ['marque', t('marque')], ['titre', t('colnom')], ['desc', t('desc')], ['qmin', t('qmin')], ['wilaya', t('wilaya')], ['tel', t('cttel')], ['livraison', t('livr')]] : [['titre', t('titre')], ['cat', t('cat')], ['desc', t('desc')], ['wilaya', t('wilaya')]]);
     if (err.textContent) return;
     b.disabled = true;
     try {
@@ -1077,10 +1187,17 @@ function formAnnonce(v, a, gros) {
         urls.push(f.url);
       }
       const ligne = { categorie:G.cat, prix_da:G.prix ? parseInt(G.prix, 10) : 0, wilaya:G.wilaya, description:G.titre.trim().replace(/\s*\n\s*/g, ' ') + '\n' + G.desc.trim(), photos:urls };
-      if (gros) { ligne.rayon = G.rayon; ligne.quantite_min = +G.qmin || 1; }
+      if (gros) { ligne.rayon = G.rayon; ligne.quantite_min = +G.qmin || 1; ligne.marque = G.marque.trim(); ligne.livraison = G.livraison.trim(); }
       if (G.etat || a) ligne.etat = G.etat || null;
-      const { error } = a ? await sb.from('annonces').update(ligne).eq('id', a.id) : await sb.from('annonces').insert({ vendeur_id:user.id, ...ligne });
+      const id = a ? a.id : G.idc;   // idc : annonce déjà créée si l'enregistrement du contact a échoué
+      const { data:cree, error } = id ? await sb.from('annonces').update(ligne).eq('id', id) : await sb.from('annonces').insert({ vendeur_id:user.id, ...ligne }).select('id').single();
       if (error) throw error;
+      if (gros) {
+        const c = { annonce_id:id || (G.idc = cree.id), telephone:G.tel.trim(), whatsapp:(G.wa || '').trim() || null }, { error:e2 } = await sb.from('contacts_annonce').upsert(c);
+        if (e2) throw e2;
+        dernierGros = { marque:G.marque, livraison:G.livraison, tel:G.tel, wa:G.wa, wilaya:G.wilaya };
+        if (!a) { fermerForm(); toast(t('okpub')); aller('publie-' + c.annonce_id); return; }
+      }
       fermerForm(); toast(t(a ? 'okmod' : 'okpub')); aller(a ? 'annonce-' + a.id : 'compte');
     } catch (e) { err.textContent = msgErr(e); b.disabled = false; b.textContent = t(a ? 'enrmod' : 'publiera'); }
   };
@@ -1124,18 +1241,20 @@ async function payerUne(p, b) {
 /* ---------- Mon compte ---------- */
 P.compte = async v => {
   if (!reserve('compte')) return;
-  const moi = tour, w = h('div', { class:'w etroit' }), an = h('div'), jo = h('div');
+  const moi = tour, w = h('div', { class:'w etroit' }), an = h('div'), jo = h('div'), st = h('div');
   v.append(bandeau(t('moncompte')), w);
   w.append(h('div', { class:'phav' }, avatar(profil), h('div', null, h('h2', null, profil.nom), h('p', { class:'gris' }, [L(STATUT[profil.statut_pro]), nomC(profil.categorie)].filter(Boolean).join(', ')), profil.categorie && profil.categorie !== 'visiteur' && h('a', { href:'#membre-' + user.id }, t('voirprofil')))),
     estPro() ? avisUne() : avisCategorie(),
     h('div', { class:'actions' }, h('button', { class:'btn teal', onclick:() => aller('profil') }, t('modifier')), h('button', { class:'btn', onclick:() => aller('publier') }, t('publier')), h('button', { class:'btn or', onclick:() => aller('une') }, t('uneh')), admin && h('button', { class:'btn clair', onclick:() => aller('gestion') }, t('gestion'))),
-    h('h2', { style:'margin-top:34px' }, t('mesann')), an, jo,
+    st, h('h2', { style:'margin-top:34px' }, t('mesann')), an, jo,
     h('button', { class:'btn clair plein', style:'margin-top:36px', onclick:async () => { await sb.auth.signOut(); aller('accueil'); } }, t('deco')));
-  const [A, J, U] = await Promise.all([sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false })]);
+  const [A, J, U, R] = await Promise.all([sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), estPro() ? sb.rpc('mes_vues') : {}]);
   if (moi !== tour) return;
+  const V = R.data || [], vuesDe = id => { const x = V.find(y => y.cible === id); return x ? x.vues : 0; };
+  if (estPro()) blocStats(V).then(x => st.append(x));
   if (A.error) an.append(h('p', { class:'err' }, msgErr(A.error)));
   else if (!A.data.length) an.append(h('p', { class:'gris', style:'margin-top:8px' }, t('rienpub')));
-  else an.append(...A.data.map(a => { const u = urlOK((a.photos || [])[0]); return h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, u ? h('img', { src:u, alt:'' }) : ech(a.categorie)), h('span', null, h('a', { href:'#annonce-' + a.id, style:'color:inherit;font-weight:500;text-decoration:none' }, couper(a)[0]), h('div', { class:'prix' }, prixDe(a))), h('button', { class:'btn clair', onclick:() => aller('modifier-' + a.id) }, t('editer'))); }));
+  else an.append(...A.data.map(a => { const u = urlOK((a.photos || [])[0]); return h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, u ? h('img', { src:u, alt:'' }) : ech(a.categorie)), h('span', null, h('a', { href:'#annonce-' + a.id, style:'color:inherit;font-weight:500;text-decoration:none' }, couper(a)[0]), h('div', { class:'prix' }, prixDe(a)), estPro() && h('div', { class:'gris petit' }, Number(vuesDe(a.id)).toLocaleString('fr-DZ') + ' ' + t('nvues'))), h('button', { class:'btn clair', onclick:() => aller('modifier-' + a.id) }, t('editer'))); }));
   if (U.data && U.data.length) jo.append(h('h2', { style:'margin-top:34px' }, t('mespub')), ...U.data.map(p => h('div', { class:'mes' }, h('span', { class:'v', style:'flex:none' }, h('img', { src:urlOK(p.image_url), alt:'' })), h('span', null, h('b', { style:'font-weight:500' }, p.titre), h('div', { class:'gris petit' }, L(EMPLT[p.emplacement]) + ', ' + t(p.statut === 'active' && p.fin < aujourdhui() ? 'st_finie' : 'st_' + p.statut) + (p.debut ? ', ' + dateL(p.debut) + ' – ' + dateL(p.fin) : ''))), ...(p.statut === 'acceptee' && p.mode_paiement === 'carte' ? [h('button', { class:'btn', onclick:ev => payerUne(p, ev.target) }, t('payer') + ' (' + (p.montant_du || 0).toLocaleString('fr-DZ') + ' ' + t('da') + ')')] : p.statut === 'demande' ? [btnSuppr(async () => { const { error } = await sb.from('publicites').delete().eq('id', p.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); })] : []))));
   if (J.data && J.data.length) jo.append(h('h2', { style:'margin-top:34px' }, t('mesjob')), ...J.data.map(j => h('div', { class:'mes' }, h('span', null, h('b', { style:'font-weight:500' }, j.titre), h('div', { class:'gris petit' }, t(j.type === 'offre' ? 'uneoffre' : 'unedemande') + ', ' + nomW(j.wilaya))), btnSuppr(async () => { if (j.cv_path) await sb.storage.from('cv').remove([j.cv_path]); const { error } = await sb.from('emplois').delete().eq('id', j.id); toast(error ? msgErr(error) : t('oksup')); rendre(true); }))));
 };
@@ -1181,8 +1300,9 @@ async function session(s) {
   if (user !== undefined && (user ? user.id : null) === id) return;   // simple renouvellement : ne rien effacer
   if (!s) { user = null; profil = null; admin = false; rendre(true); return; }
   user = s.user; const ok = await lireProfil();
-  const r = souvenir();
-  if (ok && !profil) { if (/^profil-/.test(r)) aller(r); else { if (r) souvenir(r); aller('profil'); } }
+  const r = souvenir(); let suite;
+  if (ok && !profil) { if (/^profil-/.test(r)) aller(r); else { if (r) souvenir(r); aller(/^publier/.test(r) ? 'profil-pro' : 'profil'); } }
+  else if (r === 'profil-visiteur' && profil && (suite = souvenir(undefined, 'apres'))) aller(suite);
   else if (r === 'profil-pro' && estPro() || r === 'profil-visiteur' && profil && profil.categorie) aller('accueil');
   else if (r) aller(r); else { if (/access_token/.test(location.hash) || location.hash === '#connexion') history.replaceState(null, '', location.pathname); rendre(true); }
 }
