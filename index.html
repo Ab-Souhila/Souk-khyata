@@ -233,7 +233,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 .st.agir{background:var(--terra);color:#fff}.st.att{background:#FBE3B8;color:#4A3205}.st.ok{background:#D5EBDD;color:#0C4A2C}
 .faits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;font-size:15px}.faits span{display:block;font-size:13px;color:var(--gris)}
 .pt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--terra);font-size:13px;font-weight:700;padding:0 6px}
-#compte{position:relative}#compte .pt{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--terra);color:#fff;pointer-events:none}
+#compte{display:flex;align-items:center;gap:8px}.rouge{background:#D0021B;color:#fff}
+.cloche{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;flex:none}.cloche:hover,.cloche[aria-current]{background:#ffffff1f}
+.cloche .pt{position:absolute;top:0;inset-inline-end:-2px;min-width:19px;height:19px;padding:0 4px;font-size:12px;line-height:1;box-shadow:0 0 0 2px var(--nuit)}
+@media(max-width:360px){#compte{gap:2px}.cloche{width:38px}header .lang{width:50px;padding-inline:6px}.marque{font-size:16px}}
+.tuiles a{position:relative}.tuiles .pt{position:absolute;top:10px;inset-inline-end:10px;color:#fff;font-size:13px}
+.rubs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.rubs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--trait);border-radius:8px;text-decoration:none;color:inherit;font-weight:500}.rubs a:hover{background:var(--lin)}
+.ntf{display:flex;gap:14px;padding:16px 12px;margin-inline:-12px;border-bottom:1px solid var(--trait);text-decoration:none;color:inherit;border-radius:6px}.ntf:hover{background:var(--lin)}
+.ntf>svg{flex:none;color:var(--teal);margin-top:3px}.ntf>div{flex:1;min-width:0;overflow-wrap:anywhere}.ntf .rub{color:var(--teal);font-size:14px;font-weight:500}.ntf b{display:block;font-weight:400}
+.ntf.neuf b{font-weight:700}.ntf.neuf::after{content:'';width:11px;height:11px;border-radius:50%;background:#D0021B;flex:none;align-self:center}
 .feuille{border:1px solid var(--trait);border-radius:8px;padding:24px 20px;margin-top:20px}.feuille .duo{margin:18px 0;row-gap:14px}.feuille table{width:100%;border-collapse:collapse}.feuille td{padding:10px 0;border-top:1px solid var(--trait);vertical-align:top}.feuille td:last-child{text-align:end;font-weight:500}.feuille .tot td{font-size:21px;font-weight:700;color:var(--terra)}
 @media print{header,footer,.bas,.actions,.retour,#toast,.cachei{display:none!important}body{padding:0}.feuille{border:0;padding:0}}
 .mdp{position:relative}.mdp input{padding-inline-end:52px}.mdp button{position:absolute;inset-inline-end:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--gris);display:grid;place-items:center}.mdp button[aria-pressed=true]{color:var(--teal)}.mdp svg{width:24px;height:24px}
@@ -491,6 +499,15 @@ tb_publications:["Publications","المنشورات","Posts"],
 tb_pubs:["Publicités à la une","إعلانات الواجهة","Featured ads"],
 tb_achats:["Mes achats","مشترياتي","My purchases"],
 tb_admin:["Administration","الإدارة","Administration"],
+nt_h:["Notifications","الإشعارات","Notifications"], nt_non:["non lues","غير مقروءة","unread"], nt_tout:["Tout marquer comme lu","تحديد الكل كمقروء","Mark all as read"],
+nt_rien:["Aucune notification pour le moment. Vous verrez ici vos demandes, vos devis et les réponses à vos publicités.","لا توجد إشعارات حاليًا. ستظهر هنا طلباتكم وعروض الأسعار والردود على إعلاناتكم.","No notifications yet. Your requests, quotes and replies about your ads will appear here."],
+rb_ventes:["Demandes et commandes","الطلبات والطلبيات","Requests and orders"], rb_achats:["Mes achats","مشترياتي","My purchases"], rb_gestion:["Administration, publicités","الإدارة، الإعلانات","Administration, ads"], rb_avis:["Avis reçus","التقييمات","Reviews"], rb_contacts:["Contacts reçus","الاتصالات الواردة","Contacts received"],
+nt_cmd_demande:["Nouvelle demande de devis","طلب عرض سعر جديد","New quote request"], nt_cmd_devis:["Vous avez reçu un devis","وصلكم عرض سعر","You received a quote"], nt_cmd_acceptee:["Votre devis est accepté","تم قبول عرضكم","Your quote was accepted"],
+nt_cmd_payee:["Le vendeur a confirmé votre paiement","أكد البائع استلام الدفع","The seller confirmed your payment"], nt_cmd_livree:["Votre commande est livrée","تم تسليم طلبيتكم","Your order was delivered"], nt_cmd_refusee:["Votre demande est refusée","تم رفض طلبكم","Your request was declined"],
+nt_cmd_annulee:["Le vendeur a annulé la commande","ألغى البائع الطلبية","The seller cancelled the order"], nt_cmd_retiree:["Le client a annulé sa demande","ألغى الزبون طلبه","The customer cancelled"],
+nt_pub_demande:["Nouvelle publicité à valider","إعلان جديد للموافقة","New ad to approve"], nt_pub_payee:["Publicité payée par carte, mise en ligne","إعلان مدفوع بالبطاقة، تم نشره","Ad paid by card, now online"], nt_pub_acceptee:["Votre publicité est acceptée, à payer","تم قبول إعلانكم، في انتظار الدفع","Your ad is accepted, awaiting payment"],
+nt_pub_active:["Votre publicité est validée","تمت الموافقة على إعلانكم","Your ad is approved"], nt_pub_refusee:["Votre publicité est refusée","تم رفض إعلانكم","Your ad was declined"], nt_pub_arretee:["Votre publicité est arrêtée","تم إيقاف إعلانكم","Your ad was stopped"],
+nt_avis:["Vous avez reçu un avis","وصلكم تقييم جديد","You received a review"], nt_contact:["Un membre a demandé à vous contacter","أحد الأعضاء أراد الاتصال بكم","A member used your contact details"],
 ts_demandes:["à traiter","للمعالجة","to handle"],
 ts_commandes:["en attente de paiement","في انتظار الدفع","awaiting payment"],
 ts_publications:["en ligne","منشورة","live"],
@@ -680,6 +697,7 @@ const IC = {
   emploi:'<path d="M3 8h18v12H3zM8.500 8V4.500h7V8M3 13h18M12 12v2.500"/>',
   accueil:'<path d="M3 11 12 3.500 21 11M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>', liste:'<path d="M3.500 3.500h7v7h-7zM13.500 3.500h7v7h-7zM3.500 13.500h7v7h-7zM13.500 13.500h7v7h-7z"/>',
   pros:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14c2.200.9 3.500 3 3.500 6"/>',
+  cloche:'<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 20a2.200 2.200 0 0 0 4 0"/>', etoile:'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>',
   pause:'<path d="M9 6v12M15 6v12"/>', lecture:'<path d="M8 5.500v13l11-6.500z"/>', plus:'<path d="M12 5v14M5 12h14"/>', retour:'<path d="M19 12H5M11 6l-6 6 6 6"/>', photo:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>'
 };
 function ic(n) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); for (const [k, v] of Object.entries({ viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', 'stroke-width':1.7, 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) s.setAttribute(k, v); s.innerHTML = IC[n] || ''; return s; }
@@ -1075,8 +1093,9 @@ P.gestion = async v => {
   if (!reserve('gestion')) return;
   if (!admin) { v.append(h('div', { class:'w' }, retour(), vide(t('introuvable')))); return; }
   const w = h('div', { class:'w etroit' }), moi = tour, jour = aujourdhui(); v.append(bandeau(t('gestion')), w); w.append(h('button', { class:'retour', onclick:() => aller('tableau') }, ic('retour'), t('tabcourt')));
-  const [P0, T, R] = await Promise.all([sb.from('publicites').select('*').order('created_at', { ascending:false }), sb.from('tarifs_une').select('*'), sb.from('paiements_une').select('*')]);
+  const [P0, T, R] = await Promise.all([sb.from('publicites').select('*').order('created_at', { ascending:false }), sb.from('tarifs_une').select('*'), sb.from('paiements_une').select('*'), lireNotifs()]);
   if (moi !== tour) return;
+  marquer(vers('gestion'));
   if (P0.error) { w.append(h('p', { class:'err' }, msgErr(P0.error))); return; }
   const { data:gens } = await sb.from('profiles').select(PCOL).in('id', [...new Set(P0.data.map(p => p.auteur_id))]);
   if (moi !== tour) return;
@@ -1176,6 +1195,7 @@ P.membre = async (v, id) => {
   remplir(g, pg => sb.from('annonces').select('*').eq('vendeur_id', id).eq('statut', 'active').order('created_at', { ascending:false }).range(pg * PAR, pg * PAR + PAR - 1), carteAnnonce, () => vide(t('videa')));
   if (p.id !== user.id) compterVue('profil', p.id);
   const boite = v.lastChild;
+  if (p.id === user.id) marquer(n => n.evenement === 'avis');
   if (p.id === user.id && estPro()) { const { data:V } = await sb.rpc('mes_vues'), st = await blocStats(V || []); if (moi !== tour) return; boite.querySelector('dl').before(st); }
   if (p.categorie !== 'visiteur') { const av = await blocAvis(p); if (moi === tour) boite.append(av); }
 };
@@ -1486,10 +1506,54 @@ let aFaire = 0;
 const dav = n => Number(n || 0).toLocaleString('fr-DZ') + ' ' + t('da');
 const expire = c => c.statut === 'devis' && c.valable < aujourdhui();
 const aTraiter = c => c.vendeur_id === user.id ? c.statut === 'demande' : c.statut === 'devis' && !expire(c);
-function pastille() {
-  const e = $('compte'), x = e.querySelector('.pt'); if (x) x.remove();
-  if (user && profil && aFaire) e.append(h('span', { class:'pt', 'aria-label':aFaire + ' ' + t('ts_demandes') }, String(aFaire)));
+
+/* ---------- Notifications : la cloche, sur toutes les pages ---------- */
+let notifs = null;   // null = pas encore lues (ou base pas à jour) : pas de cloche
+const nonLues = f => (notifs || []).filter(n => !n.lu && (!f || f(n)));
+/* Rubrique, page à ouvrir et icône de chaque notification */
+function rubrique(n) {
+  const e = n.evenement, vis = profil.categorie === 'visiteur';
+  if (e === 'pub_demande' || e === 'pub_payee') return ['rb_gestion', 'gestion', 'emballage'];
+  if (/^pub_/.test(e)) return ['tv_pubs', 'tableau-pubs', 'emballage'];
+  if (e === 'avis') return ['rb_avis', 'membre-' + user.id, 'etoile'];
+  if (e === 'contact') return ['rb_contacts', vis ? 'tableau' : 'tableau-visiteurs', 'pros'];
+  if (e === 'cmd_retiree') return ['rb_ventes', 'tableau-traitees', 'liste'];
+  if (e === 'cmd_demande' || e === 'cmd_acceptee') return ['rb_ventes', 'tableau-attente', 'liste'];
+  return ['rb_achats', vis && !['cmd_payee', 'cmd_livree'].includes(e) ? 'tableau-devis' : 'tableau-achats', 'mercerie'];
 }
+const rond = n => n ? h('span', { class:'pt rouge', 'aria-label':n + ' ' + t('nt_non') }, n > 99 ? '99+' : String(n)) : '';
+function pastille() {
+  const e = $('compte'), x = e.querySelector('.cloche'); if (x) x.remove();
+  if (!user || !profil || !notifs) return;
+  const n = nonLues().length;
+  e.prepend(h('a', { class:'cloche', href:'#notifications', 'aria-current':location.hash === '#notifications' ? 'page' : null, 'aria-label':t('nt_h') + (n ? ', ' + n + ' ' + t('nt_non') : '') }, ic('cloche'), rond(n)));
+}
+async function lireNotifs() {
+  if (!user || !profil) return;
+  const id = user.id, { data, error } = await sb.from('notifications').select('*').order('created_at', { ascending:false }).limit(100);
+  if (!user || user.id !== id) return;
+  if (!error) notifs = data || [];
+  pastille();
+}
+async function marquer(f) {
+  const l = nonLues(f); if (!l.length) return;
+  l.forEach(n => { n.lu = true; }); pastille();
+  await sb.from('notifications').update({ lu:true }).in('id', l.map(n => n.id));
+}
+const vers = r => n => rubrique(n)[1] === r;
+setInterval(() => { if (!document.hidden) lireNotifs(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lireNotifs(); });
+P.notifications = async v => {
+  if (!reserve('notifications')) return;
+  const w = h('div', { class:'w etroit' }), moi = tour; v.append(bandeau(t('nt_h')), w); w.append(h('p', { class:'gris', style:'margin-top:20px' }, t('charge')));
+  await lireNotifs(); if (moi !== tour) return;
+  w.replaceChildren();
+  if (!notifs || !notifs.length) { w.append(h('p', { class:'gris', style:'margin-top:24px' }, t('nt_rien'))); return; }
+  const g = {}; for (const n of nonLues()) { const [k, r] = rubrique(n); (g[k] = g[k] || { r, n:0 }).n++; }
+  if (Object.keys(g).length) w.append(h('nav', { class:'rubs', 'aria-label':t('nt_non') }, Object.entries(g).map(([k, x]) => h('a', { href:'#' + x.r }, t(k), rond(x.n)))), h('button', { class:'lien', onclick:async () => { await marquer(); rendre(true); } }, t('nt_tout')));
+  const quand = d => new Date(d).toLocaleString(lang === 'ar' ? 'ar-DZ' : lang === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+  w.append(h('div', { style:'margin-top:10px' }, notifs.map(n => { const [k, r, i] = rubrique(n); return h('a', { class:'ntf' + (n.lu ? '' : ' neuf'), href:'#' + r, onclick:() => { marquer(x => x === n); } }, ic(i), h('div', null, h('span', { class:'rub' }, t(k)), h('b', null, t('nt_' + n.evenement)), (n.qui || n.titre) && h('div', null, [n.qui, n.titre].filter(Boolean).join(' : ')), h('span', { class:'gris petit' }, quand(n.created_at)))); })));
+};
 /* Bouton à confirmer par un second appui */
 function btnSur(texte, cls, action) {
   const b = h('button', { class:'btn ' + cls, type:'button' }, texte);
@@ -1546,7 +1610,7 @@ P.tableau = async (v, arg) => {
   if (!reserve('tableau' + (arg ? '-' + arg : ''))) return;
   const moi = tour, w = h('div', { class:'w etroit' }), pub = profil.categorie !== 'visiteur';
   v.append(bandeau(t('tableau'), profil.nom), w); w.append(h('p', { class:'gris', style:'margin-top:20px' }, t('charge')));
-  const [C, A, U, V, J, G, M, N] = await Promise.all([sb.from('commandes').select('*').order('created_at', { ascending:false }), sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.rpc('mes_vues'), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), admin ? sb.from('publicites').select('id').eq('statut', 'demande') : { data:[] }, sb.rpc('mon_activite'), sb.from('avis').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false })]);
+  const [C, A, U, V, J, G, M, N] = await Promise.all([sb.from('commandes').select('*').order('created_at', { ascending:false }), sb.from('annonces').select('*').eq('vendeur_id', user.id).order('created_at', { ascending:false }), sb.from('publicites').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), sb.rpc('mes_vues'), sb.from('emplois').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), admin ? sb.from('publicites').select('id').eq('statut', 'demande') : { data:[] }, sb.rpc('mon_activite'), sb.from('avis').select('*').eq('auteur_id', user.id).order('created_at', { ascending:false }), lireNotifs()]);
   if (moi !== tour) return;
   w.replaceChildren();
   const ko = [C, A, U].find(x => x.error); if (ko) { w.append(h('p', { class:'err' }, msgErr(ko.error))); return; }
@@ -1556,14 +1620,15 @@ P.tableau = async (v, arg) => {
   const etatPub = p => p.statut !== 'active' ? 'st_' + p.statut : p.fin < jour ? 'st_finie' : p.debut > jour ? 'prog' : 'encours';
   const act = k => (M.data || []).filter(x => x.type === k).map(x => x.cible), contactes = [...new Set([...act('contact'), ...achats.map(c => c.vendeur_id)])], avis = N.data || [];
   const enl = A.data.filter(a => a.statut === 'active' && !programmee(a)), prog = A.data.filter(programmee), contactsR = vue(x => x.type === 'contact'), nPers = vue(x => x.type === 'annonces');
-  aFaire = C.data.filter(aTraiter).length; pastille();
+  aFaire = C.data.filter(aTraiter).length;
   const nbf = n => Number(n).toLocaleString('fr-DZ'), recus = demandes.filter(c => c.statut === 'devis' && !expire(c)).length, cp = k => U.data.filter(p => etatPub(p) === k).length;
   const T = pub ? { visiteurs:[nPers], traitees:[traitees.length, '+ ' + nbf(contactsR) + ' ' + t('tw_traitees')], attente:[attente.length], publications:[enl.length], programmees:[prog.length], pubs:[U.data.length, ['encours', 'st_demande', 'st_acceptee'].filter(cp).map(k => cp(k) + ' ' + t(k).split(/[,،]/)[0].toLowerCase()).join(', ') || t('tw_pubs0')] }
     : { profils:[act('profil').length], contactes:[contactes.length], achats:[achetes.length], devis:[demandes.filter(dans('demande')).length, t('tw_devis') + (recus ? ', ' + recus + ' ' + t('tw_devisr') : '')], avis:[avis.length] };
   arg = { demandes:'attente', commandes:'attente' }[arg] || arg;
   const mesAchats = pub && arg === 'achats'; if (!T[arg] && !mesAchats) arg = pub ? (attente.length ? 'attente' : 'visiteurs') : (recus ? 'devis' : 'profils');
-  w.append(h('nav', { class:'tuiles', 'aria-label':t('tableau') }, Object.entries(T).map(([k, x]) => h('a', { href:'#tableau-' + k, 'aria-current':k === arg ? 'page' : null }, h('b', null, t('tv_' + k)), h('i', null, nbf(x[0])), h('span', null, x[1] || t('tw_' + k))))));
-  if (admin || pub && achats.length) w.append(h('div', { class:'actions' }, admin && h('button', { class:'btn clair', onclick:() => aller('gestion') }, t('tb_admin') + ' (' + (G.data || []).length + ' ' + t('ts_admin') + ')'), pub && achats.length > 0 && h('button', { class:'btn clair', onclick:() => aller('tableau-achats') }, t('voirachats') + ' (' + achats.length + ')')));
+  w.append(h('nav', { class:'tuiles', 'aria-label':t('tableau') }, Object.entries(T).map(([k, x]) => h('a', { href:'#tableau-' + k, 'aria-current':k === arg ? 'page' : null }, h('b', null, t('tv_' + k)), h('i', null, nbf(x[0])), h('span', null, x[1] || t('tw_' + k)), rond(nonLues(vers('tableau-' + k)).length)))));
+  if (admin || pub && achats.length) w.append(h('div', { class:'actions' }, admin && h('button', { class:(G.data || []).length ? 'btn' : 'btn clair', onclick:() => aller('gestion') }, t('tb_admin') + ' (' + (G.data || []).length + ' ' + t('ts_admin') + ')'), pub && achats.length > 0 && h('button', { class:'btn clair', onclick:() => aller('tableau-achats') }, t('voirachats') + ' (' + achats.length + ')')));
+  marquer(vers('tableau-' + arg));
   const titre = k => h('h2', { style:'margin-top:30px' }, t(k)), rien = k => h('p', { class:'gris', style:'margin-top:10px' }, t(k)), fait = (k, x) => h('div', null, h('span', null, t(k)), x);
   const lireGens = async ids => { if (!ids.length) return {}; const { data } = await sb.from('profiles').select(PCOL).in('id', ids.slice(0, 200)); return Object.fromEntries((data || []).map(p => [p.id, p])); };
   const listes = { attente, traitees, achats:mesAchats ? achats : achetes, devis:demandes };
@@ -1653,13 +1718,14 @@ async function lireProfil() {
   if (error) toast(msgErr(error));
   profil = data || null;
   const r = profil && await sb.from('profiles').select('admin').eq('id', user.id).maybeSingle(); admin = !!(r && r.data && r.data.admin);
-  if (profil) sb.from('commandes').select('id,statut,vendeur_id,client_id,valable').in('statut', ['demande', 'devis']).then(({ data:l }) => { aFaire = (l || []).filter(aTraiter).length; pastille(); });
+  if (profil) sb.from('commandes').select('id,statut,vendeur_id,client_id,valable').in('statut', ['demande', 'devis']).then(({ data:l }) => { aFaire = (l || []).filter(aTraiter).length; });
+  notifs = null; lireNotifs();
   return !error;
 }
 async function session(s) {
   const id = s ? s.user.id : null;
   if (user !== undefined && (user ? user.id : null) === id) return;   // simple renouvellement : ne rien effacer
-  if (!s) { user = null; profil = null; admin = false; rendre(true); return; }
+  if (!s) { user = null; profil = null; admin = false; notifs = null; rendre(true); return; }
   user = s.user; const ok = await lireProfil();
   let r = souvenir(), suite; const role = (user.user_metadata || {}).role;
   if (!r && ok && !profil && (role === 'pro' || role === 'visiteur')) r = 'profil-' + role;   // inscription confirmée depuis un autre onglet
